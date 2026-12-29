@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && npm install -g @anthropic-ai/claude-code
 
+RUN mkdir -p /home/pwuser/.amiata /home/pwuser/.claude /home/pwuser/repo && chown -R pwuser:pwuser /home/pwuser
 USER pwuser
 ENV HOME=/home/pwuser \
     AMIATA_HOME=/home/pwuser/.amiata \
