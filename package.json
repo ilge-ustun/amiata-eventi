@@ -13,9 +13,7 @@
     "cycle": "collector/run.sh"
   },
   "dependencies": {
-    "astro": "7.4.13"
-  },
-  "optionalDependencies": {
+    "astro": "7.4.13",
     "playwright": "1.49.1"
   }
 }
