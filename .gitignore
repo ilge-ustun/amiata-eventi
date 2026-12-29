@@ -4,3 +4,4 @@ dist/
 .DS_Store
 # Collector state lives in ~/.amiata (browser profile with the Meta session, screenshots). Never commit it.
 .amiata/
+docker/.env

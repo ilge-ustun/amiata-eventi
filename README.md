@@ -14,20 +14,29 @@ Events are collected automatically from organizers' pages, extracted by an LLM a
 - `.github/workflows/deploy.yml` — on every push and once a day: build with Astro and publish to GitHub Pages. No secrets.
 - `deploy/` — launchd job (macOS) and systemd timer (Linux).
 
-## Set up the collector on a Mac (once)
+## Set up the collector on a Mac (once), isolated in Docker
+
+The collector runs in a container: it sees only its own volumes (browser profile, Claude sign-in, a copy of this repo), never the Mac's files.
+
+1. Install Docker Desktop and let it start at login.
+2. Create a fine-grained GitHub token: repository access only `ilge-ustun/amiata-eventi`, permission Contents: read and write.
+3. Then:
 
 ```sh
-brew install node git                    # or the official installers
-npm install -g @anthropic-ai/claude-code # then run `claude` once and sign in with your subscription
-git clone https://github.com/ilge-ustun/amiata-eventi ~/amiata-eventi && cd ~/amiata-eventi
-npm install && npx playwright install chromium
-npm run login                            # a browser opens: log in to Instagram and Facebook yourself, then close it
-npm run cycle                            # first run by hand; check ~/.amiata/ and the site
-mkdir -p ~/.amiata && sed "s#__HOME__#$HOME#g" deploy/com.amiata.collect.plist > ~/Library/LaunchAgents/com.amiata.collect.plist
+git clone https://github.com/ilge-ustun/amiata-eventi ~/amiata-eventi && cd ~/amiata-eventi/docker
+cp .env.example .env                                     # paste the token into .env
+docker compose build
+docker compose run --rm -it collector claude-login       # sign in to Claude with your subscription
+docker compose run --rm -p 127.0.0.1:6080:6080 collector login
+#   open http://localhost:6080/vnc.html, log in to Instagram and Facebook yourself, close the window
+docker compose run --rm collector                        # first cycle by hand
+sed "s#__HOME__#$HOME#g" ../deploy/com.amiata.collect.plist > ~/Library/LaunchAgents/com.amiata.collect.plist
 launchctl load ~/Library/LaunchAgents/com.amiata.collect.plist
 ```
 
-The Meta session stays in `~/.amiata/browser-profile` on that Mac and is never committed. If Meta asks to confirm the account, you get a macOS notification: run `npm run login` again.
+The Meta session lives only in the `amiata-state` volume. If Meta asks to confirm the account, the run log (`~/Library/Logs/amiata.log`, or Telegram if `AMIATA_TELEGRAM` is set) says so: run the `login` step again.
+
+Without Docker: `deploy/` also has a systemd timer, and `npm run login` / `npm run cycle` work directly on any machine with Node, Chromium and Claude Code.
 
 ## Run locally
 

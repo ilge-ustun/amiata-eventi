@@ -11,7 +11,7 @@ import { PROFILE_DIR, RAW_DIR, STATE_FILE, SOURCES, PAUSE_MS, IG_POSTS_PER_PROFI
 
 const args = process.argv.slice(2);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
-const headed = args.includes('--headed');
+const headed = args.includes('--headed') || process.env.AMIATA_HEADED === '1';
 const anon = args.includes('--anon'); // test without a session: skip the login-wall check
 
 const pause = () => new Promise((r) => setTimeout(r, PAUSE_MS[0] + Math.random() * (PAUSE_MS[1] - PAUSE_MS[0])));
