@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS: runs one collection cycle every morning at 07:30. If the Mac is asleep, launchd runs it on wake.
+     Install:  sed "s#__HOME__#$HOME#g" deploy/com.amiata.collect.plist > ~/Library/LaunchAgents/com.amiata.collect.plist
+               launchctl load ~/Library/LaunchAgents/com.amiata.collect.plist
+     Run now:  launchctl start com.amiata.collect      Logs: ~/.amiata/run.log -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.amiata.collect</string>
+  <key>ProgramArguments</key><array><string>__HOME__/amiata-eventi/collector/run.sh</string></array>
+  <key>WorkingDirectory</key><string>__HOME__/amiata-eventi</string>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>__HOME__/.amiata/run.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/.amiata/run.log</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+</dict>
+</plist>

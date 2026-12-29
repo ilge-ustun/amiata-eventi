@@ -1,0 +1,215 @@
+[
+  {
+    "id": "ambito-ical",
+    "name": "My Amiata Experience",
+    "kind": "ical",
+    "url": "https://myamiataexperience.com/calendario-eventi/",
+    "village": "Amiata"
+  },
+  {
+    "id": "visittuscany",
+    "name": "Visit Tuscany",
+    "kind": "web",
+    "url": "https://www.visittuscany.com/it/territori/amiata/",
+    "village": "Amiata"
+  },
+  {
+    "id": "fb-group-chesifa",
+    "name": "Che si fa stasera in Amiata?",
+    "kind": "facebook_group",
+    "url": "https://www.facebook.com/groups/877544668944891",
+    "village": "Amiata"
+  },
+  {
+    "id": "fb-proloco-arcidosso",
+    "name": "Pro Loco Arcidosso",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/locoarcidosso",
+    "village": "Arcidosso"
+  },
+  {
+    "id": "ig-proloco-arcidosso",
+    "name": "Pro Loco Arcidosso",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/proloco_arcidosso/",
+    "village": "Arcidosso"
+  },
+  {
+    "id": "ig-comune-arcidosso",
+    "name": "Comune di Arcidosso",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/comunediarcidosso/",
+    "village": "Arcidosso"
+  },
+  {
+    "id": "ig-castagna-arcidosso",
+    "name": "La Castagna in Festa",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/lacastagnainfesta_arcidosso/",
+    "village": "Arcidosso"
+  },
+  {
+    "id": "ig-narrastorie",
+    "name": "NarraStorie",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/narrastorie/",
+    "village": "Arcidosso"
+  },
+  {
+    "id": "fb-wish-pub",
+    "name": "The Wish Pub",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/p/The-Wish-Pub-100057196640270/",
+    "village": "Arcidosso"
+  },
+  {
+    "id": "fb-proloco-casteldelpiano",
+    "name": "Nuova Pro Loco Castel del Piano",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/profile.php?id=100063526924241",
+    "village": "Castel del Piano"
+  },
+  {
+    "id": "fb-proloco-montegiovi",
+    "name": "ProLoco Montegiovi",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/ProLocoMontegiovi/",
+    "village": "Montegiovi"
+  },
+  {
+    "id": "ig-palio-casteldelpiano",
+    "name": "Palio di Castel del Piano",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/paliodicasteldelpiano/",
+    "village": "Castel del Piano"
+  },
+  {
+    "id": "ig-sottosopra",
+    "name": "_SottoSopra_",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/_sottosopra_seggiano_/",
+    "village": "Seggiano"
+  },
+  {
+    "id": "ig-soma",
+    "name": "SOMA aps",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/soma_aps/",
+    "village": "Seggiano"
+  },
+  {
+    "id": "ig-proloco-seggiano",
+    "name": "Proloco Seggiano",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/associazioneprolocoseggiano/",
+    "village": "Seggiano"
+  },
+  {
+    "id": "fb-spoerri",
+    "name": "Il Giardino di Daniel Spoerri",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/IlGiardinodiDanielSpoerri/",
+    "village": "Seggiano"
+  },
+  {
+    "id": "fb-proloco-santafiora",
+    "name": "Pro Loco - Comune di Santa Fiora",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/proloco.comunedisantafiora/",
+    "village": "Santa Fiora"
+  },
+  {
+    "id": "fb-santafiora-musica",
+    "name": "Festival Santa Fiora in Musica",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/SantaFiorainMusica/",
+    "village": "Santa Fiora"
+  },
+  {
+    "id": "fb-coop-lazzaretti",
+    "name": "Cooperativa di Comunità Davide Lazzaretti",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/CooperativaLazzaretti/",
+    "village": "Roccalbegna"
+  },
+  {
+    "id": "fb-proloco-piancastagnaio",
+    "name": "Pro Loco Piancastagnaio",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/piancastagnaioproloco/",
+    "village": "Piancastagnaio"
+  },
+  {
+    "id": "ig-semprock",
+    "name": "Semprock 2.0",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/semprock2.0",
+    "village": "Semproniano"
+  },
+  {
+    "id": "ig-lochalet",
+    "name": "Lo Chalet Amiata",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/lochaletamiata/",
+    "village": "Monte Amiata"
+  },
+  {
+    "id": "ig-fuori-eventi",
+    "name": "Fuori Eventi Amiata",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/fuori_eventi/",
+    "village": "Amiata"
+  },
+  {
+    "id": "ig-castello-arcidosso",
+    "name": "Castello Aldobrandesco di Arcidosso",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/castelloaldobrandescoarcidosso/",
+    "village": "Arcidosso"
+  },
+  {
+    "id": "ig-revolution-events",
+    "name": "Revolution Events",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/revolution.events.amiata/",
+    "village": "Amiata"
+  },
+  {
+    "id": "ig-stories-isotta73",
+    "name": "@isotta73",
+    "kind": "instagram_stories",
+    "url": "https://www.instagram.com/isotta73/",
+    "village": "Arcidosso",
+    "note": "Personal profile: read stories daily, extract only event announcements (likely The Wish Pub), never personal content."
+  },
+  {
+    "id": "ig-collettivo-mutamenti",
+    "name": "Collettivo Mutamenti",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/collettivomutamenti/",
+    "village": "Arcidosso"
+  },
+  {
+    "id": "ig-malaika",
+    "name": "Malaika (@angela_carli_pacchierini)",
+    "kind": "instagram",
+    "url": "https://www.instagram.com/angela_carli_pacchierini/",
+    "village": "Amiata",
+    "note": "Performer's personal profile (projects Bossa Lume, Suoni d'Altrove, No Time - Noi): extract only gig announcements."
+  },
+  {
+    "id": "fb-group-bello-casteldelpiano",
+    "name": "Il bello di Casteldelpiano",
+    "kind": "facebook_group",
+    "url": "https://www.facebook.com/groups/1617807745125110/",
+    "village": "Castel del Piano",
+    "note": "General community group, mostly non-event posts: classify before extracting; use only organizers' announcements."
+  },
+  {
+    "id": "fb-palazzo-nerucci",
+    "name": "Palazzo Nerucci - Collezioni d'arte",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/palazzonerucci",
+    "village": "Castel del Piano"
+  }
+]

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event.schema.json",
+  "title": "Amiata event",
+  "description": "One real-world event. Produced by the LLM extractor, merged by the dedup step, read by the site.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "start",
+    "village",
+    "categories",
+    "sources",
+    "status",
+    "confidence",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable slug: <start date>-<village>-<title words>"
+    },
+    "title": {
+      "type": "object",
+      "required": [
+        "it"
+      ],
+      "properties": {
+        "it": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "Own short text (1-2 sentences). Never a copy of the organizer's post.",
+      "properties": {
+        "it": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "start": {
+      "type": "string",
+      "description": "ISO date (YYYY-MM-DD) or local datetime (YYYY-MM-DDTHH:MM)"
+    },
+    "end": {
+      "type": "string"
+    },
+    "village": {
+      "type": "string",
+      "description": "Comune (from data/places.json), e.g. Arcidosso"
+    },
+    "venue": {
+      "type": "string"
+    },
+    "price": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "source_id"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "seen_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "confirmed",
+        "cancelled",
+        "unverified"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "LLM confidence in date+place. Below the publish threshold the event is not shown."
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "place": {
+      "type": "string",
+      "description": "Frazione/località when the event is not in the comune's main town, e.g. Montelaterone"
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "sagra",
+          "musica",
+          "serate",
+          "cultura",
+          "mercato",
+          "religione",
+          "sport",
+          "famiglia",
+          "altro"
+        ]
+      },
+      "description": "1-3 types; 'serate' = DJ set, disco, party"
+    }
+  }
+}

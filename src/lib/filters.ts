@@ -1,0 +1,167 @@
+// Client-side behaviour for the event page: period / day / place / type filters,
+// favourites kept only in this browser (localStorage), and an .ics download of the favourites.
+// The page is fully rendered at build time; this script only hides and shows articles.
+
+type Mode = 'oggi' | 'weekend' | 'settimana' | 'mese';
+interface State { mode: Mode; day: string | null; loc: string; types: string[]; view: 'tutti' | 'miei'; favs: string[]; calMonth: string }
+interface Ev { el: HTMLElement; id: string; start: string; end: string; village: string; place: string; cats: string[]; title: string; where: string; url: string }
+
+const FAV_KEY = 'amiata-favs';
+const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector<T>(sel);
+const $$ = <T extends Element = HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
+
+const iso = (d: Date) => d.toLocaleDateString('sv-SE'); // YYYY-MM-DD in local time
+const addDays = (s: string, n: number) => { const d = new Date(`${s}T12:00:00`); d.setDate(d.getDate() + n); return iso(d); };
+const dow = (s: string) => new Date(`${s}T12:00:00`).getDay();
+
+export function initFilters() {
+  const cfg = JSON.parse(document.getElementById('cfg')!.textContent!);
+  const ui = cfg.ui;
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+
+  const events: Ev[] = $$<HTMLElement>('article.ev').map((el) => ({
+    el, id: el.dataset.id!, start: el.dataset.start!.slice(0, 10), end: (el.dataset.end || el.dataset.start!).slice(0, 10),
+    village: el.dataset.village!, place: el.dataset.place || '', cats: (el.dataset.cats || '').split(' ').filter(Boolean),
+    title: el.dataset.title!, where: el.dataset.where!, url: el.dataset.url || '',
+  }));
+
+  let favs: string[] = [];
+  try { const f = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); if (Array.isArray(f)) favs = f; } catch { /* storage off */ }
+  // Drop favourites whose event has ended more than a week ago.
+  const weekAgo = addDays(today, -7);
+  favs = favs.filter((id) => { const e = events.find((x) => x.id === id); return !e || e.end >= weekAgo; });
+
+  const st: State = { mode: 'settimana', day: null, loc: 'Tutti', types: [], view: 'tutti', favs, calMonth: today.slice(0, 7) };
+
+  const range = (): [string, string] => {
+    if (st.day) return [st.day, st.day];
+    switch (st.mode) {
+      case 'oggi': return [today, today];
+      case 'weekend': { const d = dow(today); if (d === 0) return [today, today]; const sat = addDays(today, (6 - d + 7) % 7); return [d === 5 ? today : sat, addDays(sat, 1)]; }
+      case 'settimana': return [today, addDays(today, 6)];
+      case 'mese': return [today, addDays(today, 30)];
+    }
+  };
+  const matchLoc = (e: Ev, key: string) => { if (key === 'Tutti') return true; const [k, name] = key.split('|'); return k === 'c' ? e.village === name : e.place === name; };
+  const okT = (e: Ev) => st.types.length === 0 || e.cats.some((c) => st.types.includes(c));
+  const inP = (e: Ev, [lo, hi]: [string, string]) => e.start <= hi && e.end >= lo;
+  const n = (k: number) => `${k} ${k === 1 ? ui.event : ui.events}`;
+
+  function save() { try { localStorage.setItem(FAV_KEY, JSON.stringify(st.favs)); } catch { /* storage off */ } }
+
+  function render() {
+    const r = range();
+    const mine = st.view === 'miei';
+    const visible = events.filter((e) => (mine ? st.favs.includes(e.id) : matchLoc(e, st.loc) && okT(e) && inP(e, r)));
+    events.forEach((e) => { e.el.hidden = !visible.includes(e); });
+    // Favourite buttons and counters
+    $$<HTMLButtonElement>('[data-fav]').forEach((b) => { const on = st.favs.includes(b.dataset.fav!); b.setAttribute('aria-pressed', String(on)); b.textContent = `${on ? '★' : '☆'} ${ui.interested}`; });
+    const nf = events.filter((e) => st.favs.includes(e.id)).length;
+    $$('[data-fav-count]').forEach((x) => { x.textContent = String(nf); });
+    $$<HTMLButtonElement>('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === st.view)));
+    $$('[data-when-only]').forEach((x) => { x.hidden = mine; });
+    // Period tabs
+    $$<HTMLButtonElement>('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(!st.day && b.dataset.mode === st.mode)));
+    // Place rows: count for the current period and type; hamlets with nothing are hidden unless selected.
+    $$<HTMLButtonElement>('[data-loc]').forEach((b) => {
+      const key = b.dataset.loc!; const c = events.filter((e) => inP(e, r) && okT(e) && matchLoc(e, key)).length;
+      b.querySelector('.n')!.textContent = String(c);
+      b.setAttribute('aria-pressed', String(st.loc === key));
+      if (key.startsWith('f|')) b.hidden = c === 0 && st.loc !== key;
+    });
+    $$<HTMLButtonElement>('[data-cat]').forEach((b) => {
+      const cat = b.dataset.cat!; const c = events.filter((e) => inP(e, r) && matchLoc(e, st.loc) && e.cats.includes(cat)).length;
+      b.querySelector('.n')!.textContent = String(c);
+      b.setAttribute('aria-pressed', String(st.types.includes(cat)));
+    });
+    // Headline, chips, messages
+    const label = mine ? ui.labels.miei : st.day ? new Date(`${st.day}T12:00:00`).toLocaleDateString(cfg.lang === 'it' ? 'it-IT' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : ui.labels[st.mode];
+    $$('[data-result]').forEach((x) => { x.textContent = `${label} · ${n(visible.length)}`; });
+    const chips = $('[data-chips]')!; chips.textContent = '';
+    const active: [string, () => void][] = [];
+    if (!mine && st.loc !== 'Tutti') active.push([st.loc.split('|')[1], () => { st.loc = 'Tutti'; }]);
+    if (!mine) st.types.forEach((ty) => active.push([$(`[data-cat="${ty}"]`)?.textContent?.replace(/\d+$/, '').trim() || ty, () => { st.types = st.types.filter((x) => x !== ty); }]));
+    for (const [text, undo] of active) { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = `${text} ×`; b.addEventListener('click', () => { undo(); render(); }); chips.append(b); }
+    if (active.length) { const b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn'; b.textContent = ui.reset; b.addEventListener('click', reset); chips.append(b); }
+    $$('[data-filter-count]').forEach((x) => { x.textContent = active.length ? ` (${active.length})` : ''; });
+    $$('[data-show-label]').forEach((x) => { x.textContent = `${ui.show} ${n(visible.length)}`; });
+    $('[data-empty-filter]')!.hidden = mine || visible.length > 0;
+    $('[data-empty-mine]')!.hidden = !mine || visible.length > 0;
+    $('[data-ics-box]')!.hidden = !mine || visible.length === 0;
+    renderCalendar(r);
+    renderStrip(r);
+  }
+
+  function dayButton(d: string, r: [string, string], withWeekday: boolean) {
+    const b = document.createElement('button'); b.type = 'button';
+    const has = events.some((e) => matchLoc(e, st.loc) && okT(e) && inP(e, [d, d]));
+    b.className = ['day', has && 'has', d >= r[0] && d <= r[1] && 'in', st.day === d && 'sel', d === today && 'today'].filter(Boolean).join(' ');
+    const num = String(Number(d.slice(8)));
+    if (withWeekday) { const sm = document.createElement('small'); sm.textContent = ui.wd[dow(d)]; b.append(sm, document.createTextNode(num)); } else b.textContent = num;
+    b.setAttribute('aria-label', d);
+    b.addEventListener('click', () => { st.day = st.day === d ? null : d; render(); });
+    return b;
+  }
+
+  function renderCalendar(r: [string, string]) {
+    const cal = $('[data-cal]'); if (!cal) return;
+    const [y, m] = st.calMonth.split('-').map(Number);
+    $('[data-cal-title]')!.textContent = `${ui.months[m - 1]} ${y}`;
+    cal.textContent = '';
+    [1, 2, 3, 4, 5, 6, 0].forEach((i) => { const h = document.createElement('span'); h.className = 'wdh'; h.textContent = ui.wd[i]; cal.append(h); });
+    const first = `${st.calMonth}-01`;
+    for (let i = 0; i < (dow(first) + 6) % 7; i++) cal.append(document.createElement('span'));
+    for (let d = first; d.slice(0, 7) === st.calMonth; d = addDays(d, 1)) cal.append(dayButton(d, r, false));
+  }
+
+  function renderStrip(r: [string, string]) {
+    const strip = $('[data-strip]'); if (!strip) return;
+    const scroll = strip.scrollLeft; strip.textContent = '';
+    for (let i = 0; i < 31; i++) strip.append(dayButton(addDays(today, i), r, true));
+    strip.scrollLeft = scroll;
+  }
+
+  function reset() { st.loc = 'Tutti'; st.types = []; st.day = null; render(); }
+
+  function downloadIcs() {
+    const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//amiata-events//favourites//IT', `X-WR-CALNAME:${esc(ui.mine)}`];
+    for (const e of events.filter((x) => st.favs.includes(x.id) && !x.el.classList.contains('cancelled'))) {
+      const s = e.el.dataset.start!; const end = e.el.dataset.end;
+      const dt = (v: string) => (v.length > 10 ? `;TZID=Europe/Rome:${v.replace(/[-:]/g, '')}00` : `;VALUE=DATE:${v.replace(/-/g, '')}`);
+      const dtend = end ? (end.length > 10 ? dt(end) : dt(addDays(end, 1))) : s.length > 10 ? null : dt(addDays(s, 1));
+      lines.push('BEGIN:VEVENT', `UID:${e.id}@amiata-events`, `DTSTAMP:${stamp}`, `DTSTART${dt(s)}`, ...(dtend ? [`DTEND${dtend}`] : []),
+        `SUMMARY:${esc(e.title)}`, `LOCATION:${esc(e.where)}`, `DESCRIPTION:${esc(`${location.origin}${cfg.base}/ · ${e.url}`)}`, `URL:${e.url}`,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(e.title)}`, 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT');
+    }
+    lines.push('END:VCALENDAR');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
+    a.download = 'amiata-miei-eventi.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // Wiring
+  document.addEventListener('click', (ev) => {
+    const t = (ev.target as HTMLElement).closest<HTMLElement>('button');
+    if (!t) return;
+    if (t.dataset.mode) { st.mode = t.dataset.mode as Mode; st.day = null; }
+    else if (t.dataset.loc) st.loc = t.dataset.loc;
+    else if (t.dataset.cat) { const c = t.dataset.cat; st.types = st.types.includes(c) ? st.types.filter((x) => x !== c) : [...st.types, c]; }
+    else if (t.dataset.view) { st.view = t.dataset.view as State['view']; document.body.classList.remove('sheet-open'); window.scrollTo({ top: 0 }); }
+    else if (t.dataset.fav) { const id = t.dataset.fav; st.favs = st.favs.includes(id) ? st.favs.filter((x) => x !== id) : [...st.favs, id]; save(); }
+    else if (t.hasAttribute('data-cal-prev') || t.hasAttribute('data-cal-next')) { const [y, m] = st.calMonth.split('-').map(Number); const d = new Date(y, m - 1 + (t.hasAttribute('data-cal-next') ? 1 : -1), 1); st.calMonth = iso(d).slice(0, 7); }
+    else if (t.hasAttribute('data-open-sheet')) { document.body.classList.add('sheet-open'); return; }
+    else if (t.hasAttribute('data-close-sheet')) { document.body.classList.remove('sheet-open'); return; }
+    else if (t.hasAttribute('data-reset')) { reset(); return; }
+    else if (t.hasAttribute('data-ics')) { downloadIcs(); return; }
+    else return;
+    render();
+  });
+  $('[data-close-sheet].scrim')?.addEventListener('click', () => document.body.classList.remove('sheet-open'));
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') document.body.classList.remove('sheet-open'); });
+  save();
+  render();
+}

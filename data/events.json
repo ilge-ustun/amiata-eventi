@@ -1,0 +1,88 @@
+[
+  {
+    "id": "2026-11-27-seggiano-festa-dell-olio",
+    "title": {
+      "it": "Festa dell'Olio",
+      "en": "Olive Oil Festival"
+    },
+    "summary": {
+      "it": "Tre giorni dedicati all'olio nuovo, con cantine aperte e musica.",
+      "en": "Three days celebrating the new olive oil, with open cellars and live music."
+    },
+    "start": "2026-11-27",
+    "end": "2026-11-29",
+    "village": "Seggiano",
+    "sources": [
+      {
+        "source_id": "ig-soma",
+        "url": "https://www.instagram.com/soma_aps/"
+      },
+      {
+        "source_id": "ig-proloco-seggiano",
+        "url": "https://www.instagram.com/associazioneprolocoseggiano/"
+      },
+      {
+        "source_id": "ambito-ical",
+        "url": "https://myamiataexperience.com/calendario-eventi/"
+      }
+    ],
+    "status": "confirmed",
+    "confidence": 0.95,
+    "updated_at": "2026-11-29",
+    "categories": [
+      "sagra"
+    ]
+  },
+  {
+    "id": "2026-12-24-abbadia-fiaccole",
+    "title": {
+      "it": "Le Fiaccole di Natale",
+      "en": "Christmas Bonfires"
+    },
+    "summary": {
+      "it": "Le grandi cataste di legna accese la sera della Vigilia.",
+      "en": "Huge wood stacks lit across the village on Christmas Eve."
+    },
+    "start": "2026-12-24",
+    "village": "Abbadia San Salvatore",
+    "sources": [
+      {
+        "source_id": "visittuscany",
+        "url": "https://www.visittuscany.com/it/territori/amiata/"
+      }
+    ],
+    "status": "confirmed",
+    "confidence": 0.9,
+    "updated_at": "2026-11-29",
+    "categories": [
+      "religione"
+    ]
+  },
+  {
+    "id": "2026-12-05-arcidosso-vernissage-mutamenti",
+    "title": {
+      "it": "Vernissage «Stralci di residenza, frammenti di vita condivisa»",
+      "en": "Exhibition opening: «Stralci di residenza, frammenti di vita condivisa»"
+    },
+    "summary": {
+      "it": "Inaugurazione della mostra del Collettivo Mutamenti al termine della residenza artistica.",
+      "en": "Opening of the Collettivo Mutamenti exhibition at the end of their artist residency."
+    },
+    "start": "2026-12-05T17:00",
+    "village": "Arcidosso",
+    "venue": "Castello Aldobrandesco",
+    "sources": [
+      {
+        "source_id": "ig-collettivo-mutamenti",
+        "url": "https://www.instagram.com/collettivomutamenti/",
+        "seen_at": "2026-12-01"
+      }
+    ],
+    "status": "confirmed",
+    "confidence": 0.9,
+    "updated_at": "2026-12-01",
+    "categories": [
+      "cultura"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+# Every morning around 07:00 Europe/Rome, with up to 40 min of random delay so the visit time is not identical every day.
+[Unit]
+Description=Amiata events: daily run
+
+[Timer]
+OnCalendar=*-*-* 07:00:00 Europe/Rome
+RandomizedDelaySec=40min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

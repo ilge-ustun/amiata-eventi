@@ -1,0 +1,21 @@
+{
+  "name": "amiata-events",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "login": "node collector/login.mjs",
+    "collect": "node collector/collect.mjs",
+    "extract": "node collector/extract.mjs",
+    "merge": "node collector/merge.mjs",
+    "cycle": "collector/run.sh"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "optionalDependencies": {
+    "playwright": "1.49.1"
+  }
+}

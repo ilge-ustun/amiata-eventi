@@ -1,0 +1,15 @@
+{
+  "_note": "Comune -> frazioni/località. The extractor writes the place as the post names it; merge.mjs maps it to its comune. Unknown places fall back to the source's village and are listed in unknown-places.json for a human to add here. Checked by hand only partly: verify before launch.",
+  "Arcidosso": ["Montelaterone", "Salaiola", "Stribugliano", "Bagnoli", "Zancona"],
+  "Castel del Piano": ["Montenero d'Orcia", "Montegiovi", "Prato delle Macinaie"],
+  "Seggiano": ["Pescina"],
+  "Santa Fiora": ["Bagnolo", "Bagnore", "Marroneto", "Selva"],
+  "Piancastagnaio": ["Saragiolo"],
+  "Abbadia San Salvatore": [],
+  "Castell'Azzara": ["Selvena"],
+  "Roccalbegna": ["Triana", "Santa Caterina", "Vallerona", "Cana"],
+  "Cinigiano": ["Monticello Amiata", "Sasso d'Ombrone", "Porrona"],
+  "Castiglione d'Orcia": ["Campiglia d'Orcia", "Vivo d'Orcia", "Rocca d'Orcia", "Bagni San Filippo"],
+  "Radicofani": ["Contignano"],
+  "Semproniano": ["Rocchette di Fazio", "Catabbio"]
+}

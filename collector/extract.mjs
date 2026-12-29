@@ -1,0 +1,95 @@
+// Reads the latest run's captures and asks Claude (the `claude` CLI, logged in with
+// your subscription, no API key) to find announcements of future events in each one.
+// Output: <run>/extracted.json, an array of candidate events with their source.
+//
+//   node collector/extract.mjs [runDir]
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { RAW_DIR, CLAUDE_MODEL } from './config.mjs';
+
+const runDir = process.argv[2] ?? path.join(RAW_DIR, (await fs.readdir(RAW_DIR)).sort().at(-1));
+const items = JSON.parse(await fs.readFile(path.join(runDir, 'items.json'), 'utf8'));
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }); // YYYY-MM-DD
+
+const schema = {
+  type: 'object',
+  required: ['events'],
+  properties: {
+    events: {
+      type: 'array',
+      items: {
+        type: 'object',
+        required: ['title_it', 'title_en', 'start', 'place', 'categories', 'confidence', 'is_future_announcement'],
+        properties: {
+          is_future_announcement: { type: 'boolean' },
+          title_it: { type: 'string' }, title_en: { type: 'string' },
+          summary_it: { type: 'string' }, summary_en: { type: 'string' },
+          start: { type: 'string', description: 'YYYY-MM-DD or YYYY-MM-DDTHH:MM' },
+          end: { type: 'string' },
+          place: { type: 'string', description: 'Town or hamlet exactly as named, e.g. Montelaterone, Arcidosso' }, venue: { type: 'string' },
+          categories: { type: 'array', minItems: 1, maxItems: 3, items: { enum: ['sagra', 'musica', 'serate', 'cultura', 'mercato', 'religione', 'sport', 'famiglia', 'altro'] } },
+          price: { type: 'string' },
+          cancelled: { type: 'boolean' },
+          confidence: { type: 'number', description: '0..1: how sure the date AND place are right' },
+        },
+      },
+    },
+  },
+};
+
+const prompt = (it) => `Today is ${today} (Europe/Rome). You maintain a public calendar of events around Monte Amiata, Tuscany.
+Below is one capture from the ${it.kind} of "${it.source_name}" (usually based in ${it.village_hint}). Read the screenshot at ${it.screenshot} with the Read tool, and the visible page text below.
+
+Return every announcement of an event that takes place today or later. Rules:
+- Ignore reports about past events, generic photos, ads for products, and personal posts that are not public events.
+- Dates: resolve relative words ("sabato", "domani") against the post's date if visible, else against today. If the year is missing, pick the next occurrence. If you cannot tell the day, do not return the event.
+- The village/venue comes from the flyer or text, not from who posted it (promoters post events held elsewhere).
+- place: the town or hamlet where it happens (e.g. "Montelaterone", not "Arcidosso", if the flyer says Montelaterone).
+- categories: 1 to 3 that really apply, most important first. sagra = food is a main reason to go; musica = live concert; serate = DJ set, disco, party night; cultura = exhibitions, theatre, books, talks; mercato = markets and fairs; religione = religious feasts, processions, blessings; sport = walks, races, outdoor activities; famiglia = made for children and families. Use altro only if none fits.
+- Titles: keep the organizer's Italian title; give a natural English translation.
+- Summaries: one short sentence in your own words, never copied text.
+- Mark cancelled: true if the post says annullato/rinviato.
+- confidence below 0.7 when date or place is uncertain.
+- Set is_future_announcement false for anything that is not a real upcoming event. Return {"events": []} if there is nothing.
+
+Visible text:
+"""
+${it.text}
+"""`;
+
+function claude(text, addDir) {
+  return new Promise((resolve, reject) => {
+    const p = spawn('claude', ['-p', '--model', CLAUDE_MODEL, '--output-format', 'json', '--json-schema', JSON.stringify(schema),
+      '--allowedTools', 'Read', '--add-dir', addDir, '--max-turns', '4'], { stdio: ['pipe', 'pipe', 'pipe'] });
+    let out = '', err = '';
+    p.stdout.on('data', (d) => (out += d));
+    p.stderr.on('data', (d) => (err += d));
+    p.on('close', (code) => {
+      if (code !== 0) return reject(new Error(`claude exited ${code}: ${err.slice(0, 300)}`));
+      try {
+        const r = JSON.parse(out);
+        if (r.is_error) return reject(new Error(`claude: ${r.result ?? r.subtype}`));
+        resolve(r.structured_output ?? JSON.parse(r.result));
+      } catch (e) { reject(new Error(`bad output: ${out.slice(0, 300)}`)); }
+    });
+    p.stdin.end(text);
+  });
+}
+
+const found = [];
+const failures = [];
+for (const [i, it] of items.entries()) {
+  try {
+    const { events } = await claude(prompt(it), runDir);
+    for (const e of events.filter((e) => e.is_future_announcement)) found.push({ ...e, source_id: it.source_id, source_url: it.url, village_hint: it.village_hint, seen_at: it.captured_at.slice(0, 10) });
+    console.log(`[${i + 1}/${items.length}] ${it.source_id} ${it.kind}: ${events.filter((e) => e.is_future_announcement).length} event(s)`);
+  } catch (e) {
+    failures.push({ source_id: it.source_id, screenshot: it.screenshot, error: e.message });
+    console.log(`[${i + 1}/${items.length}] ${it.source_id}: FAIL ${e.message}`);
+    if (/rate limit|usage limit/i.test(e.message)) break; // subscription limit: stop, retry next run
+  }
+}
+await fs.writeFile(path.join(runDir, 'extracted.json'), JSON.stringify(found, null, 2));
+await fs.writeFile(path.join(runDir, 'extract-failures.json'), JSON.stringify(failures, null, 2));
+console.log(`\n${found.length} candidate events, ${failures.length} failures`);

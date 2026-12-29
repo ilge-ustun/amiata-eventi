@@ -1,0 +1,13 @@
+# User service: runs one collection cycle (collect -> extract with claude -p -> merge -> git push).
+# Install: cp deploy/amiata-collect.* ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now amiata-collect.timer
+# Needs: loginctl enable-linger $USER (so it runs without an open session).
+[Unit]
+Description=Amiata events: collect and publish
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/amiata-eventi
+ExecStart=%h/amiata-eventi/collector/run.sh
+TimeoutStartSec=2h
+Nice=10
