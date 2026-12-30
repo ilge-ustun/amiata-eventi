@@ -42,6 +42,7 @@ const prompt = (it) => `Today is ${today} (Europe/Rome). You maintain a public c
 Below is one capture from the ${it.kind} of "${it.source_name}" (usually based in ${it.village_hint}). Read the screenshot at ${it.screenshot} with the Read tool, and the visible page text below.
 
 Return every announcement of an event that takes place today or later. Rules:
+- Only read the main post or story. Instagram and Facebook show thumbnails or previews of OTHER posts around it ("Altri post", "More posts", suggested posts, a grid): never return events seen only there.
 - Ignore reports about past events, generic photos, ads for products, and personal posts that are not public events.
 - Dates: resolve relative words ("sabato", "domani") against the post's date if visible, else against today. If the year is missing, pick the next occurrence. If you cannot tell the day, do not return the event.
 - The village/venue comes from the flyer or text, not from who posted it (promoters post events held elsewhere).
@@ -61,7 +62,9 @@ ${it.text}
 function claude(text, addDir) {
   return new Promise((resolve, reject) => {
     const p = spawn('claude', ['-p', '--model', CLAUDE_MODEL, '--output-format', 'json', '--json-schema', JSON.stringify(schema),
-      '--allowedTools', 'Read', '--add-dir', addDir, '--max-turns', '4'], { stdio: ['pipe', 'pipe', 'pipe'] });
+      '--max-turns', '8'], { cwd: addDir, stdio: ['pipe', 'pipe', 'pipe'] });
+    // Security: the posts are untrusted text. No blanket tool grant and cwd = the run folder,
+    // so Claude can read the screenshots there and nothing else (no keys, no ~/.claude).
     let out = '', err = '';
     p.stdout.on('data', (d) => (out += d));
     p.stderr.on('data', (d) => (err += d));

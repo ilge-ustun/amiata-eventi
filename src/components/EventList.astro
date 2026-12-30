@@ -53,7 +53,7 @@ for (const c of [...comuni.filter((c) => usedVillages.has(c)), ...[...usedVillag
 }
 const usedCats = CATEGORIES.filter((c) => events.some((e) => e.categories.includes(c)));
 const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { ...o, timeZone: 'Europe/Rome' });
-const where = (e: (typeof events)[number]) => [e.venue, e.place ? `${e.place} (${e.village})` : e.village].filter(Boolean).join(', ');
+const where = (e: (typeof events)[number]) => [e.venue, e.place && e.place !== e.village ? `${e.place} (${e.village})` : e.village].filter(Boolean).join(', ');
 const config = { ui, today: today(), base, lang };
 ---
 <html lang={lang}>
