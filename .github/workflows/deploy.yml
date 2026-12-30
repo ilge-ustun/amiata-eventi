@@ -20,6 +20,8 @@ jobs:
           SITE: https://${{ github.repository_owner }}.github.io
           BASE: /${{ github.event.repository.name }}
           TZ: Europe/Rome
+          PUBLIC_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
+          PUBLIC_TURNSTILE_SITEKEY: ${{ vars.TURNSTILE_SITEKEY }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

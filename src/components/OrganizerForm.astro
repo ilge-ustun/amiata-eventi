@@ -1,0 +1,71 @@
+---
+// Organizer form: sends a Facebook/Instagram page link to the Cloudflare Worker (worker/).
+// Shown only when PUBLIC_FORM_ENDPOINT and PUBLIC_TURNSTILE_SITEKEY are set at build time.
+import type { Lang } from '../lib/events';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const t = {
+  it: { title: 'Sei un organizzatore?', lead: 'Segnalaci la pagina Facebook o il profilo Instagram dove pubblicate i vostri eventi. La controlliamo e, se organizza eventi sull’Amiata, la aggiungiamo alle fonti: da lì i vostri eventi arrivano qui da soli.',
+    url: 'Link alla pagina Facebook o al profilo Instagram', note: 'Note (facoltativo): chi siete, in quale paese', email: 'E-mail (facoltativa, solo per risponderti)', send: 'Invia',
+    fix: 'Vuoi correggere o togliere un evento? Scrivilo nelle note, con il nome dell’evento.', ok: 'Grazie! La controlleremo nei prossimi giorni.', dup: 'Questa pagina ci è già stata segnalata. Grazie!',
+    err: { captcha: 'Verifica non riuscita, riprova.', too_many: 'Troppe segnalazioni oggi, riprova domani.', generic: 'Il link deve essere una pagina Facebook o un profilo Instagram (https://…).' }, back: '← Torna agli eventi', soon: 'Il modulo sarà attivo a breve.' },
+  en: { title: 'Are you an organizer?', lead: 'Send us the Facebook page or Instagram profile where you post your events. We check it and, if it organizes events around Amiata, add it to our sources: your events then show up here on their own.',
+    url: 'Link to the Facebook page or Instagram profile', note: 'Notes (optional): who you are, which village', email: 'E-mail (optional, only to reply to you)', send: 'Send',
+    fix: 'Want to fix or remove an event? Say so in the notes, with the event name.', ok: 'Thank you! We will check it in the next few days.', dup: 'This page was already sent to us. Thank you!',
+    err: { captcha: 'Check failed, please try again.', too_many: 'Too many submissions today, try tomorrow.', generic: 'The link must be a Facebook page or an Instagram profile (https://…).' }, back: '← Back to events', soon: 'The form will be available soon.' },
+}[lang];
+---
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{t.title} · Amiata</title>
+  <meta name="robots" content="noindex" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet" />
+  {endpoint && sitekey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <style>
+    body { margin:0; background:#ECEAE4; color:#111; font-family:Archivo, system-ui, sans-serif; }
+    main { max-width:640px; margin:0 auto; padding:32px 20px 60px; }
+    h1 { font-family:Anton, Impact, sans-serif; text-transform:uppercase; font-size:48px; line-height:1; margin:18px 0; color:#D7261E; }
+    label { display:block; font-weight:700; margin:18px 0 6px; }
+    input, textarea { width:100%; box-sizing:border-box; padding:12px; border:2px solid #111; background:#fff; font:inherit; }
+    button { margin-top:20px; padding:14px 26px; background:#111; color:#fff; border:0; font-family:Anton, Impact, sans-serif; font-size:20px; text-transform:uppercase; cursor:pointer; }
+    .msg { margin-top:16px; font-weight:700; } .msg.err { color:#B01E17; } a { color:#111; } .hint { font-size:14px; color:#444; }
+  </style>
+</head>
+<body><main>
+  <a href={`${base}${lang === 'en' ? '/en/' : '/'}`}>{t.back}</a>
+  <h1>{t.title}</h1>
+  <p>{t.lead}</p>
+  {endpoint && sitekey ? (
+    <form id="f" data-endpoint={endpoint} data-ok={t.ok} data-dup={t.dup} data-err={JSON.stringify(t.err)}>
+      <label for="url">{t.url}</label><input id="url" name="url" type="url" required maxlength="300" placeholder="https://www.instagram.com/…" />
+      <label for="note">{t.note}</label><textarea id="note" name="note" rows="3" maxlength="500"></textarea>
+      <p class="hint">{t.fix}</p>
+      <label for="email">{t.email}</label><input id="email" name="email" type="email" maxlength="120" />
+      <div class="cf-turnstile" data-sitekey={sitekey} style="margin-top:18px"></div>
+      <button type="submit">{t.send}</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  ) : <p class="msg">{t.soon}</p>}
+</main>
+<script>
+  const f = document.getElementById('f') as HTMLFormElement | null;
+  f?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const msg = document.getElementById('msg')!; const err = JSON.parse(f.dataset.err!);
+    const d = new FormData(f);
+    msg.className = 'msg'; msg.textContent = '…';
+    try {
+      const r = await fetch(`${f.dataset.endpoint}/submit`, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ url: d.get('url'), note: d.get('note'), email: d.get('email'), token: d.get('cf-turnstile-response') }) });
+      const j = await r.json();
+      if (j.ok) { msg.textContent = j.duplicate ? f.dataset.dup! : f.dataset.ok!; f.reset(); }
+      else { msg.className = 'msg err'; msg.textContent = err[j.error] ?? err.generic; }
+    } catch { msg.className = 'msg err'; msg.textContent = err.generic; }
+    (window as any).turnstile?.reset();
+  });
+</script>
+</body></html>

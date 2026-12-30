@@ -12,6 +12,8 @@ node collector/collect.mjs; rc=$?
 [ $rc -eq 2 ] && notify "Meta asks to confirm the account: log in once with 'node collector/login.mjs'."
 node collector/extract.mjs || { notify "extraction failed"; exit 1; }
 node collector/merge.mjs || { notify "merge failed"; exit 1; }
-if ! git diff --quiet data/events.json; then
-  git add data/events.json && git commit -qm "events: update $(date +%F)" && git push -q || notify "git push failed"
+node collector/review-submissions.mjs || notify "submission review failed"
+[ -s "${AMIATA_HOME:-$HOME/.amiata}/review-unsure.txt" ] && notify "Organizer pages need your decision: see review-unsure.txt"
+if ! git diff --quiet data/events.json data/sources.json; then
+  git add data/events.json data/sources.json && git commit -qm "events: update $(date +%F)" && git push -q || notify "git push failed"
 fi
