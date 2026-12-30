@@ -34,29 +34,64 @@
     ]
   },
   {
-    "id": "2026-12-24-abbadia-fiaccole",
+    "id": "2026-12-02-arcidosso-natale-di-luce",
     "title": {
-      "it": "Le Fiaccole di Natale",
-      "en": "Christmas Bonfires"
+      "it": "Natale di Luce",
+      "en": "Christmas of Light"
     },
     "summary": {
-      "it": "Le grandi cataste di legna accese la sera della Vigilia.",
-      "en": "Huge wood stacks lit across the village on Christmas Eve."
+      "it": "Rassegna di appuntamenti natalizi ad Arcidosso che dura fino all'Epifania.",
+      "en": "A Christmas season programme in Arcidosso running until Epiphany."
     },
-    "start": "2026-12-24",
-    "village": "Abbadia San Salvatore",
+    "start": "2026-12-02",
+    "end": "2027-01-06",
+    "village": "Arcidosso",
+    "categories": [
+      "famiglia"
+    ],
     "sources": [
       {
-        "source_id": "visittuscany",
-        "url": "https://www.visittuscany.com/it/territori/amiata/"
+        "source_id": "ig-proloco-arcidosso",
+        "url": "https://www.instagram.com/proloco_arcidosso/p/DgaFwzMiCOb/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.95,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
+    "title": {
+      "it": "Meraviglia! Castel del Piano 2026/2027",
+      "en": "Meraviglia! Christmas season in Castel del Piano 2026/2027"
+    },
+    "summary": {
+      "it": "Cartellone di appuntamenti per le feste natalizie, fino all'Epifania.",
+      "en": "A programme of holiday season events running until Epiphany."
+    },
+    "start": "2026-12-05",
+    "end": "2027-01-06",
+    "village": "Castel del Piano",
+    "categories": [
+      "famiglia",
+      "altro"
+    ],
+    "sources": [
+      {
+        "source_id": "ig-palio-casteldelpiano",
+        "url": "https://www.instagram.com/comunedicasteldelpiano/",
+        "seen_at": "2026-12-29"
+      },
+      {
+        "source_id": "fb-group-bello-casteldelpiano",
+        "url": "https://www.facebook.com/groups/1617807745125110/",
+        "seen_at": "2026-12-29"
       }
     ],
     "status": "confirmed",
-    "confidence": 0.9,
-    "updated_at": "2026-11-29",
-    "categories": [
-      "religione"
-    ]
+    "confidence": 0.85,
+    "updated_at": "2026-12-30"
   },
   {
     "id": "2026-12-05-arcidosso-vernissage-mutamenti",
@@ -84,5 +119,459 @@
     "categories": [
       "cultura"
     ]
+  },
+  {
+    "id": "2026-12-19-santa-fiora-casa-di-babbo-natale",
+    "title": {
+      "it": "Casa di Babbo Natale",
+      "en": "Santa Claus's House"
+    },
+    "summary": {
+      "it": "Giochi, laboratori e intrattenimento per bambini.",
+      "en": "Games, workshops and entertainment for children."
+    },
+    "start": "2026-12-19",
+    "end": "2027-01-06",
+    "village": "Santa Fiora",
+    "venue": "Piazza Garibaldi",
+    "categories": [
+      "famiglia"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.9,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2026-12-24-abbadia-fiaccole",
+    "title": {
+      "it": "Le Fiaccole di Natale",
+      "en": "Christmas Bonfires"
+    },
+    "summary": {
+      "it": "Le grandi cataste di legna accese la sera della Vigilia.",
+      "en": "Huge wood stacks lit across the village on Christmas Eve."
+    },
+    "start": "2026-12-24",
+    "village": "Abbadia San Salvatore",
+    "sources": [
+      {
+        "source_id": "visittuscany",
+        "url": "https://www.visittuscany.com/it/territori/amiata/"
+      }
+    ],
+    "status": "confirmed",
+    "confidence": 0.9,
+    "updated_at": "2026-11-29",
+    "categories": [
+      "religione"
+    ]
+  },
+  {
+    "id": "2026-12-30-santa-fiora-la-fiaccolata",
+    "title": {
+      "it": "La Fiaccolata",
+      "en": "Torchlight Evening"
+    },
+    "summary": {
+      "it": "Serata organizzata dalla Pro Loco in Via dell'Olmo, con tortelli al tartufo o burro e salvia, panini con acciughe e altro.",
+      "en": "An evening hosted by the Pro Loco in Via dell'Olmo, with truffle or butter-and-sage tortelli, anchovy sandwiches and more."
+    },
+    "start": "2026-12-30T18:00",
+    "village": "Santa Fiora",
+    "venue": "Via dell'Olmo",
+    "categories": [
+      "sagra",
+      "altro",
+      "musica"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.97,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2026-12-30-seggiano-brindiamo-ai-giorni-che-nessuno-festeggia",
+    "title": {
+      "it": "Brindiamo ai giorni che nessuno festeggia",
+      "en": "A toast to the days nobody celebrates"
+    },
+    "summary": {
+      "it": "Serata alla Cantina Soma con aperitivo, musica e tesseramento all'associazione.",
+      "en": "An evening at Cantina Soma with aperitivo, music and membership sign-up for the association."
+    },
+    "start": "2026-12-30T19:00",
+    "village": "Seggiano",
+    "venue": "Cantina Soma, Piazza Umberto I",
+    "categories": [
+      "serate"
+    ],
+    "sources": [
+      {
+        "source_id": "ig-soma",
+        "url": "https://www.instagram.com/soma_aps/p/Dhf7F42OdTP/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.98,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2026-12-31-arcidosso-capodanno-al-nido-di-fate",
+    "title": {
+      "it": "Capodanno al Nido di Fate",
+      "en": "New Year's Eve at Nido di Fate"
+    },
+    "summary": {
+      "it": "Cenone di San Silvestro con menù completo, DJ e animazione in un ambiente riscaldato.",
+      "en": "A New Year's Eve dinner with a full menu, DJ and entertainment in a heated space."
+    },
+    "start": "2026-12-31",
+    "village": "Arcidosso",
+    "venue": "Nido di Fate",
+    "categories": [
+      "serate",
+      "sagra"
+    ],
+    "price": "70 € a persona, prenotazione obbligatoria",
+    "sources": [
+      {
+        "source_id": "ig-proloco-arcidosso",
+        "url": "https://www.instagram.com/proloco_arcidosso/p/DgxyjVgop86/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.85,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2026-12-31-castel-del-piano-capodanno-in-piazza-a-castel-del-piano",
+    "title": {
+      "it": "Capodanno in piazza a Castel del Piano",
+      "en": "New Year's Eve in the square in Castel del Piano"
+    },
+    "summary": {
+      "it": "Festa di Capodanno in piazza, in diretta su Radio Toscana.",
+      "en": "New Year's Eve party in the square, broadcast live on Radio Toscana."
+    },
+    "start": "2026-12-31",
+    "village": "Castel del Piano",
+    "categories": [
+      "serate",
+      "musica"
+    ],
+    "sources": [
+      {
+        "source_id": "ig-palio-casteldelpiano",
+        "url": "https://www.instagram.com/comunedicasteldelpiano/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.95,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2026-12-31-santa-fiora-capodanno-in-piazza",
+    "title": {
+      "it": "Capodanno in piazza",
+      "en": "New Year's Eve in the Square"
+    },
+    "summary": {
+      "it": "Festa in piazza per salutare il nuovo anno.",
+      "en": "An open-air party in the square to welcome the new year."
+    },
+    "start": "2026-12-31",
+    "village": "Santa Fiora",
+    "venue": "Piazza Garibaldi",
+    "categories": [
+      "serate",
+      "musica"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.9,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-01-santa-fiora-tradizionale-concerto-di-capodanno",
+    "title": {
+      "it": "Tradizionale concerto di Capodanno",
+      "en": "Traditional New Year's Concert"
+    },
+    "summary": {
+      "it": "Concerto di inizio anno della filarmonica locale.",
+      "en": "The local wind band's concert to open the year."
+    },
+    "start": "2027-01-01T17:30",
+    "village": "Santa Fiora",
+    "venue": "Teatro Camilleri",
+    "categories": [
+      "musica"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.85,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-01-abbadia-san-salvatore-proiezione-film-bentornati-al-sud",
+    "title": {
+      "it": "Proiezione film \"Bentornati al Sud\"",
+      "en": "Film screening: \"Bentornati al Sud\""
+    },
+    "summary": {
+      "it": "Serata al cinema con la commedia di Luca Miniero.",
+      "en": "An evening screening of Luca Miniero's comedy."
+    },
+    "start": "2027-01-01T21:30",
+    "village": "Abbadia San Salvatore",
+    "venue": "Cinema Teatro Amiata",
+    "categories": [
+      "cultura"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.85,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-02-santa-fiora-escursione-viaggio-nel-sottosuolo-miniere-e-sorgen",
+    "title": {
+      "it": "Escursione \"Viaggio nel sottosuolo: miniere e sorgenti\"",
+      "en": "Guided Walk: Journey Underground, Mines and Springs"
+    },
+    "summary": {
+      "it": "Itinerario a piedi tra il museo minerario e l'acquedotto lungo la via dell'acqua.",
+      "en": "A walk from the mercury mining museum to the Fiora aqueduct along the water route."
+    },
+    "start": "2027-01-02",
+    "village": "Santa Fiora",
+    "venue": "Dal Museo delle Miniere di Mercurio all'Acquedotto del Fiora",
+    "categories": [
+      "sport",
+      "cultura"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
+        "seen_at": "2026-12-29"
+      },
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.75,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-02-abbadia-san-salvatore-proiezione-film-bentornati-al-sud",
+    "title": {
+      "it": "Proiezione film \"Bentornati al Sud\"",
+      "en": "Film screening: \"Bentornati al Sud\""
+    },
+    "summary": {
+      "it": "Doppio spettacolo pomeridiano, alle 16 e alle 18, della commedia di Luca Miniero.",
+      "en": "Two afternoon screenings, at 4pm and 6pm, of Luca Miniero's comedy."
+    },
+    "start": "2027-01-02T16:00",
+    "village": "Abbadia San Salvatore",
+    "venue": "Cinema Teatro Amiata",
+    "categories": [
+      "cultura"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.85,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-03-piancastagnaio-forest-bathing-nei-boschi-di-piancastagnaio",
+    "title": {
+      "it": "Forest bathing nei boschi di Piancastagnaio",
+      "en": "Forest bathing in the woods of Piancastagnaio"
+    },
+    "summary": {
+      "it": "Mattinata di immersione nel bosco con un'esperta di terapia forestale; prenotazione necessaria.",
+      "en": "A morning of forest immersion with a forest therapy expert; booking required."
+    },
+    "start": "2027-01-03",
+    "village": "Piancastagnaio",
+    "venue": "Boschi di Piancastagnaio",
+    "categories": [
+      "sport"
+    ],
+    "price": "18 € (minimo 5 partecipanti)",
+    "sources": [
+      {
+        "source_id": "fb-proloco-piancastagnaio",
+        "url": "https://www.facebook.com/piancastagnaioproloco/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.95,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-03-santa-fiora-escursioni-di-teatro-fate-streghe-e-magie-al-sasso",
+    "title": {
+      "it": "Escursioni di Teatro (Fate, Streghe e Magie al Sasso di Petorsola)",
+      "en": "Theatre Hikes (Fairies, Witches and Magic at Sasso di Petorsola)"
+    },
+    "summary": {
+      "it": "Escursione teatrale a tema fiabesco al Sasso di Petorsola.",
+      "en": "A fairy-tale themed theatrical hike to Sasso di Petorsola."
+    },
+    "start": "2027-01-03T10:00",
+    "end": "2027-01-03T14:00",
+    "village": "Santa Fiora",
+    "venue": "Sasso di Petorsola",
+    "categories": [
+      "cultura",
+      "sport",
+      "famiglia"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891",
+        "seen_at": "2026-12-29"
+      },
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "confirmed",
+    "confidence": 0.92,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-04-castel-del-piano-polenta-in-piazza",
+    "title": {
+      "it": "Polenta in Piazza",
+      "en": "Polenta in the Square"
+    },
+    "summary": {
+      "it": "Tre giorni di polenta in piazza organizzati dalla Contrada Borgo, con programma completo ancora da annunciare.",
+      "en": "Three days of polenta in the square hosted by Contrada Borgo, with the full programme still to be announced."
+    },
+    "start": "2027-01-04",
+    "end": "2027-01-06",
+    "village": "Castel del Piano",
+    "venue": "Piazza Madonna",
+    "categories": [
+      "sagra"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.75,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-05-santa-fiora-le-befanate",
+    "title": {
+      "it": "Le Befanate",
+      "en": "Befanate: Traditional Epiphany Songs"
+    },
+    "summary": {
+      "it": "I canti tradizionali della vigilia dell'Epifania nelle frazioni.",
+      "en": "Traditional Epiphany Eve singing around the hamlets of Santa Fiora."
+    },
+    "start": "2027-01-05",
+    "village": "Santa Fiora",
+    "venue": "Frazioni di Santa Fiora",
+    "categories": [
+      "musica",
+      "altro"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.8,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-08-santa-fiora-torneo-di-panforte",
+    "title": {
+      "it": "Torneo di panforte",
+      "en": "Panforte Tossing Tournament"
+    },
+    "summary": {
+      "it": "Torneo del tradizionale gioco del lancio del panforte.",
+      "en": "A tournament of the traditional panforte-tossing game."
+    },
+    "start": "2027-01-08",
+    "village": "Santa Fiora",
+    "place": "Marroneto",
+    "venue": "Circolo di Marroneto",
+    "categories": [
+      "altro"
+    ],
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
+        "seen_at": "2026-12-29"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.7,
+    "updated_at": "2026-12-30"
   }
 ]
