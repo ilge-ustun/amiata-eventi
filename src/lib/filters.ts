@@ -94,7 +94,9 @@ export function initFilters() {
 
   function dayButton(d: string, r: [string, string], withWeekday: boolean) {
     const b = document.createElement('button'); b.type = 'button';
-    const has = events.some((e) => matchLoc(e, st.loc) && okT(e) && inP(e, [d, d]));
+    // Long-running events (over a week) only mark their first and last day, so they don't dot the whole month.
+    const long = (e: Ev) => (Date.parse(e.end) - Date.parse(e.start)) / 864e5 > 7;
+    const has = events.some((e) => matchLoc(e, st.loc) && okT(e) && inP(e, [d, d]) && (!long(e) || d === e.start || d === e.end));
     b.className = ['day', has && 'has', d >= r[0] && d <= r[1] && 'in', st.day === d && 'sel', d === today && 'today'].filter(Boolean).join(' ');
     const num = String(Number(d.slice(8)));
     if (withWeekday) { const sm = document.createElement('small'); sm.textContent = ui.wd[dow(d)]; b.append(sm, document.createTextNode(num)); } else b.textContent = num;

@@ -50,6 +50,7 @@ Return every announcement of an event that takes place today or later. Rules:
 - Ignore reports about past events, generic photos, ads for products, and personal posts that are not public events.
 - Dates: resolve relative words ("sabato", "domani") against the post's date if visible (give it as post_date), else against today, and set date_evidence "relative".
 - Something already running (exhibition, Christmas village): start is the first day written on the flyer, never today; if the first day is not written, use date_evidence "ongoing" and give end if known. If the year is missing, pick the next occurrence. If you cannot tell the day, do not return the event.
+- A programme poster ("dal 27 dicembre al 6 gennaio" with a list of days): return the whole programme as one event with start and end, AND every dated item of the list as its own event (time, venue, title). Phone numbers and personal names never go into summaries.
 - Several dates with gaps (film screenings 28/12, 1/1 and 2/1; a programme with separate days) are separate events, one per date: never one event with a start-end range that covers days with nothing on. Use start-end only for something that runs every day.
 - The village/venue comes from the flyer or text, not from who posted it (promoters post events held elsewhere).
 - place: the town or hamlet where it happens (e.g. "Montelaterone", not "Arcidosso", if the flyer says Montelaterone).
