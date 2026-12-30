@@ -62,19 +62,18 @@ ${it.text}
 function claude(text, addDir) {
   return new Promise((resolve, reject) => {
     const p = spawn('claude', ['-p', '--model', CLAUDE_MODEL, '--output-format', 'json', '--json-schema', JSON.stringify(schema),
-      '--max-turns', '8'], { cwd: addDir, stdio: ['pipe', 'pipe', 'pipe'] });
-    // Security: the posts are untrusted text. No blanket tool grant and cwd = the run folder,
-    // so Claude can read the screenshots there and nothing else (no keys, no ~/.claude).
+      '--tools', 'Read', '--restricted', '--max-turns', '8'], { cwd: addDir, stdio: ['pipe', 'pipe', 'pipe'] });
+    // Security: the posts are untrusted text. Read is the only tool and --restricted keeps it inside cwd = the run
+    // folder (no keys, no ~/.claude), also when a post names a file as @/path, which the CLI would otherwise attach.
     let out = '', err = '';
     p.stdout.on('data', (d) => (out += d));
     p.stderr.on('data', (d) => (err += d));
     p.on('close', (code) => {
-      if (code !== 0) return reject(new Error(`claude exited ${code}: ${err.slice(0, 300)}`));
       try {
-        const r = JSON.parse(out);
-        if (r.is_error) return reject(new Error(`claude: ${r.result ?? r.subtype}`));
+        const r = JSON.parse(out); // a failed call prints its reason here too, stderr stays empty
+        if (r.is_error) return reject(new Error(`claude: ${r.result ?? r.errors?.join('; ') ?? r.subtype}`));
         resolve(r.structured_output ?? JSON.parse(r.result));
-      } catch (e) { reject(new Error(`bad output: ${out.slice(0, 300)}`)); }
+      } catch (e) { reject(new Error(`claude exited ${code}: ${(err || out).slice(0, 300)}`)); }
     });
     p.stdin.end(text);
   });
@@ -90,7 +89,7 @@ for (const [i, it] of items.entries()) {
   } catch (e) {
     failures.push({ source_id: it.source_id, screenshot: it.screenshot, error: e.message });
     console.log(`[${i + 1}/${items.length}] ${it.source_id}: FAIL ${e.message}`);
-    if (/rate limit|usage limit/i.test(e.message)) break; // subscription limit: stop, retry next run
+    if (/rate limit|usage limit|hit your .*limit/i.test(e.message)) break; // subscription limit: stop, retry next run
   }
 }
 await fs.writeFile(path.join(runDir, 'extracted.json'), JSON.stringify(found, null, 2));
