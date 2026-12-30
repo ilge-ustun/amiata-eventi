@@ -10,7 +10,7 @@ Events are collected automatically from organizers' pages, extracted by an LLM a
 - `src/` — Astro static site: Italian at `/`, English at `/en/`, iCal feed at `/calendar.ics`.
 
 - `data/places.json` — comune → frazioni table; the collector maps a hamlet to its comune with it.
-- `collector/` — runs on the owner's Mac every morning (launchd): a logged-in Playwright browser takes screenshots of new posts and stories and saves every picture of a post in full size, `claude -p` (owner's subscription, no API key) reads each one and returns date, place, 1–3 types and a short summary, `merge.mjs` dedupes, `run.sh` commits `data/events.json` and pushes.
+- `collector/` — runs on the owner's Mac every morning (launchd): a logged-in Playwright browser takes screenshots of new posts and stories, each post with its own link, and saves every picture of a post in full size (if it begins with a video, the cover; on Facebook without the photos that show no text), `claude -p` (owner's subscription, no API key) reads each one and returns date, place, 1–3 types and a short summary (a post it could not read is opened again on the next runs, while it is among the last six of its page and until the third failure), `merge.mjs` dedupes, `run.sh` commits `data/events.json` and pushes.
 - `.github/workflows/deploy.yml` — on every push and once a day: build with Astro and publish to GitHub Pages. No secrets.
 - `deploy/` — launchd job (macOS) and systemd timer (Linux).
 
