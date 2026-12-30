@@ -20,9 +20,11 @@ const schema = {
       type: 'array',
       items: {
         type: 'object',
-        required: ['title_it', 'title_en', 'start', 'place', 'categories', 'confidence', 'is_future_announcement'],
+        required: ['title_it', 'title_en', 'start', 'place', 'categories', 'confidence', 'is_future_announcement', 'date_evidence'],
         properties: {
           is_future_announcement: { type: 'boolean' },
+          date_evidence: { enum: ['explicit_date', 'relative', 'ongoing', 'unclear'], description: 'explicit_date: the day is written (e.g. 31 dicembre); relative: only words like domani, sabato, stasera; ongoing: something already running; unclear: guessed' },
+          post_date: { type: 'string', description: 'YYYY-MM-DD the post was published, if visible (e.g. "2 giorni fa" resolved against today)' },
           title_it: { type: 'string' }, title_en: { type: 'string' },
           summary_it: { type: 'string' }, summary_en: { type: 'string' },
           start: { type: 'string', description: 'YYYY-MM-DD or YYYY-MM-DDTHH:MM' },
@@ -44,7 +46,8 @@ Below is one capture from the ${it.kind} of "${it.source_name}" (usually based i
 Return every announcement of an event that takes place today or later. Rules:
 - Only read the main post or story. Instagram and Facebook show thumbnails or previews of OTHER posts around it ("Altri post", "More posts", suggested posts, a grid): never return events seen only there.
 - Ignore reports about past events, generic photos, ads for products, and personal posts that are not public events.
-- Dates: resolve relative words ("sabato", "domani") against the post's date if visible, else against today. If the year is missing, pick the next occurrence. If you cannot tell the day, do not return the event.
+- Dates: resolve relative words ("sabato", "domani") against the post's date if visible (give it as post_date), else against today, and set date_evidence "relative".
+- Something already running (exhibition, Christmas village): start is the first day written on the flyer, never today; if the first day is not written, use date_evidence "ongoing" and give end if known. If the year is missing, pick the next occurrence. If you cannot tell the day, do not return the event.
 - The village/venue comes from the flyer or text, not from who posted it (promoters post events held elsewhere).
 - place: the town or hamlet where it happens (e.g. "Montelaterone", not "Arcidosso", if the flyer says Montelaterone).
 - categories: 1 to 3 that really apply, most important first. sagra = food is a main reason to go; musica = live concert; serate = DJ set, disco, party night; cultura = exhibitions, theatre, books, talks; mercato = markets and fairs; religione = religious feasts, processions, blessings; sport = walks, races, outdoor activities; famiglia = made for children and families. Use altro only if none fits.

@@ -12,6 +12,8 @@ node collector/collect.mjs; rc=$?
 [ $rc -eq 2 ] && notify "Meta asks to confirm the account: log in once with 'node collector/login.mjs'."
 node collector/extract.mjs || { notify "extraction failed"; exit 1; }
 node collector/merge.mjs || { notify "merge failed"; exit 1; }
+last_run=$(ls -d "${AMIATA_HOME:-$HOME/.amiata}"/raw/*/ 2>/dev/null | tail -1)
+[ -n "$last_run" ] && [ -s "$last_run/held-dates.json" ] && notify "Some events were held back for unsure dates: see held-dates.json"
 if ! git diff --quiet data/events.json; then
   git add data/events.json && git commit -qm "events: update $(date +%F)" && git push -q || notify "git push failed"
 fi
