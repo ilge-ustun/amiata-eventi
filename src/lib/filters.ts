@@ -99,7 +99,7 @@ export function initFilters() {
     const num = String(Number(d.slice(8)));
     if (withWeekday) { const sm = document.createElement('small'); sm.textContent = ui.wd[dow(d)]; b.append(sm, document.createTextNode(num)); } else b.textContent = num;
     b.setAttribute('aria-label', d);
-    b.addEventListener('click', () => { st.day = st.day === d ? null : d; render(); });
+    b.addEventListener('click', () => { st.day = st.day === d ? null : d; if (st.day) track('when/day'); render(); });
     return b;
   }
 
@@ -143,20 +143,30 @@ export function initFilters() {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  // Analytics (GoatCounter, no cookies): which filters people use and what they act on. No personal data.
+  const track = (name: string) => { try { (window as any).goatcounter?.count?.({ path: `${cfg.lang}/${name}`, title: name, event: true }); } catch { /* blocked */ } };
+  document.addEventListener('click', (ev) => {
+    const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a');
+    if (!a) return;
+    const art = a.closest<HTMLElement>('article');
+    if (a.classList.contains('addcal')) track('calendar-all');
+    else if (art && a.target === '_blank') track(`source/${art.dataset.id ?? 'past'}`);
+  });
+
   // Wiring
   document.addEventListener('click', (ev) => {
     const t = (ev.target as HTMLElement).closest<HTMLElement>('button');
     if (!t) return;
-    if (t.dataset.mode) { st.mode = t.dataset.mode as Mode; st.day = null; }
-    else if (t.dataset.loc) st.loc = t.dataset.loc;
-    else if (t.dataset.cat) { const c = t.dataset.cat; st.types = st.types.includes(c) ? st.types.filter((x) => x !== c) : [...st.types, c]; }
+    if (t.dataset.mode) { st.mode = t.dataset.mode as Mode; st.day = null; track(`when/${st.mode}`); }
+    else if (t.dataset.loc) { st.loc = t.dataset.loc; track(`where/${st.loc.split('|').pop()}`); }
+    else if (t.dataset.cat) { const c = t.dataset.cat; st.types = st.types.includes(c) ? st.types.filter((x) => x !== c) : [...st.types, c]; if (st.types.includes(c)) track(`type/${c}`); }
     else if (t.dataset.view) { st.view = t.dataset.view as State['view']; document.body.classList.remove('sheet-open'); window.scrollTo({ top: 0 }); }
-    else if (t.dataset.fav) { const id = t.dataset.fav; st.favs = st.favs.includes(id) ? st.favs.filter((x) => x !== id) : [...st.favs, id]; save(); }
+    else if (t.dataset.fav) { const id = t.dataset.fav; st.favs = st.favs.includes(id) ? st.favs.filter((x) => x !== id) : [...st.favs, id]; save(); if (st.favs.includes(id)) track(`interested/${id}`); }
     else if (t.hasAttribute('data-cal-prev') || t.hasAttribute('data-cal-next')) { const [y, m] = st.calMonth.split('-').map(Number); const d = new Date(y, m - 1 + (t.hasAttribute('data-cal-next') ? 1 : -1), 1); st.calMonth = iso(d).slice(0, 7); }
     else if (t.hasAttribute('data-open-sheet')) { document.body.classList.add('sheet-open'); return; }
     else if (t.hasAttribute('data-close-sheet')) { document.body.classList.remove('sheet-open'); return; }
     else if (t.hasAttribute('data-reset')) { reset(); return; }
-    else if (t.hasAttribute('data-ics')) { downloadIcs(); return; }
+    else if (t.hasAttribute('data-ics')) { downloadIcs(); track('calendar-mine'); return; }
     else return;
     render();
   });
