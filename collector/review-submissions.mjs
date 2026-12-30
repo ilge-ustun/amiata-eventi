@@ -30,7 +30,8 @@ const known = new Set(sources.map((s) => validatePageUrl(s.url).url).filter(Bool
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
 
 async function addSource(sub, name, village) {
-  const kind = sub.kind === 'instagram' ? 'instagram' : 'facebook';
+  // Must match a collect.mjs handler: groups and pages are read the same way, but the kind has to exist.
+  const kind = sub.kind === 'instagram' ? 'instagram' : /facebook\.com\/groups\//.test(sub.url) ? 'facebook_group' : 'facebook_page';
   let id = `${kind === 'instagram' ? 'ig' : 'fb'}-${slug(name || sub.url.split('/').filter(Boolean).pop())}`;
   while (sources.some((s) => s.id === id)) id += '-2';
   sources.push({ id, name: name || id, kind, url: sub.url, village: village || 'Amiata', via: 'form' });
