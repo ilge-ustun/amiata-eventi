@@ -90,6 +90,14 @@ function claude(prompt, cwd, schema = verdictSchema) {
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
 const dir = path.join(HOME, 'review', today); await fs.mkdir(dir, { recursive: true });
 await fs.mkdir(HELD_DIR, { recursive: true });
+// The form promises the sender's e-mail is deleted 30 days after sending: scrub it from posters still waiting here.
+for (const f of await fs.readdir(HELD_DIR)) {
+  if (!f.endsWith('.json')) continue;
+  const p = path.join(HELD_DIR, f);
+  const h = JSON.parse(await fs.readFile(p, 'utf8'));
+  const sent = h.at ? Date.parse(h.at) : (await fs.stat(p)).mtimeMs;
+  if (h.contact && Date.now() - sent > 30 * 86400e3) { delete h.contact; await fs.writeFile(p, JSON.stringify(h, null, 2)); }
+}
 
 // 1. Event posters.
 const { events: posted } = await api('/events-pending');
@@ -112,7 +120,7 @@ DESCRIPTION>>>`;
     if (v.verdict === 'reject' || !candidates.length) { await api('/event-review', { id: ev.id, status: 'rejected', reason: v.reason }); console.log(`review: event rejected — ${v.reason}`); }
     else if (v.verdict === 'accept' && MODE === 'auto') { await publish(ev.id, candidates); await api('/event-review', { id: ev.id, status: 'published', reason: v.reason }); console.log(`review: event published — ${candidates.map((c) => c.title_it).join('; ')}`); }
     else {
-      await fs.writeFile(path.join(HELD_DIR, `${ev.id}.json`), JSON.stringify({ verdict: v.verdict, reason: v.reason, contact: ev.contact, candidates }, null, 2));
+      await fs.writeFile(path.join(HELD_DIR, `${ev.id}.json`), JSON.stringify({ verdict: v.verdict, reason: v.reason, contact: ev.contact, at: ev.at, candidates }, null, 2));
       await api('/event-review', { id: ev.id, status: 'held', reason: v.reason });
       console.log(`review: event held for the owner (${ev.id}) — ${candidates.map((c) => `${c.start} ${c.title_it}`).join('; ')}`);
     }
