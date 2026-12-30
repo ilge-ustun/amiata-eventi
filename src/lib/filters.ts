@@ -49,11 +49,20 @@ export function initFilters() {
 
   function save() { try { localStorage.setItem(FAV_KEY, JSON.stringify(st.favs)); } catch { /* storage off */ } }
 
-  function render() {
+  // Long lists show a page at a time; any filter change starts again from the first page.
+  const PAGE = 15;
+  let limit = PAGE;
+  function render(keepPage = false) {
+    if (!keepPage) limit = PAGE;
     const r = range();
     const mine = st.view === 'miei';
     const visible = events.filter((e) => (mine ? st.favs.includes(e.id) : matchLoc(e, st.loc) && okT(e) && inP(e, r)));
-    events.forEach((e) => { e.el.hidden = !visible.includes(e); });
+    const shown = visible.slice(0, limit);
+    events.forEach((e) => { e.el.hidden = !shown.includes(e); });
+    const more = $<HTMLButtonElement>('[data-more]')!;
+    const left = visible.length - shown.length;
+    more.hidden = left <= 0;
+    more.textContent = `${ui.moreEvents} (${left})`;
     // Favourite buttons and counters
     $$<HTMLButtonElement>('[data-fav]').forEach((b) => { const on = st.favs.includes(b.dataset.fav!); b.setAttribute('aria-pressed', String(on)); b.textContent = `${on ? '★' : '☆'} ${ui.interested}`; });
     const nf = events.filter((e) => st.favs.includes(e.id)).length;
@@ -184,5 +193,6 @@ export function initFilters() {
   $('[data-close-sheet].scrim')?.addEventListener('click', () => document.body.classList.remove('sheet-open'));
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') document.body.classList.remove('sheet-open'); });
   save();
+  $('[data-more]')!.addEventListener('click', () => { limit += PAGE; render(true); track('more'); });
   render();
 }

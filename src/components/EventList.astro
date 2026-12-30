@@ -19,7 +19,7 @@ const ui = {
     where: 'Dove', whereHint: 'Il comune include le sue frazioni', all: 'Tutta l’Amiata',
     type: 'Tipo', typeHint: 'Anche più di uno', filters: 'Filtri', show: 'Mostra', reset: 'Azzera', close: 'Chiudi',
     allEvents: 'Tutti gli eventi', mine: 'I miei eventi', mineShort: 'I miei', interested: 'Mi interessa',
-    event: 'evento', events: 'eventi', at: 'Ore', calendar: '+ Calendario', verified: 'Verificato', sources: 'fonti',
+    event: 'evento', events: 'eventi', moreEvents: 'Mostra altri eventi', at: 'Ore', calendar: '+ Calendario', verified: 'Verificato', sources: 'fonti',
     emptyFilter: 'Nessun evento con questi filtri. Prova un periodo più lungo o togli un filtro.',
     emptyMine: 'Non hai ancora eventi salvati. Tocca «☆ Mi interessa» su un evento: resta salvato solo su questo dispositivo, senza account.',
     icsMine: 'Aggiungi i miei eventi al calendario', icsHint: 'Scarica un file .ics con solo gli eventi salvati: aprilo e finiscono nel calendario del telefono o di Google, con un promemoria il giorno prima.',
@@ -35,7 +35,7 @@ const ui = {
     where: 'Where', whereHint: 'A town includes its hamlets', all: 'All of Amiata',
     type: 'Type', typeHint: 'Pick one or more', filters: 'Filters', show: 'Show', reset: 'Reset', close: 'Close',
     allEvents: 'All events', mine: 'My events', mineShort: 'Mine', interested: 'Interested',
-    event: 'event', events: 'events', at: 'At', calendar: '+ Calendar', verified: 'Verified', sources: 'sources',
+    event: 'event', events: 'events', moreEvents: 'Show more events', at: 'At', calendar: '+ Calendar', verified: 'Verified', sources: 'sources',
     emptyFilter: 'No events match. Try a longer period or remove a filter.',
     emptyMine: 'No saved events yet. Tap “☆ Interested” on an event: it is saved only on this device, no account needed.',
     icsMine: 'Add my events to my calendar', icsHint: 'Downloads an .ics file with only your saved events: open it to add them to your phone or Google calendar, with a reminder the day before.',
@@ -145,6 +145,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     ol.prog { list-style:none; margin:12px 0 4px; padding:0; border-top:2px solid var(--ink); max-width:640px; }
     ol.prog li { display:flex; gap:14px; padding:7px 0; border-bottom:1px solid #c9c5bb; font-size:15px; line-height:1.35; }
     ol.prog li.done { color:#6b6862; } ol.prog .when { flex:0 0 96px; display:flex; flex-wrap:wrap; gap:0 8px; font-weight:700; }
+    button.more-events { display:block; margin:24px auto; padding:12px 22px; font:inherit; font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:.04em; background:var(--paper, #fff); color:var(--ink); border:2px solid var(--ink); cursor:pointer; } button.more-events:hover { background:var(--ink); color:#fff; }
     details.more summary { cursor:pointer; list-style:none; display:inline-block; margin:6px 0 2px; font-size:14px; font-weight:700; color:var(--red-text); border-bottom:2px solid var(--red); padding-bottom:1px; }
     details.more summary::-webkit-details-marker { display:none; }
     details.more summary .open::after { content:' ▾'; } details.more summary .close { display:none; }
@@ -289,6 +290,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
           <button type="button" class="display" data-ics>{ui.icsMine}</button>
           <p>{ui.icsHint}</p>
         </div>
+        <button type="button" class="more-events" data-more hidden></button>
         <p class="msg" data-empty-filter hidden>{ui.emptyFilter}</p>
         <p class="msg" data-empty-mine hidden>{ui.emptyMine}</p>
 
