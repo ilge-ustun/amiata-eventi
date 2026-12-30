@@ -114,7 +114,7 @@ export default {
         const meta = JSON.parse(await env.SUBMISSIONS.get(`evt:${id}`) ?? 'null');
         if (!meta) return json({ ok: false, error: 'not_found' }, 404);
         if (status !== 'held') await env.SUBMISSIONS.delete(`img:${id}`);
-        await env.SUBMISSIONS.put(`evt:${id}`, JSON.stringify({ ...meta, status, reason: String(reason ?? '').slice(0, 300), reviewed_at: new Date().toISOString() }), { expirationTtl: 30 * 86400 });
+        await env.SUBMISSIONS.put(`evt:${id}`, JSON.stringify({ ...meta, status, reason: String(reason ?? '').slice(0, 300), reviewed_at: new Date().toISOString() }), { expiration: Math.max(Math.floor(Date.now() / 1000) + 120, Math.floor(Date.parse(meta.at) / 1000) + 30 * 86400) });
         return json({ ok: true });
       }
     }
@@ -137,7 +137,7 @@ export default {
         const key = `sub:${u}`; const r = JSON.parse(await env.SUBMISSIONS.get(key) ?? 'null');
         if (!r) return json({ ok: false, error: 'not_found' }, 404);
         // Reviewed records drop the e-mail after 30 days.
-        await env.SUBMISSIONS.put(key, JSON.stringify({ ...r, status, reason: String(reason ?? '').slice(0, 300), reviewed_at: new Date().toISOString() }), status === 'unsure' ? {} : { expirationTtl: 30 * 86400 });
+        await env.SUBMISSIONS.put(key, JSON.stringify({ ...r, status, reason: String(reason ?? '').slice(0, 300), reviewed_at: new Date().toISOString() }), status === 'unsure' ? {} : { expiration: Math.max(Math.floor(Date.now() / 1000) + 120, Math.floor(Date.parse(r.at) / 1000) + 30 * 86400) });
         return json({ ok: true });
       }
     }

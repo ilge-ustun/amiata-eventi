@@ -97,7 +97,7 @@ const t = {
       if (j.ok) { msg.textContent = j.duplicate ? f.dataset.dup! : f.dataset.ok!; f.reset(); }
       else { msg.className = 'msg err'; msg.textContent = err[j.error] ?? err.generic; }
     } catch { msg.className = 'msg err'; msg.textContent = err.generic; }
-    (window as any).turnstile?.reset();
+    (window as any).turnstile?.reset(f.querySelector('.cf-turnstile'));
   });
 
   // Event poster: shrink in the browser (max 1600 px, JPEG) so uploads stay small and EXIF/location data is dropped.
@@ -123,7 +123,7 @@ const t = {
       const j = await r.json();
       if (j.ok) { msg.textContent = fe.dataset.ok!; fe.reset(); } else { msg.className = 'msg err'; msg.textContent = err[j.error] ?? err.generic; }
     } catch { msg.className = 'msg err'; msg.textContent = err.not_image; }
-    (window as any).turnstile?.reset();
+    (window as any).turnstile?.reset(fe.querySelector('.cf-turnstile'));
   });
 </script>
 </body></html>
