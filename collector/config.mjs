@@ -15,6 +15,7 @@ export const EVENTS = path.join(REPO, 'data', 'events.json');
 // Politeness: one source at a time, human-like pauses, few pages per source.
 export const PAUSE_MS = [2500, 6000];
 export const IG_POSTS_PER_PROFILE = 6;
+export const IG_PICTURES_PER_POST = 20; // Instagram's own maximum
 export const FB_SCREENS_PER_PAGE = 3;
 export const MAX_STORY_FRAMES = 15;
 export const PUBLISH_THRESHOLD = 0.7;
