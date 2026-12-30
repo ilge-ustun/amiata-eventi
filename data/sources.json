@@ -91,6 +91,13 @@
     "village": "Castel del Piano"
   },
   {
+    "id": "fb-comune-casteldelpiano",
+    "name": "Comune di Castel del Piano",
+    "kind": "facebook_page",
+    "url": "https://www.facebook.com/comunecasteldelpiano",
+    "village": "Castel del Piano"
+  },
+  {
     "id": "ig-sottosopra",
     "name": "_SottoSopra_",
     "kind": "instagram",

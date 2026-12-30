@@ -24,7 +24,16 @@ const runId = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
 const runDir = path.join(RAW_DIR, runId);
 await fs.mkdir(runDir, { recursive: true });
 
-const ctx = await chromium.launchPersistentContext(PROFILE_DIR, { headless: !headed, viewport: { width: 1280, height: 1100 }, locale: 'it-IT', timezoneId: 'Europe/Rome' });
+const openBrowser = () => chromium.launchPersistentContext(PROFILE_DIR, { headless: !headed, viewport: { width: 1280, height: 1100 }, locale: 'it-IT', timezoneId: 'Europe/Rome' });
+// Once in a while the browser does not start. Without a second try the whole day would be lost.
+const ctx = await openBrowser().catch(async (e) => {
+  console.log(`the browser did not start, trying once more: ${e.message}`);
+  // A run that was cut off (the Mac shut down, Docker was closed) leaves its lock on the profile, and no later run could start. A fresh lock may be the login window.
+  const lock = path.join(PROFILE_DIR, 'SingletonLock');
+  const locked = await fs.lstat(lock).then((s) => s.mtimeMs, () => Date.now());
+  if (Date.now() - locked > 12 * 3600_000) await fs.rm(lock);
+  return openBrowser();
+});
 const page = ctx.pages()[0] ?? (await ctx.newPage());
 const items = []; // one entry per captured thing, read by extract.mjs
 const problems = [];
