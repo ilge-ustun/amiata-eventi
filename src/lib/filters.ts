@@ -151,11 +151,13 @@ export function initFilters() {
     const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a');
     if (!a) return;
     // "Parte di …": show the umbrella event even if the current filters hide it.
-    if (a.dataset.parent) {
+    const goto = a.dataset.parent ?? a.dataset.goto;
+    if (goto) {
       ev.preventDefault();
       st.view = 'tutti'; st.loc = 'Tutti'; st.types = []; st.day = null; st.mode = 'mese'; render();
-      document.getElementById(`ev-${a.dataset.parent}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      track('parent'); return;
+      const el = document.getElementById(`ev-${goto}`);
+      if (el) { if (el.hidden) { el.hidden = false; } el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+      track(a.dataset.parent ? 'parent' : 'programme-item'); return;
     }
     const art = a.closest<HTMLElement>('article');
     if (a.classList.contains('addcal')) track('calendar-all');
