@@ -363,8 +363,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                             <details class="more">
                               <summary><span class="open">{ui.progMore} ({hidden})</span><span class="close">{ui.progLess}</span></summary>
                               {restAhead.length > 0 && <ol class="prog cont">{restAhead.map(row)}</ol>}
-                              {restOver.length > 0 && <p class="over-h">{ui.overDays}</p>}
-                              {restOver.length > 0 && <ol class="prog cont">{restOver.map(row)}</ol>}
+                              {restOver.length > 0 && <details class="over"><summary>{ui.overDays} ({restOver.length})</summary><ol class="prog cont">{restOver.map(row)}</ol></details>}
                             </details>
                           )}
                         </>
