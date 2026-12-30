@@ -472,27 +472,629 @@
     "parent": "2026-12-02-arcidosso-natale-di-luce"
   },
   {
+    "id": "2026-12-04-santa-fiora-santa-fiora-si-accende",
+    "title": {
+      "it": "Santa Fiora si accende",
+      "en": "Santa Fiora Lights Up"
+    },
+    "summary": {
+      "it": "Il Natale di Santa Fiora «intorno al fuoco»: concerti, teatro, escursioni e giochi della tradizione, con la Fiaccolata del 30 dicembre.",
+      "en": "Christmas “around the fire” in Santa Fiora: concerts, theatre, walks and traditional games, with the Fiaccolata on 30 December."
+    },
+    "start": "2026-12-04",
+    "end": "2027-01-09",
+    "village": "Santa Fiora",
+    "categories": [
+      "famiglia",
+      "cultura",
+      "musica"
+    ],
+    "programme": [
+      {
+        "start": "2026-12-04T10:00",
+        "title": {
+          "it": "Miniere e minatori – incontro degli ex minatori con gli studenti e visita al museo",
+          "en": "Mines and Miners – former miners meet students, with a visit to the museum"
+        },
+        "venue": "Museo delle Miniere"
+      },
+      {
+        "start": "2026-12-04T16:00",
+        "title": {
+          "it": "Si accende il Natale – accensione dell'albero con i canti dei bambini, poi merenda e giocoleria",
+          "en": "Christmas Lights Up – tree lighting with children's carols, then snacks and juggling"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-04T21:00",
+        "title": {
+          "it": "Torneo di panforte itinerante – 1ª tappa",
+          "en": "Travelling panforte-throwing tournament – round 1"
+        },
+        "venue": "Circolo Marroneto"
+      },
+      {
+        "start": "2026-12-05T21:00",
+        "title": {
+          "it": "Venerdì 13 – spettacolo teatrale",
+          "en": "Venerdì 13 (Friday the 13th) – theatre"
+        },
+        "venue": "Teatro Camilleri"
+      },
+      {
+        "start": "2026-12-06T10:00",
+        "title": {
+          "it": "Festeggiamenti in onore di Santa Barbara",
+          "en": "Celebrations for St Barbara, patron saint of miners"
+        }
+      },
+      {
+        "start": "2026-12-07T21:00",
+        "title": {
+          "it": "Torneo di panforte itinerante – 2ª tappa",
+          "en": "Travelling panforte-throwing tournament – round 2"
+        },
+        "venue": "Circolo Bagnore"
+      },
+      {
+        "start": "2026-12-12T21:00",
+        "title": {
+          "it": "Torneo di panforte",
+          "en": "Panforte-throwing tournament"
+        },
+        "venue": "Circolo Bagnore"
+      },
+      {
+        "start": "2026-12-18T21:00",
+        "title": {
+          "it": "Torneo di panforte itinerante – 3ª tappa",
+          "en": "Travelling panforte-throwing tournament – round 3"
+        },
+        "venue": "Circolino Selva"
+      },
+      {
+        "start": "2026-12-19",
+        "end": "2027-01-06",
+        "title": {
+          "it": "Casa di Babbo Natale – laboratori e intrattenimento per bambini",
+          "en": "Santa Claus's House – workshops and entertainment for children"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-19T15:00",
+        "title": {
+          "it": "Natale InSieme – villaggio di Natale con giochi e laboratori",
+          "en": "Natale InSieme – Christmas village with games and workshops"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-19T19:00",
+        "title": {
+          "it": "Apericena aspettando il Natale",
+          "en": "Aperitif supper waiting for Christmas"
+        }
+      },
+      {
+        "start": "2026-12-19T21:00",
+        "title": {
+          "it": "Rumori fuori scena – spettacolo teatrale",
+          "en": "Noises Off – theatre"
+        },
+        "venue": "Teatro Camilleri"
+      },
+      {
+        "start": "2026-12-24T16:00",
+        "title": {
+          "it": "Merenda in attesa di Babbo Natale",
+          "en": "Snacks while waiting for Santa Claus"
+        },
+        "venue": "Sotto il portone"
+      },
+      {
+        "start": "2026-12-24T17:00",
+        "title": {
+          "it": "Arriva Babbo Natale con la slitta e gli elfi; giochi di circo con i folletti",
+          "en": "Santa Claus arrives with his sleigh and elves; circus games"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-26T09:00",
+        "title": {
+          "it": "Escursione \"Viaggio nel sottosuolo: miniere e sorgenti\"",
+          "en": "Guided walk \"Journey Underground: Mines and Springs\""
+        },
+        "venue": "Museo delle Miniere di Mercurio"
+      },
+      {
+        "start": "2026-12-26T17:30",
+        "title": {
+          "it": "Concerto di Natale della Corale Padre Corrado Vestri",
+          "en": "Christmas concert by the Padre Corrado Vestri choir"
+        },
+        "venue": "Pieve delle Sante Flora e Lucilla"
+      },
+      {
+        "start": "2026-12-26T19:00",
+        "title": {
+          "it": "La nevicata delle bolle di sapone – spettacolo di fuoco e trampolieri, con apericena",
+          "en": "Snowfall of Soap Bubbles – fire show and stilt walkers, with aperitif supper"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-26T21:00",
+        "title": {
+          "it": "Torneo di panforte itinerante – gran finale",
+          "en": "Travelling panforte-throwing tournament – grand final"
+        },
+        "venue": "Sala del Popolo, palazzo comunale"
+      },
+      {
+        "start": "2026-12-27",
+        "end": "2026-12-29",
+        "title": {
+          "it": "Mercatini di prodotti locali e artigianali",
+          "en": "Market of local food and crafts"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-27T15:30",
+        "title": {
+          "it": "Presentazione del libro \"I francescani alla SS. Trinità della Selva di Santa Fiora\"",
+          "en": "Book presentation: the Franciscans at the convent of Selva"
+        },
+        "venue": "Convento della SS. Trinità, Selva"
+      },
+      {
+        "start": "2026-12-27T17:00",
+        "title": {
+          "it": "Concerto del Coro dei Minatori di Santa Fiora",
+          "en": "Concert by the Santa Fiora Miners' Choir"
+        },
+        "venue": "Sotto il portone"
+      },
+      {
+        "start": "2026-12-27T18:30",
+        "title": {
+          "it": "Aspettando il Presepe vivente – accensione della carboniera e cena con piatti tipici",
+          "en": "Waiting for the living nativity – bonfire lighting and supper of local dishes"
+        },
+        "venue": "Montecatino"
+      },
+      {
+        "start": "2026-12-27T21:00",
+        "title": {
+          "it": "Apertura del Presepe vivente e musica degli zampognari",
+          "en": "Living nativity opens, with bagpipers"
+        },
+        "venue": "Montecatino"
+      },
+      {
+        "start": "2026-12-28T16:00",
+        "title": {
+          "it": "L'albero dei desideri: un augurio per il nuovo anno – spettacolo",
+          "en": "The Wishing Tree: a wish for the new year – show"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-28T18:30",
+        "title": {
+          "it": "Dixie Lovers in concerto",
+          "en": "Dixie Lovers in concert"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-29T10:00",
+        "title": {
+          "it": "Passeggiata narrata nel centro storico aspettando la Fiaccolata (su prenotazione)",
+          "en": "Storytelling walk through the old town before the Fiaccolata (booking required)"
+        },
+        "venue": "Centro storico"
+      },
+      {
+        "start": "2026-12-29T16:00",
+        "title": {
+          "it": "Il Grinch arriva a Santa Fiora! – spettacolo itinerante",
+          "en": "The Grinch comes to Santa Fiora! – street show"
+        },
+        "venue": "Via Roma e Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-30T18:00",
+        "title": {
+          "it": "Canti di Natale sotto l'albero, poi la Fiaccolata nel centro storico",
+          "en": "Carols under the tree, then the Fiaccolata through the old town"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-31T22:30",
+        "title": {
+          "it": "Ultimo dell'anno in piazza con la discoteca Kartika",
+          "en": "New Year's Eve in the square with the Kartika disco"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2027-01-01T17:30",
+        "title": {
+          "it": "Tradizionale concerto di Capodanno della Filarmonica Gioberto Pozzi",
+          "en": "Traditional New Year's concert by the town band"
+        },
+        "venue": "Teatro Camilleri"
+      },
+      {
+        "start": "2027-01-02T09:00",
+        "title": {
+          "it": "Escursione \"Viaggio nel sottosuolo: miniere e sorgenti\"",
+          "en": "Guided walk \"Journey Underground: Mines and Springs\""
+        },
+        "venue": "Museo delle Miniere di Mercurio"
+      },
+      {
+        "start": "2027-01-02T17:00",
+        "title": {
+          "it": "Festa d'inverno – accensione della fiaccola e buffet a offerta libera",
+          "en": "Winter Party – bonfire lighting and buffet, pay what you like"
+        },
+        "venue": "Circolo Bagnore"
+      },
+      {
+        "start": "2027-01-03T10:00",
+        "title": {
+          "it": "Escursioni di teatro \"Fate, Streghe e Magie al Sasso di Petorsola\" (fino alle 14 circa, pranzo al sacco)",
+          "en": "Theatre hike \"Fairies, Witches and Magic at Sasso di Petorsola\" (until about 2 pm, bring a packed lunch)"
+        },
+        "venue": "Sasso di Petorsola"
+      },
+      {
+        "start": "2027-01-05T17:00",
+        "title": {
+          "it": "Befanate tradizionali – canti della tradizione",
+          "en": "Traditional Befanate – Epiphany Eve songs"
+        },
+        "venue": "Frazioni di Santa Fiora"
+      },
+      {
+        "start": "2027-01-08T21:00",
+        "title": {
+          "it": "Torneo di panforte",
+          "en": "Panforte-throwing tournament"
+        },
+        "venue": "Circolo Marroneto"
+      },
+      {
+        "start": "2027-01-09T21:00",
+        "title": {
+          "it": "Collezioni con Pacifico – musica dal vivo e pianoforte",
+          "en": "Collezioni con Pacifico – live music and piano"
+        },
+        "venue": "Teatro Camilleri"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.97,
+    "updated_at": "2026-12-30"
+  },
+  {
     "id": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
     "title": {
       "it": "Meraviglia! Castel del Piano 2026/2027",
       "en": "Meraviglia! Christmas season in Castel del Piano 2026/2027"
     },
     "summary": {
-      "it": "Cartellone di appuntamenti per le feste natalizie, fino all'Epifania.",
-      "en": "A programme of holiday season events running until Epiphany."
+      "it": "Il Natale di Castel del Piano: mercatini, concerti, teatro e serate nelle contrade, con il Capodanno in piazza e la Befana.",
+      "en": "Christmas in Castel del Piano: markets, concerts, theatre and evenings in the town's contrade, with New Year's Eve in the square and the Befana."
     },
     "start": "2026-12-05",
     "end": "2027-01-06",
     "village": "Castel del Piano",
     "categories": [
       "famiglia",
-      "altro"
+      "cultura",
+      "musica"
+    ],
+    "programme": [
+      {
+        "start": "2026-12-05",
+        "end": "2026-12-08",
+        "title": {
+          "it": "Festa \"Il Loggione\" della Contrada Poggio",
+          "en": "\"Il Loggione\" party by Contrada Poggio"
+        },
+        "venue": "Piazza Colonna"
+      },
+      {
+        "start": "2026-12-05",
+        "end": "2027-01-08",
+        "title": {
+          "it": "Mercatino di Natale dell'officina solidale della Misericordia",
+          "en": "Christmas market of the Misericordia charity workshop"
+        },
+        "venue": "Via Marconi 9"
+      },
+      {
+        "start": "2026-12-05T16:00",
+        "title": {
+          "it": "Mercatini natalizi con prodotti tipici e artigianato",
+          "en": "Christmas market with local food and crafts"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-05T16:30",
+        "title": {
+          "it": "Presentazione del libro \"L'interpretabilità dell'intelligenza artificiale\"",
+          "en": "Book presentation: the interpretability of artificial intelligence"
+        },
+        "venue": "Palazzo Nerucci"
+      },
+      {
+        "start": "2026-12-05T17:00",
+        "title": {
+          "it": "Arrivo di Babbo Natale e apertura della Casa di Babbo Natale",
+          "en": "Santa Claus arrives and opens his house"
+        }
+      },
+      {
+        "start": "2026-12-05T18:00",
+        "title": {
+          "it": "Accensione dell'albero e delle luminarie con la street band Gruppo Sonoro Indipendente",
+          "en": "Tree and Christmas lights switched on, with the street band Gruppo Sonoro Indipendente"
+        }
+      },
+      {
+        "start": "2026-12-06",
+        "end": "2027-01-06",
+        "title": {
+          "it": "Mostra fotografica \"London Upside Down\"",
+          "en": "Photo exhibition \"London Upside Down\""
+        },
+        "venue": "Palazzo Nerucci, nuove sale"
+      },
+      {
+        "start": "2026-12-08T18:00",
+        "title": {
+          "it": "Accensione delle luminarie al gazebo",
+          "en": "Christmas lights switched on at the gazebo"
+        },
+        "venue": "Viale Vittorio Veneto"
+      },
+      {
+        "start": "2026-12-12",
+        "end": "2026-12-13",
+        "title": {
+          "it": "Mercatini natalizi",
+          "en": "Christmas market"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-12T21:15",
+        "end": "2026-12-13",
+        "title": {
+          "it": "Osteria dei miracoli – spettacolo teatrale della Contrada Borgo",
+          "en": "Osteria dei miracoli (The Inn of Miracles) – play by Contrada Borgo"
+        },
+        "venue": "Teatro Amiatino"
+      },
+      {
+        "start": "2026-12-16T16:30",
+        "title": {
+          "it": "Laboratori natalizi per bambini",
+          "en": "Christmas workshops for children"
+        },
+        "venue": "Piazza Vegni"
+      },
+      {
+        "start": "2026-12-18T20:00",
+        "title": {
+          "it": "Cena degli auguri della Contrada Borgo",
+          "en": "Christmas dinner of Contrada Borgo"
+        }
+      },
+      {
+        "start": "2026-12-19",
+        "title": {
+          "it": "Laboratori natalizi per bambini",
+          "en": "Christmas workshops for children"
+        },
+        "venue": "Via del Fattorone"
+      },
+      {
+        "start": "2026-12-19T17:00",
+        "title": {
+          "it": "Giochi di società con il Ludobus",
+          "en": "Board games with the Ludobus"
+        },
+        "venue": "Piazza Colonna"
+      },
+      {
+        "start": "2026-12-19T20:00",
+        "title": {
+          "it": "Cene degli auguri delle contrade Monumento e Poggio",
+          "en": "Christmas dinners of Contrada Monumento and Contrada Poggio"
+        }
+      },
+      {
+        "start": "2026-12-20T13:00",
+        "title": {
+          "it": "Pranzo degli auguri della Contrada Le Storte",
+          "en": "Christmas lunch of Contrada Le Storte"
+        }
+      },
+      {
+        "start": "2026-12-21T21:00",
+        "title": {
+          "it": "Giochi di Natale della Consulta delle Contrade",
+          "en": "Christmas games of the town's contrade"
+        },
+        "venue": "Sala consiliare"
+      },
+      {
+        "start": "2026-12-23",
+        "end": "2026-12-24",
+        "title": {
+          "it": "Tenda AVIS con dolci e vin brulé",
+          "en": "AVIS tent with sweets and mulled wine"
+        },
+        "venue": "Piazza Madonna"
+      },
+      {
+        "start": "2026-12-24T16:00",
+        "title": {
+          "it": "Babbobike – tour gratuito in e-bike",
+          "en": "Babbobike – free e-bike tour"
+        },
+        "venue": "Partenza da Piazza Guarnieri"
+      },
+      {
+        "start": "2026-12-24T16:00",
+        "title": {
+          "it": "Babbo rock! – concerto spettacolo per bambini (rinviato dal 19 dicembre)",
+          "en": "Babbo rock! – concert show for children (moved from 19 December)"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-24T17:00",
+        "title": {
+          "it": "Babbo Natale per le vie del paese",
+          "en": "Santa Claus around the streets of the town"
+        }
+      },
+      {
+        "start": "2026-12-26T21:00",
+        "title": {
+          "it": "Risuonano gli organi! – concerto",
+          "en": "The Organs Resound! – concert"
+        },
+        "venue": "Chiesa della Propositura"
+      },
+      {
+        "start": "2026-12-26T21:00",
+        "title": {
+          "it": "Tombola in contrada",
+          "en": "Tombola night"
+        },
+        "venue": "Contrada Le Storte"
+      },
+      {
+        "start": "2026-12-27T14:00",
+        "title": {
+          "it": "Triangolare \"Coppa dei Presidenti\"",
+          "en": "Three-team tournament \"Coppa dei Presidenti\""
+        },
+        "venue": "Stadio comunale"
+      },
+      {
+        "start": "2026-12-27T18:00",
+        "title": {
+          "it": "Concerto del Corpo Filarmonico G. Rossini e della Fazzi Vocal Band",
+          "en": "Concert by the G. Rossini town band and the Fazzi Vocal Band"
+        },
+        "venue": "Chiesa della Propositura"
+      },
+      {
+        "start": "2026-12-27T21:00",
+        "title": {
+          "it": "Giochi natalizi in contrada: Borgo in Piazza Vegni, Monumento in Via di Campogrande",
+          "en": "Christmas games in the contrade: Borgo in Piazza Vegni, Monumento in Via di Campogrande"
+        }
+      },
+      {
+        "start": "2026-12-28T17:30",
+        "title": {
+          "it": "Trekking gratuito \"Storia e tradizioni ciole\"",
+          "en": "Free walk on local history and traditions"
+        },
+        "venue": "Partenza da Piazza Madonna"
+      },
+      {
+        "start": "2026-12-28T21:00",
+        "title": {
+          "it": "Presepe vivente",
+          "en": "Living nativity"
+        },
+        "venue": "Centro storico"
+      },
+      {
+        "start": "2026-12-29T21:00",
+        "title": {
+          "it": "Cardellini del Fontanino in concerto",
+          "en": "Cardellini del Fontanino in concert"
+        },
+        "venue": "Teatro Amiatino"
+      },
+      {
+        "start": "2026-12-31T17:30",
+        "title": {
+          "it": "Accensione della fiaccola e scambio degli auguri con il vin brulé",
+          "en": "Bonfire lighting and New Year wishes with mulled wine"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-31T21:30",
+        "title": {
+          "it": "Capodanno in piazza – animazione e musica con Radio Toscana",
+          "en": "New Year's Eve in the square – entertainment and music with Radio Toscana"
+        },
+        "venue": "Piazza Madonna"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-06",
+        "title": {
+          "it": "Polenta in piazza",
+          "en": "Polenta in the square"
+        },
+        "venue": "Piazza Madonna"
+      },
+      {
+        "start": "2027-01-05T18:00",
+        "title": {
+          "it": "La Befana scende in piazza!",
+          "en": "The Befana comes down into the square!"
+        },
+        "venue": "Piazza Madonna"
+      },
+      {
+        "start": "2027-01-05T19:00",
+        "title": {
+          "it": "La Befana incontra i bambini",
+          "en": "The Befana meets the children"
+        },
+        "venue": "Piazza Colonna"
+      },
+      {
+        "start": "2027-01-05T20:00",
+        "title": {
+          "it": "Cena della Befana",
+          "en": "Befana dinner"
+        },
+        "venue": "Contrada Poggio e Contrada Monumento"
+      }
     ],
     "sources": [
       {
         "source_id": "ig-comune-casteldelpiano",
-        "url": "https://www.instagram.com/comunedicasteldelpiano/",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid0ebczggw43J5RXkgY7BvgFeGBqF32mbee9q3rhTbbcUbNdNUUdTxg3apkFw6ZSyacl",
+        "seen_at": "2026-12-30"
       },
       {
         "source_id": "fb-group-bello-casteldelpiano",
@@ -548,11 +1150,13 @@
     "categories": [
       "famiglia"
     ],
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
     "sources": [
       {
         "source_id": "fb-proloco-santafiora",
-        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "unverified",
@@ -616,28 +1220,181 @@
     ]
   },
   {
+    "id": "2026-12-28-abbadia-san-salvatore-al-cinema-teatro-amiata",
+    "title": {
+      "it": "Al Cinema Teatro Amiata",
+      "en": "At the Cinema Teatro Amiata"
+    },
+    "summary": {
+      "it": "Due film fino al 3 gennaio: «Bentornati al Sud» di Luca Miniero e «Avengers – Doomsday».",
+      "en": "Two films until 3 January: Luca Miniero's comedy “Bentornati al Sud” and “Avengers: Doomsday”."
+    },
+    "start": "2026-12-28",
+    "end": "2027-01-03",
+    "village": "Abbadia San Salvatore",
+    "venue": "Cinema Teatro Amiata",
+    "categories": [
+      "cultura"
+    ],
+    "programme": [
+      {
+        "start": "2026-12-28T17:00",
+        "title": {
+          "it": "Avengers – Doomsday",
+          "en": "Avengers: Doomsday"
+        }
+      },
+      {
+        "start": "2026-12-28T21:30",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2026-12-29T17:30",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2026-12-29T21:30",
+        "title": {
+          "it": "Avengers – Doomsday",
+          "en": "Avengers: Doomsday"
+        }
+      },
+      {
+        "start": "2026-12-30T17:00",
+        "title": {
+          "it": "Avengers – Doomsday",
+          "en": "Avengers: Doomsday"
+        }
+      },
+      {
+        "start": "2026-12-30T21:30",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-01T17:00",
+        "title": {
+          "it": "Avengers – Doomsday",
+          "en": "Avengers: Doomsday"
+        }
+      },
+      {
+        "start": "2027-01-01T21:30",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-02T16:00",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-02T18:00",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-02T21:30",
+        "title": {
+          "it": "Avengers – Doomsday",
+          "en": "Avengers: Doomsday"
+        }
+      },
+      {
+        "start": "2027-01-03T16:00",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-03T18:00",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-03T21:30",
+        "title": {
+          "it": "Avengers – Doomsday",
+          "en": "Avengers: Doomsday"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30362209440051690/",
+        "seen_at": "2026-12-30"
+      },
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30362206326718668/",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.95,
+    "updated_at": "2026-12-30"
+  },
+  {
     "id": "2026-12-30-santa-fiora-la-fiaccolata",
     "title": {
       "it": "La Fiaccolata",
       "en": "Torchlight Evening"
     },
     "summary": {
-      "it": "Serata organizzata dalla Pro Loco in Via dell'Olmo, con tortelli al tartufo o burro e salvia, panini con acciughe e altro.",
-      "en": "An evening hosted by the Pro Loco in Via dell'Olmo, with truffle or butter-and-sage tortelli, anchovy sandwiches and more."
+      "it": "Canti sotto l'albero, accensione delle carboniere e festa per le vie del borgo; tortelli e panini della Pro Loco in Via dell'Olmo.",
+      "en": "Carols under the tree, bonfires and a street party through the old town; tortelli and sandwiches from the Pro Loco in Via dell'Olmo."
     },
     "start": "2026-12-30T18:00",
     "village": "Santa Fiora",
-    "venue": "Via dell'Olmo",
+    "venue": "Piazza Garibaldi e centro storico",
     "categories": [
       "sagra",
       "altro",
       "musica"
     ],
+    "programme": [
+      {
+        "start": "2026-12-30T18:00",
+        "title": {
+          "it": "Canti di Natale sotto l'albero",
+          "en": "Carols under the tree"
+        },
+        "venue": "Piazza Garibaldi"
+      },
+      {
+        "start": "2026-12-30",
+        "title": {
+          "it": "A seguire: accensione delle carboniere e festa per le vie del borgo",
+          "en": "Then: bonfire lighting and street party"
+        },
+        "venue": "Centro storico"
+      }
+    ],
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
     "sources": [
       {
         "source_id": "fb-proloco-santafiora",
-        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02ey8o4dMbLXWvidX5rCFpweDRVMAZzqUwKSuCHsyFzip65Wi3z397HizpjsUHheNpl",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "unverified",
@@ -726,31 +1483,33 @@
     ]
   },
   {
-    "id": "2026-12-31-santa-fiora-capodanno-in-piazza",
+    "id": "2026-12-31-castel-del-piano-accensione-della-fiaccola",
     "title": {
-      "it": "Capodanno in piazza",
-      "en": "New Year's Eve in the Square"
+      "it": "Accensione della fiaccola e scambio degli auguri",
+      "en": "Bonfire Lighting and New Year Wishes"
     },
     "summary": {
-      "it": "Festa in piazza per salutare il nuovo anno.",
-      "en": "An open-air party in the square to welcome the new year."
+      "it": "La fiaccola di fine anno in piazza, poi lo scambio degli auguri con il vin brulé.",
+      "en": "The end-of-year bonfire in the square, then New Year wishes over mulled wine."
     },
-    "start": "2026-12-31",
-    "village": "Santa Fiora",
+    "start": "2026-12-31T17:30",
+    "village": "Castel del Piano",
     "venue": "Piazza Garibaldi",
     "categories": [
-      "serate",
-      "musica"
+      "famiglia",
+      "altro"
     ],
+    "part_of": "Meraviglia!",
+    "parent": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
     "sources": [
       {
-        "source_id": "fb-proloco-santafiora",
-        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
-        "seen_at": "2026-12-29"
+        "source_id": "ig-comune-casteldelpiano",
+        "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid0ebczggw43J5RXkgY7BvgFeGBqF32mbee9q3rhTbbcUbNdNUUdTxg3apkFw6ZSyacl",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "unverified",
-    "confidence": 0.9,
+    "confidence": 0.97,
     "updated_at": "2026-12-30"
   },
   {
@@ -760,29 +1519,130 @@
       "en": "New Year's Eve in the square in Castel del Piano"
     },
     "summary": {
-      "it": "Festa di Capodanno in piazza, in diretta su Radio Toscana.",
-      "en": "New Year's Eve party in the square, broadcast live on Radio Toscana."
+      "it": "Animazione e musica in piazza dalle 21:30, in diretta su Radio Toscana dalle 22 a mezzanotte.",
+      "en": "Entertainment and music in the square from 9:30 pm, live on Radio Toscana from 10 pm to midnight."
     },
-    "start": "2026-12-31T22:00",
+    "start": "2026-12-31T21:30",
     "village": "Castel del Piano",
     "categories": [
       "serate",
       "musica"
     ],
+    "venue": "Piazza Madonna",
+    "programme": [
+      {
+        "start": "2026-12-31T21:30",
+        "title": {
+          "it": "Animazione e musica in piazza",
+          "en": "Entertainment and music in the square"
+        },
+        "venue": "Piazza Madonna"
+      },
+      {
+        "start": "2026-12-31T22:00",
+        "title": {
+          "it": "In diretta su Radio Toscana fino a mezzanotte",
+          "en": "Live on Radio Toscana until midnight"
+        },
+        "venue": "Piazza Madonna"
+      }
+    ],
+    "part_of": "Meraviglia!",
+    "parent": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
     "sources": [
       {
         "source_id": "ig-comune-casteldelpiano",
-        "url": "https://www.instagram.com/comunedicasteldelpiano/",
-        "seen_at": "2026-12-29"
+        "url": "https://www.instagram.com/comunedicasteldelpiano/p/DhhxuBkjO7O/",
+        "seen_at": "2026-12-30"
       },
       {
         "source_id": "ig-comune-casteldelpiano",
-        "url": "https://www.instagram.com/comunedicasteldelpiano/p/DhhxuBkjO7O/",
+        "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid0ebczggw43J5RXkgY7BvgFeGBqF32mbee9q3rhTbbcUbNdNUUdTxg3apkFw6ZSyacl",
         "seen_at": "2026-12-30"
       }
     ],
     "status": "unverified",
     "confidence": 0.98,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2026-12-31-santa-fiora-capodanno-in-piazza",
+    "title": {
+      "it": "Ultimo dell'anno in piazza con Kartika",
+      "en": "New Year's Eve in the Square with Kartika"
+    },
+    "summary": {
+      "it": "La notte di San Silvestro in piazza con la discoteca Kartika, dalle 22:30.",
+      "en": "New Year's Eve in the square with the Kartika disco, from 10:30 pm."
+    },
+    "start": "2026-12-31T22:30",
+    "village": "Santa Fiora",
+    "venue": "Piazza Garibaldi",
+    "categories": [
+      "serate",
+      "musica"
+    ],
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.9,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-01-abbadia-san-salvatore-proiezione-film-bentornati-al-sud",
+    "title": {
+      "it": "Al cinema: Bentornati al Sud e Avengers – Doomsday",
+      "en": "At the cinema: Bentornati al Sud and Avengers: Doomsday"
+    },
+    "summary": {
+      "it": "Alle 17 «Avengers – Doomsday», alle 21:30 «Bentornati al Sud».",
+      "en": "“Avengers: Doomsday” at 5 pm, “Bentornati al Sud” at 9:30 pm."
+    },
+    "start": "2027-01-01T17:00",
+    "village": "Abbadia San Salvatore",
+    "venue": "Cinema Teatro Amiata",
+    "categories": [
+      "cultura"
+    ],
+    "programme": [
+      {
+        "start": "2027-01-01T17:00",
+        "title": {
+          "it": "Avengers – Doomsday",
+          "en": "Avengers: Doomsday"
+        }
+      },
+      {
+        "start": "2027-01-01T21:30",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      }
+    ],
+    "part_of": "Al Cinema Teatro Amiata",
+    "parent": "2026-12-28-abbadia-san-salvatore-al-cinema-teatro-amiata",
+    "sources": [
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30362209440051690/",
+        "seen_at": "2026-12-30"
+      },
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30362206326718668/",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.95,
     "updated_at": "2026-12-30"
   },
   {
@@ -801,38 +1661,13 @@
     "categories": [
       "musica"
     ],
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
     "sources": [
       {
         "source_id": "fb-proloco-santafiora",
-        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
-        "seen_at": "2026-12-29"
-      }
-    ],
-    "status": "unverified",
-    "confidence": 0.85,
-    "updated_at": "2026-12-30"
-  },
-  {
-    "id": "2027-01-01-abbadia-san-salvatore-proiezione-film-bentornati-al-sud",
-    "title": {
-      "it": "Proiezione film \"Bentornati al Sud\"",
-      "en": "Film screening: \"Bentornati al Sud\""
-    },
-    "summary": {
-      "it": "Serata al cinema con la commedia di Luca Miniero.",
-      "en": "An evening screening of Luca Miniero's comedy."
-    },
-    "start": "2027-01-01T21:30",
-    "village": "Abbadia San Salvatore",
-    "venue": "Cinema Teatro Amiata",
-    "categories": [
-      "cultura"
-    ],
-    "sources": [
-      {
-        "source_id": "fb-group-chesifa",
-        "url": "https://www.facebook.com/groups/877544668944891",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "unverified",
@@ -846,26 +1681,29 @@
       "en": "Guided Walk: Journey Underground, Mines and Springs"
     },
     "summary": {
-      "it": "Itinerario a piedi tra il museo minerario e l'acquedotto lungo la via dell'acqua.",
-      "en": "A walk from the mercury mining museum to the Fiora aqueduct along the water route."
+      "it": "A piedi per circa 2 km dal museo minerario alle sorgenti dell'acquedotto; ritrovo al museo, in Piazza Garibaldi 25.",
+      "en": "A 2 km walk from the mining museum to the springs of the aqueduct; meet at the museum, Piazza Garibaldi 25."
     },
-    "start": "2027-01-02",
+    "start": "2027-01-02T09:00",
     "village": "Santa Fiora",
     "venue": "Dal Museo delle Miniere di Mercurio all'Acquedotto del Fiora",
     "categories": [
       "sport",
       "cultura"
     ],
+    "price": "15 €, sotto i 16 anni 6 €",
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
     "sources": [
       {
         "source_id": "fb-proloco-santafiora",
-        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
       },
       {
         "source_id": "fb-group-chesifa",
-        "url": "https://www.facebook.com/groups/877544668944891",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30377728908499743/",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "confirmed",
@@ -875,12 +1713,12 @@
   {
     "id": "2027-01-02-abbadia-san-salvatore-proiezione-film-bentornati-al-sud",
     "title": {
-      "it": "Proiezione film \"Bentornati al Sud\"",
-      "en": "Film screening: \"Bentornati al Sud\""
+      "it": "Al cinema: Bentornati al Sud e Avengers – Doomsday",
+      "en": "At the cinema: Bentornati al Sud and Avengers: Doomsday"
     },
     "summary": {
-      "it": "Doppio spettacolo pomeridiano, alle 16 e alle 18, della commedia di Luca Miniero.",
-      "en": "Two afternoon screenings, at 4pm and 6pm, of Luca Miniero's comedy."
+      "it": "Alle 16 e alle 18 «Bentornati al Sud», alle 21:30 «Avengers – Doomsday».",
+      "en": "“Bentornati al Sud” at 4 pm and 6 pm, “Avengers: Doomsday” at 9:30 pm."
     },
     "start": "2027-01-02T16:00",
     "village": "Abbadia San Salvatore",
@@ -888,15 +1726,45 @@
     "categories": [
       "cultura"
     ],
+    "programme": [
+      {
+        "start": "2027-01-02T16:00",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-02T18:00",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-02T21:30",
+        "title": {
+          "it": "Avengers – Doomsday",
+          "en": "Avengers: Doomsday"
+        }
+      }
+    ],
+    "part_of": "Al Cinema Teatro Amiata",
+    "parent": "2026-12-28-abbadia-san-salvatore-al-cinema-teatro-amiata",
     "sources": [
       {
         "source_id": "fb-group-chesifa",
-        "url": "https://www.facebook.com/groups/877544668944891",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30362209440051690/",
+        "seen_at": "2026-12-30"
+      },
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30362206326718668/",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "unverified",
-    "confidence": 0.85,
+    "confidence": 0.95,
     "updated_at": "2026-12-30"
   },
   {
@@ -930,6 +1798,37 @@
     "parent": "2026-12-02-arcidosso-natale-di-luce"
   },
   {
+    "id": "2027-01-02-santa-fiora-festa-d-inverno",
+    "title": {
+      "it": "Festa d'inverno",
+      "en": "Winter Party"
+    },
+    "summary": {
+      "it": "Accensione della fiaccola e buffet a offerta libera al circolo di Bagnore.",
+      "en": "Bonfire lighting and a pay-what-you-like buffet at the Bagnore social club."
+    },
+    "start": "2027-01-02T17:00",
+    "village": "Santa Fiora",
+    "place": "Bagnore",
+    "venue": "Circolo Bagnore",
+    "categories": [
+      "sagra",
+      "altro"
+    ],
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.97,
+    "updated_at": "2026-12-30"
+  },
+  {
     "id": "2027-01-03-piancastagnaio-forest-bathing-nei-boschi-di-piancastagnaio",
     "title": {
       "it": "Forest bathing nei boschi di Piancastagnaio",
@@ -949,8 +1848,8 @@
     "sources": [
       {
         "source_id": "fb-proloco-piancastagnaio",
-        "url": "https://www.facebook.com/piancastagnaioproloco/",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/piancastagnaioproloco/posts/pfbid02JjZc1XLMEiEsUA7HcNBqmfMmRU784LBWVqYPtKAiExs5AyHZahARoa7N94yfiKrzl",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "unverified",
@@ -994,8 +1893,8 @@
       "en": "Theatre Hikes (Fairies, Witches and Magic at Sasso di Petorsola)"
     },
     "summary": {
-      "it": "Escursione teatrale a tema fiabesco al Sasso di Petorsola.",
-      "en": "A fairy-tale themed theatrical hike to Sasso di Petorsola."
+      "it": "Escursione teatrale a tema fiabesco al Sasso di Petorsola, dalle 10 alle 14 circa, con pranzo al sacco.",
+      "en": "A fairy-tale themed theatrical hike to Sasso di Petorsola, from 10 am to about 2 pm, with a packed lunch."
     },
     "start": "2027-01-03T10:00",
     "end": "2027-01-03T14:00",
@@ -1006,16 +1905,18 @@
       "sport",
       "famiglia"
     ],
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
     "sources": [
       {
         "source_id": "fb-group-chesifa",
-        "url": "https://www.facebook.com/groups/877544668944891",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30366790779593556/",
+        "seen_at": "2026-12-30"
       },
       {
         "source_id": "fb-proloco-santafiora",
-        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "confirmed",
@@ -1053,6 +1954,63 @@
     "part_of": "Natale di Luce"
   },
   {
+    "id": "2027-01-03-abbadia-san-salvatore-al-cinema",
+    "title": {
+      "it": "Al cinema: Bentornati al Sud e Avengers – Doomsday",
+      "en": "At the cinema: Bentornati al Sud and Avengers: Doomsday"
+    },
+    "summary": {
+      "it": "Alle 16 e alle 18 «Bentornati al Sud», alle 21:30 «Avengers – Doomsday».",
+      "en": "“Bentornati al Sud” at 4 pm and 6 pm, “Avengers: Doomsday” at 9:30 pm."
+    },
+    "start": "2027-01-03T16:00",
+    "village": "Abbadia San Salvatore",
+    "venue": "Cinema Teatro Amiata",
+    "categories": [
+      "cultura"
+    ],
+    "programme": [
+      {
+        "start": "2027-01-03T16:00",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-03T18:00",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-03T21:30",
+        "title": {
+          "it": "Avengers – Doomsday",
+          "en": "Avengers: Doomsday"
+        }
+      }
+    ],
+    "part_of": "Al Cinema Teatro Amiata",
+    "parent": "2026-12-28-abbadia-san-salvatore-al-cinema-teatro-amiata",
+    "sources": [
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30362209440051690/",
+        "seen_at": "2026-12-30"
+      },
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30362206326718668/",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.95,
+    "updated_at": "2026-12-30"
+  },
+  {
     "id": "2027-01-03-arcidosso-panfortata-di-inizio-anno",
     "title": {
       "it": "Panfortata di inizio anno",
@@ -1088,8 +2046,8 @@
       "en": "Polenta in the Square"
     },
     "summary": {
-      "it": "Tre giorni di polenta in piazza organizzati dalla Contrada Borgo, con programma completo ancora da annunciare.",
-      "en": "Three days of polenta in the square hosted by Contrada Borgo, with the full programme still to be announced."
+      "it": "Tre giorni di polenta in piazza con la Contrada Borgo; il programma completo è ancora da annunciare.",
+      "en": "Three days of polenta in the square with Contrada Borgo; the full programme is still to be announced."
     },
     "start": "2027-01-04",
     "end": "2027-01-06",
@@ -1098,14 +2056,21 @@
     "categories": [
       "sagra"
     ],
+    "part_of": "Meraviglia!",
+    "parent": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
     "sources": [
       {
         "source_id": "fb-group-chesifa",
-        "url": "https://www.facebook.com/groups/877544668944891",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30380418391564128/",
+        "seen_at": "2026-12-30"
+      },
+      {
+        "source_id": "ig-comune-casteldelpiano",
+        "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid0ebczggw43J5RXkgY7BvgFeGBqF32mbee9q3rhTbbcUbNdNUUdTxg3apkFw6ZSyacl",
+        "seen_at": "2026-12-30"
       }
     ],
-    "status": "unverified",
+    "status": "confirmed",
     "confidence": 0.75,
     "updated_at": "2026-12-30"
   },
@@ -1119,22 +2084,111 @@
       "it": "I canti tradizionali della vigilia dell'Epifania nelle frazioni.",
       "en": "Traditional Epiphany Eve singing around the hamlets of Santa Fiora."
     },
-    "start": "2027-01-05",
+    "start": "2027-01-05T17:00",
     "village": "Santa Fiora",
     "venue": "Frazioni di Santa Fiora",
     "categories": [
       "musica",
       "altro"
     ],
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
     "sources": [
       {
         "source_id": "fb-proloco-santafiora",
-        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "unverified",
     "confidence": 0.8,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-05-castel-del-piano-la-befana-scende-in-piazza",
+    "title": {
+      "it": "La Befana scende in piazza!",
+      "en": "The Befana Comes Down into the Square!"
+    },
+    "summary": {
+      "it": "L'arrivo della Befana in piazza con il soccorso alpino dell'Amiata.",
+      "en": "The Befana comes down into the square with the Amiata mountain rescue team."
+    },
+    "start": "2027-01-05T18:00",
+    "village": "Castel del Piano",
+    "venue": "Piazza Madonna",
+    "categories": [
+      "famiglia"
+    ],
+    "part_of": "Meraviglia!",
+    "parent": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
+    "sources": [
+      {
+        "source_id": "ig-comune-casteldelpiano",
+        "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid0ebczggw43J5RXkgY7BvgFeGBqF32mbee9q3rhTbbcUbNdNUUdTxg3apkFw6ZSyacl",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.97,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-05-castel-del-piano-la-befana-incontra-i-bambini",
+    "title": {
+      "it": "La Befana incontra i bambini",
+      "en": "The Befana Meets the Children"
+    },
+    "summary": {
+      "it": "Incontro dei bambini con la Befana, organizzato dalla Contrada Poggio.",
+      "en": "Children meet the Befana, hosted by Contrada Poggio."
+    },
+    "start": "2027-01-05T19:00",
+    "village": "Castel del Piano",
+    "venue": "Piazza Colonna",
+    "categories": [
+      "famiglia"
+    ],
+    "part_of": "Meraviglia!",
+    "parent": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
+    "sources": [
+      {
+        "source_id": "ig-comune-casteldelpiano",
+        "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid0ebczggw43J5RXkgY7BvgFeGBqF32mbee9q3rhTbbcUbNdNUUdTxg3apkFw6ZSyacl",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.97,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-05-castel-del-piano-cena-della-befana",
+    "title": {
+      "it": "Cena della Befana",
+      "en": "Befana Dinner"
+    },
+    "summary": {
+      "it": "Cene della vigilia dell'Epifania nelle contrade Poggio e Monumento.",
+      "en": "Epiphany Eve dinners hosted by Contrada Poggio and Contrada Monumento."
+    },
+    "start": "2027-01-05T20:00",
+    "village": "Castel del Piano",
+    "venue": "Contrada Poggio e Contrada Monumento",
+    "categories": [
+      "sagra"
+    ],
+    "part_of": "Meraviglia!",
+    "parent": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
+    "sources": [
+      {
+        "source_id": "ig-comune-casteldelpiano",
+        "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid0ebczggw43J5RXkgY7BvgFeGBqF32mbee9q3rhTbbcUbNdNUUdTxg3apkFw6ZSyacl",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.97,
     "updated_at": "2026-12-30"
   },
   {
@@ -1176,22 +2230,54 @@
       "it": "Torneo del tradizionale gioco del lancio del panforte.",
       "en": "A tournament of the traditional panforte-tossing game."
     },
-    "start": "2027-01-08",
+    "start": "2027-01-08T21:00",
     "village": "Santa Fiora",
     "place": "Marroneto",
     "venue": "Circolo di Marroneto",
     "categories": [
       "altro"
     ],
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
     "sources": [
       {
         "source_id": "fb-proloco-santafiora",
-        "url": "https://www.facebook.com/proloco.comunedisantafiora/",
-        "seen_at": "2026-12-29"
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
       }
     ],
     "status": "unverified",
     "confidence": 0.7,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-09-santa-fiora-collezioni-con-pacifico",
+    "title": {
+      "it": "Collezioni con Pacifico",
+      "en": "Collezioni con Pacifico"
+    },
+    "summary": {
+      "it": "Serata a teatro con musica dal vivo e pianoforte.",
+      "en": "An evening at the theatre with live music and piano."
+    },
+    "start": "2027-01-09T21:00",
+    "village": "Santa Fiora",
+    "venue": "Teatro Camilleri",
+    "categories": [
+      "musica",
+      "cultura"
+    ],
+    "part_of": "Santa Fiora si accende",
+    "parent": "2026-12-04-santa-fiora-santa-fiora-si-accende",
+    "sources": [
+      {
+        "source_id": "fb-proloco-santafiora",
+        "url": "https://www.facebook.com/proloco.comunedisantafiora/posts/pfbid02XkrqVB5fqvsztGRUNh84KkbjMLyTtsUaHS6erW341W88F5PzETHCPCu215nYKGnwl",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.97,
     "updated_at": "2026-12-30"
   }
 ]
