@@ -14,6 +14,7 @@ node collector/extract.mjs || { notify "extraction failed"; exit 1; }
 node collector/merge.mjs || { notify "merge failed"; exit 1; }
 node collector/review-submissions.mjs || notify "submission review failed"
 [ -s "${AMIATA_HOME:-$HOME/.amiata}/review-unsure.txt" ] && notify "Organizer pages need your decision: see review-unsure.txt"
+ls "${AMIATA_HOME:-$HOME/.amiata}"/submitted-held/*.json >/dev/null 2>&1 && notify "Events sent by organizers wait for your approval (submitted-held/)"
 if ! git diff --quiet data/events.json data/sources.json; then
   git add data/events.json data/sources.json && git commit -qm "events: update $(date +%F)" && git push -q || notify "git push failed"
 fi

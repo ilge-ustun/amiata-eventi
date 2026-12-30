@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
       ...(dtend ? [`DTEND${dtend}`] : []),
       `SUMMARY:${esc(e.title.it)}`,
       `LOCATION:${esc([e.venue, e.village].filter(Boolean).join(', '))}`,
-      `URL:${e.sources[0].url}`,
+      ...(e.sources.find((x) => x.url) ? [`URL:${e.sources.find((x) => x.url)!.url}`] : []),
       'END:VEVENT',
     );
   }

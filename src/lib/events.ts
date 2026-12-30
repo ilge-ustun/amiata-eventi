@@ -56,7 +56,8 @@ export const CONTACT_EMAIL = '';
 export const MADE_BY = 'AmmodoLab';
 
 export const sources = rawSources as Source[];
-export const sourceName = (id: string) => sources.find((s) => s.id === id)?.name ?? id;
+export const ORGANIZER_SOURCE = 'organizer';
+export const sourceName = (id: string, lang: Lang = 'it') => id === ORGANIZER_SOURCE ? (lang === 'en' ? 'Sent by the organizer' : 'Segnalato dall’organizzatore') : sources.find((s) => s.id === id)?.name ?? id;
 
 /** Group by the first day that is still relevant: an event that started yesterday and runs until Sunday shows under today. */
 export function groupByDay(events: EventItem[]): [string, EventItem[]][] {

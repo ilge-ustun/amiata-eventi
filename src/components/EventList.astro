@@ -24,7 +24,7 @@ const ui = {
     emptyMine: 'Non hai ancora eventi salvati. Tocca «☆ Mi interessa» su un evento: resta salvato solo su questo dispositivo, senza account.',
     icsMine: 'Aggiungi i miei eventi al calendario', icsHint: 'Scarica un file .ics con solo gli eventi salvati: aprilo e finiscono nel calendario del telefono o di Google, con un promemoria il giorno prima.',
     icsAll: 'Calendario iCal', other: 'English', otherHref: `${base}/en/`, cancelled: 'Annullato', unverified: 'Da verificare',
-    organizer: 'Sei un organizzatore? Segnala la tua pagina', organizerHref: `${base}/segnala/`, past: 'Eventi passati', ended: 'Concluso', madeBy: 'Ideato e realizzato da', madeFor: ', per vivere l’Amiata, un evento alla volta.', tagline: 'AmmodoLab: idee e strumenti digitali per il territorio.', contact: 'Sei un organizzatore e vuoi correggere o rimuovere un evento? Scrivi a',
+    organizer: 'Sei un organizzatore? Segnala la tua pagina o un evento', organizerHref: `${base}/segnala/`, past: 'Eventi passati', ended: 'Concluso', madeBy: 'Ideato e realizzato da', madeFor: ', per vivere l’Amiata, un evento alla volta.', tagline: 'AmmodoLab: idee e strumenti digitali per il territorio.', contact: 'Sei un organizzatore e vuoi correggere o rimuovere un evento? Scrivi a',
     labels: { oggi: 'Oggi', weekend: 'Questo weekend', settimana: 'Prossimi 7 giorni', mese: 'Prossimi 30 giorni', miei: 'Mi interessa' },
     wd: ['D', 'L', 'M', 'M', 'G', 'V', 'S'], months: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
   },
@@ -40,7 +40,7 @@ const ui = {
     emptyMine: 'No saved events yet. Tap “☆ Interested” on an event: it is saved only on this device, no account needed.',
     icsMine: 'Add my events to my calendar', icsHint: 'Downloads an .ics file with only your saved events: open it to add them to your phone or Google calendar, with a reminder the day before.',
     icsAll: 'iCal calendar', other: 'Italiano', otherHref: `${base}/`, cancelled: 'Cancelled', unverified: 'Unverified',
-    organizer: 'Organizer? Send us your page', organizerHref: `${base}/en/submit/`, past: 'Past events', ended: 'Ended', madeBy: 'Conceived and built by', madeFor: ', to experience Amiata one event at a time.', tagline: 'AmmodoLab: digital ideas and tools for the local community.', contact: 'Organizer and want to fix or remove an event? Write to',
+    organizer: 'Organizer? Send us your page or an event', organizerHref: `${base}/en/submit/`, past: 'Past events', ended: 'Ended', madeBy: 'Conceived and built by', madeFor: ', to experience Amiata one event at a time.', tagline: 'AmmodoLab: digital ideas and tools for the local community.', contact: 'Organizer and want to fix or remove an event? Write to',
     labels: { oggi: 'Today', weekend: 'This weekend', settimana: 'Next 7 days', mese: 'Next 30 days', miei: 'Interested' },
     wd: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   },
@@ -272,7 +272,7 @@ const config = { ui, today: today(), base, lang };
         {events.map((e) => (
           <article class={`ev${e.status === 'cancelled' ? ' cancelled' : ''}`}
             data-id={e.id} data-start={e.start} data-end={e.end ?? ''} data-village={e.village} data-place={e.place ?? ''}
-            data-cats={e.categories.join(' ')} data-title={e.title[lang] ?? e.title.it} data-where={where(e)} data-url={e.sources[0]?.url}>
+            data-cats={e.categories.join(' ')} data-title={e.title[lang] ?? e.title.it} data-where={where(e)} data-url={e.sources.find((x) => x.url)?.url ?? ''}>
             <div class="date display"><span class="d">{e.start.slice(8, 10)}</span><span class="m">{fmt(e.start, { month: 'short' }).replace('.', '')} · {fmt(e.start, { weekday: 'long' })}</span></div>
             <div class="body">
               <div class="meta">
@@ -287,7 +287,7 @@ const config = { ui, today: today(), base, lang };
                 <button type="button" class="fav" data-fav={e.id} aria-pressed="false">☆ {ui.interested}</button>
                 <a class="addcal" href={`${base}/calendar.ics`}>{ui.calendar}</a>
                 <span>{e.status === 'confirmed' ? `${ui.verified}: ${new Set(e.sources.map((x) => x.source_id)).size} ${ui.sources}` : ui.unverified}</span>
-                {e.sources.map((src) => <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id)}</a>)}
+                {e.sources.map((src) => src.url ? <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id, lang)}</a> : <span class="by-org">{sourceName(src.source_id, lang)}</span>)}
               </div>
             </div>
             <script type="application/ld+json" set:html={JSON.stringify({
@@ -295,7 +295,7 @@ const config = { ui, today: today(), base, lang };
               name: e.title[lang] ?? e.title.it, startDate: e.start, endDate: e.end,
               eventStatus: e.status === 'cancelled' ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
               location: { '@type': 'Place', name: e.venue ?? e.place ?? e.village, address: { '@type': 'PostalAddress', addressLocality: e.place ?? e.village, addressRegion: 'Toscana', addressCountry: 'IT' } },
-              url: e.sources[0]?.url,
+              url: e.sources.find((x) => x.url)?.url,
             })} />
           </article>
         ))}
@@ -309,7 +309,7 @@ const config = { ui, today: today(), base, lang };
                   <div class="meta"><span class="flag">{ui.ended}</span>{e.categories.map((c) => <span class="tag">{s.categories[c]}</span>)}</div>
                   <h3 class="display">{e.title[lang] ?? e.title.it}</h3>
                   <p class="where">{where(e)}</p>
-                  <div class="actions">{e.sources.map((src) => <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id)}</a>)}</div>
+                  <div class="actions">{e.sources.map((src) => src.url ? <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id, lang)}</a> : <span class="by-org">{sourceName(src.source_id, lang)}</span>)}</div>
                 </div>
               </article>
             ))}

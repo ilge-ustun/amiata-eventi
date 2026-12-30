@@ -11,11 +11,19 @@ const t = {
   it: { title: 'Sei un organizzatore?', lead: 'Segnalaci la pagina Facebook o il profilo Instagram dove pubblicate i vostri eventi. La controlliamo e, se organizza eventi sull’Amiata, la aggiungiamo alle fonti: da lì i vostri eventi arrivano qui da soli.',
     url: 'Link alla pagina Facebook o al profilo Instagram', note: 'Note (facoltativo): chi siete, in quale paese', email: 'E-mail (facoltativa, solo per risponderti)', send: 'Invia',
     fix: 'Vuoi correggere o togliere un evento? Scrivilo nelle note, con il nome dell’evento.', ok: 'Grazie! La controlleremo nei prossimi giorni.', dup: 'Questa pagina ci è già stata segnalata. Grazie!',
-    err: { captcha: 'Verifica non riuscita, riprova.', too_many: 'Troppe segnalazioni oggi, riprova domani.', generic: 'Il link deve essere una pagina Facebook o un profilo Instagram (https://…).' }, back: '← Torna agli eventi', soon: 'Il modulo sarà attivo a breve.' },
+    err: { captcha: 'Verifica non riuscita, riprova.', too_many: 'Troppe segnalazioni oggi, riprova domani.', generic: 'Il link deve essere una pagina Facebook o un profilo Instagram (https://…).' }, back: '← Torna agli eventi', soon: 'Il modulo sarà attivo a breve.',
+    evTitle: 'Segnala un evento', evLead: 'Hai una locandina? Caricala qui, con due righe di descrizione se vuoi. La leggiamo, controlliamo data e luogo e la pubblichiamo con la dicitura «Segnalato dall’organizzatore».',
+    image: 'Locandina (foto o immagine, JPG o PNG)', desc: 'Descrizione (facoltativa): cosa, quando, dove, prezzo', contact: 'La tua e-mail (obbligatoria, solo per chiarimenti)', page: 'Pagina Facebook o Instagram dell’evento (facoltativa)',
+    privacy: 'Usiamo l’e-mail solo per contattarti se qualcosa non è chiaro: non viene pubblicata e viene cancellata entro 30 giorni. La locandina viene cancellata dopo l’analisi; sul sito pubblichiamo solo data, luogo, titolo e un breve riassunto.',
+    evOk: 'Grazie! Controlleremo l’evento e lo pubblicheremo se è tutto chiaro.', evErr: { too_big: 'Immagine troppo grande.', not_image: 'Il file deve essere un’immagine JPG, PNG o WebP.', contact: 'Serve un’e-mail valida.', no_image: 'Manca la locandina.' } },
   en: { title: 'Are you an organizer?', lead: 'Send us the Facebook page or Instagram profile where you post your events. We check it and, if it organizes events around Amiata, add it to our sources: your events then show up here on their own.',
     url: 'Link to the Facebook page or Instagram profile', note: 'Notes (optional): who you are, which village', email: 'E-mail (optional, only to reply to you)', send: 'Send',
     fix: 'Want to fix or remove an event? Say so in the notes, with the event name.', ok: 'Thank you! We will check it in the next few days.', dup: 'This page was already sent to us. Thank you!',
-    err: { captcha: 'Check failed, please try again.', too_many: 'Too many submissions today, try tomorrow.', generic: 'The link must be a Facebook page or an Instagram profile (https://…).' }, back: '← Back to events', soon: 'The form will be available soon.' },
+    err: { captcha: 'Check failed, please try again.', too_many: 'Too many submissions today, try tomorrow.', generic: 'The link must be a Facebook page or an Instagram profile (https://…).' }, back: '← Back to events', soon: 'The form will be available soon.',
+    evTitle: 'Send us an event', evLead: 'Got a poster? Upload it here, with a couple of lines if you like. We read it, check date and place, and publish it marked “Sent by the organizer”.',
+    image: 'Poster (photo or image, JPG or PNG)', desc: 'Description (optional): what, when, where, price', contact: 'Your e-mail (required, only for questions)', page: 'Facebook or Instagram page of the event (optional)',
+    privacy: 'We use your e-mail only to contact you if something is unclear: it is never published and is deleted within 30 days. The poster is deleted after it is read; the site shows only date, place, title and a short summary.',
+    evOk: 'Thank you! We will check the event and publish it if everything is clear.', evErr: { too_big: 'Image too large.', not_image: 'The file must be a JPG, PNG or WebP image.', contact: 'A valid e-mail is needed.', no_image: 'The poster is missing.' } },
 }[lang];
 ---
 <html lang={lang}>
@@ -50,6 +58,23 @@ const t = {
       <p class="msg" id="msg" role="status"></p>
     </form>
   ) : <p class="msg">{t.soon}</p>}
+
+  {endpoint && sitekey && (
+    <>
+      <h1 id="evento">{t.evTitle}</h1>
+      <p>{t.evLead}</p>
+      <form id="fe" data-endpoint={endpoint} data-ok={t.evOk} data-err={JSON.stringify({ ...t.err, ...t.evErr })}>
+        <label for="image">{t.image}</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required />
+        <label for="desc">{t.desc}</label><textarea id="desc" name="description" rows="4" maxlength="1500"></textarea>
+        <label for="page">{t.page}</label><input id="page" name="page" type="url" maxlength="300" placeholder="https://www.facebook.com/…" />
+        <label for="contact">{t.contact}</label><input id="contact" name="contact" type="email" required maxlength="120" />
+        <p class="hint">{t.privacy}</p>
+        <div class="cf-turnstile" data-sitekey={sitekey} style="margin-top:18px"></div>
+        <button type="submit">{t.send}</button>
+        <p class="msg" id="msge" role="status"></p>
+      </form>
+    </>
+  )}
 </main>
 <script>
   const f = document.getElementById('f') as HTMLFormElement | null;
@@ -65,6 +90,32 @@ const t = {
       if (j.ok) { msg.textContent = j.duplicate ? f.dataset.dup! : f.dataset.ok!; f.reset(); }
       else { msg.className = 'msg err'; msg.textContent = err[j.error] ?? err.generic; }
     } catch { msg.className = 'msg err'; msg.textContent = err.generic; }
+    (window as any).turnstile?.reset();
+  });
+
+  // Event poster: shrink in the browser (max 1600 px, JPEG) so uploads stay small and EXIF/location data is dropped.
+  async function shrink(file: File): Promise<Blob> {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', 0.85));
+  }
+  const fe = document.getElementById('fe') as HTMLFormElement | null;
+  fe?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const msg = document.getElementById('msge')!; const err = JSON.parse(fe.dataset.err!);
+    const d = new FormData(fe); msg.className = 'msg'; msg.textContent = '…';
+    try {
+      const file = d.get('image') as File;
+      const out = new FormData();
+      out.append('image', await shrink(file), 'poster.jpg');
+      for (const k of ['description', 'page', 'contact']) out.append(k, String(d.get(k) ?? ''));
+      out.append('token', String(d.get('cf-turnstile-response') ?? ''));
+      const r = await fetch(`${fe.dataset.endpoint}/submit-event`, { method: 'POST', body: out });
+      const j = await r.json();
+      if (j.ok) { msg.textContent = fe.dataset.ok!; fe.reset(); } else { msg.className = 'msg err'; msg.textContent = err[j.error] ?? err.generic; }
+    } catch { msg.className = 'msg err'; msg.textContent = err.not_image; }
     (window as any).turnstile?.reset();
   });
 </script>
