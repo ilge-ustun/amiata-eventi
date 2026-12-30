@@ -180,12 +180,12 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     .fav[aria-pressed="true"] { background:var(--red); color:#fff; }
     .addcal { display:flex; align-items:center; min-height:44px; padding:0 16px; background:var(--ink); color:#fff !important; text-decoration:none; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
     /* Dark full-width band, so the footer never reads as part of the past-events block. */
-    footer.foot { margin-top:72px; padding:44px 0 48px; font-size:14px; line-height:1.6; background:var(--ink); color:#ECEAE4; box-shadow:0 0 0 100vmax var(--ink); clip-path:inset(0 -100vmax -100vmax); }
+    footer.foot { margin-top:24px; padding:44px 0 48px; font-size:14px; line-height:1.6; background:var(--ink); color:#ECEAE4; }
     footer.foot a { color:#fff; }
     footer.foot p { margin:0 0 6px; } footer.foot .org { margin-bottom:28px; }
     footer.foot .agenda { font-family:Anton, Impact, sans-serif; font-size:44px; line-height:1; margin:0 0 8px; color:#fff; }
     footer.foot .by { font-size:18px; margin:0 0 28px; color:#ECEAE4; }
-    footer.foot .by .cura { font-family:Anton, Impact, sans-serif; font-size:24px; } footer.foot .by .brand { color:#FF5A4E; }
+    footer.foot .by .cura { font-family:Anton, Impact, sans-serif; font-size:24px; } footer.foot .by .brand { color:var(--red); }
     footer.foot .by .sl { color:#777; margin:0 4px; }
     footer.foot .auto { border-top:1px solid #444; padding-top:12px; font-size:15px; color:#bbb; }
     footer.foot .auto .ah { font-family:Anton, Impact, sans-serif; font-size:18px; color:#fff; }
@@ -430,16 +430,16 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
             ))}
           </details>
         )}
-        <footer class="foot">
-          {import.meta.env.PUBLIC_FORM_ENDPOINT && <p class="org"><a href={ui.organizerHref}><strong>{ui.organizer}</strong></a></p>}
-          {CONTACT_EMAIL && <p>{ui.contact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
-          <p class="agenda">{ui.agenda}</p>
-          <p class="by"><span class="cura">{ui.curaDi} <span class="brand">{MADE_BY}</span></span> <span class="sl">/</span> <span class="what">{ui.tagline.slice(MADE_BY.length + 2).replace(/\.$/, '')}</span></p>
-          <p class="auto"><span class="ah">{s.auto.split(':')[0]}:</span> {s.auto.split(':').slice(1).join(':').trim()}</p>
-        </footer>
       </main>
     </div>
   </div>
+  <footer class="foot"><div class="wrap">
+            {import.meta.env.PUBLIC_FORM_ENDPOINT && <p class="org"><a href={ui.organizerHref}><strong>{ui.organizer}</strong></a></p>}
+            {CONTACT_EMAIL && <p>{ui.contact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
+            <p class="agenda">{ui.agenda}</p>
+            <p class="by"><span class="cura">{ui.curaDi} <span class="brand">{MADE_BY}</span></span> <span class="sl">/</span> <span class="what">{ui.tagline.slice(MADE_BY.length + 2).replace(/\.$/, '')}</span></p>
+            <p class="auto"><span class="ah">{s.auto.split(':')[0]}:</span> {s.auto.split(':').slice(1).join(':').trim()}</p>
+  </div></footer>
 
   <script is:inline type="application/json" id="cfg" set:html={JSON.stringify(config)} />
   <script>
