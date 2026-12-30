@@ -13,7 +13,7 @@ const past = pastEvents();
 
 const ui = {
   it: {
-    region: 'Monte Amiata · Grosseto · Siena', h1a: 'Amiata', h1b: 'si fa festa',
+    h1a: 'Amiata', h1b: 'si fa festa',
     lead: 'Tutte le sagre, i concerti e le feste dei paesi della montagna, in un unico manifesto. Aggiornato ogni mattina.',
     when: 'Quando', today: 'Oggi', weekend: 'Weekend', week: '7 giorni', month: '30 giorni', orDay: 'Oppure un giorno',
     where: 'Dove', whereHint: 'Il comune include le sue frazioni', all: 'Tutta l’Amiata',
@@ -29,7 +29,7 @@ const ui = {
     wd: ['D', 'L', 'M', 'M', 'G', 'V', 'S'], months: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
   },
   en: {
-    region: 'Monte Amiata · Grosseto · Siena', h1a: 'Amiata', h1b: 'what’s on',
+    h1a: 'Amiata', h1b: 'what’s on',
     lead: 'Every food festival, concert and village feast on the mountain, on one poster. Updated every morning.',
     when: 'When', today: 'Today', weekend: 'Weekend', week: '7 days', month: '30 days', orDay: 'Or pick a day',
     where: 'Where', whereHint: 'A town includes its hamlets', all: 'All of Amiata',
@@ -86,7 +86,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     .display { font-family:Anton, Impact, sans-serif; font-weight:400; text-transform:uppercase; }
     .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
     .topbar { background:var(--red); color:#fff; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    .topbar .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:10px; padding-bottom:10px; }
+    .topbar .wrap { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:12px; padding-top:10px; padding-bottom:10px; }
     .topbar nav { display:flex; gap:20px; }
     .topbar a, .topbar button { color:#fff; background:none; border:0; padding:0; font:inherit; letter-spacing:inherit; text-transform:inherit; text-decoration:underline; }
     header.hero { padding:36px 0 24px; border-bottom:6px solid var(--ink); }
@@ -216,7 +216,6 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
 </head>
 <body>
   <div class="topbar"><div class="wrap">
-    <span>{ui.region}</span>
     <nav>
       <button type="button" data-view="miei">★ {ui.mineShort} (<span data-fav-count>0</span>)</button>
       <a href={`${base}/calendar.ics`}>{ui.icsAll}</a>
