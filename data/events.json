@@ -47,7 +47,9 @@
     "end": "2027-01-06",
     "village": "Arcidosso",
     "categories": [
-      "famiglia"
+      "famiglia",
+      "cultura",
+      "serate"
     ],
     "sources": [
       {
@@ -57,74 +59,417 @@
       }
     ],
     "status": "unverified",
-    "confidence": 0.95,
+    "confidence": 0.97,
     "updated_at": "2026-12-30",
     "programme": [
       {
+        "start": "2026-12-02",
+        "end": "2027-01-06",
+        "title": {
+          "it": "Presepi per il paese",
+          "en": "Nativity scenes around the village"
+        },
+        "venue": "Parco della Rimembranza, via Cavour, Chiesa di San Leonardo, Madonna Incoronata"
+      },
+      {
+        "start": "2026-12-02",
+        "end": "2027-01-06",
+        "title": {
+          "it": "Museo etnografico La casa dei secchi e dei triachi: sabato e domenica, altri giorni su prenotazione",
+          "en": "Ethnographic museum La casa dei secchi e dei triachi: weekends, other days by booking"
+        },
+        "venue": "Museo etnografico"
+      },
+      {
+        "start": "2026-12-02T21:00",
+        "title": {
+          "it": "Torneo di briscola",
+          "en": "Briscola card tournament"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-03T21:00",
+        "title": {
+          "it": "Torneo di briscola",
+          "en": "Briscola card tournament"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-04T21:00",
+        "title": {
+          "it": "Torneo di briscola",
+          "en": "Briscola card tournament"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-05",
+        "end": "2026-12-30",
+        "title": {
+          "it": "Mostra \"TEFRA\"",
+          "en": "\"TEFRA\" exhibition"
+        },
+        "venue": "Castello Aldobrandesco"
+      },
+      {
+        "start": "2026-12-05T16:00",
+        "end": "2026-12-08",
+        "title": {
+          "it": "Apertura Ga.Mu. Arterastra (16:00-18:30, su prenotazione)",
+          "en": "Ga.Mu. Arterastra open (16:00-18:30, booking required)"
+        },
+        "venue": "Ga.Mu. Arterastra"
+      },
+      {
+        "start": "2026-12-05T17:00",
+        "title": {
+          "it": "Inaugurazione mostra \"TEFRA\"",
+          "en": "Opening of the \"TEFRA\" exhibition"
+        },
+        "venue": "Castello Aldobrandesco"
+      },
+      {
+        "start": "2026-12-05T22:30",
+        "title": {
+          "it": "La notte delle cantine – serata discoteca",
+          "en": "Cellar Night – disco party"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-06",
+        "title": {
+          "it": "Apertura e benedizione del presepio artistico (dopo la messa)",
+          "en": "Opening and blessing of the artistic nativity scene (after Mass)"
+        },
+        "venue": "Via Cavour"
+      },
+      {
+        "start": "2026-12-06",
+        "end": "2027-01-06",
+        "title": {
+          "it": "Polo Museale: apertura 10-13 e 15:30-18:30 (chiuso lunedì, 25 dicembre, 1 e 6 gennaio)",
+          "en": "Museum complex open 10-13 and 15:30-18:30 (closed Mondays, 25 December, 1 and 6 January)"
+        },
+        "venue": "Castello Aldobrandesco"
+      },
+      {
+        "start": "2026-12-06T11:00",
+        "title": {
+          "it": "San Niccolò, patrono: celebrazione eucaristica",
+          "en": "St Nicholas, patron saint: Mass"
+        },
+        "venue": "Chiesa di San Niccolò"
+      },
+      {
+        "start": "2026-12-06T17:00",
+        "title": {
+          "it": "Accensione delle luminarie",
+          "en": "Switching on of the Christmas lights"
+        }
+      },
+      {
+        "start": "2026-12-07T15:30",
+        "title": {
+          "it": "Ruote in festa – laboratorio di riciclo creativo (incontro 1)",
+          "en": "Festive Wheels – creative recycling workshop (session 1)"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-08T18:00",
+        "title": {
+          "it": "Concerto Sisters & Brothers Gospel Choir Ensemble",
+          "en": "Sisters & Brothers Gospel Choir Ensemble concert"
+        },
+        "venue": "Chiesa di San Leonardo"
+      },
+      {
+        "start": "2026-12-08T19:00",
+        "title": {
+          "it": "Apericena",
+          "en": "Aperitif supper"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-08T21:00",
+        "title": {
+          "it": "Capercio in fiera – Mercante in fiera arcidossino",
+          "en": "Capercio in Fiera – local Mercante in Fiera card game"
+        }
+      },
+      {
+        "start": "2026-12-10T21:00",
+        "title": {
+          "it": "Torneo di briscola",
+          "en": "Briscola card tournament"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-11T21:00",
+        "title": {
+          "it": "Torneo di briscola – finale",
+          "en": "Briscola card tournament – final"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-12T15:30",
+        "title": {
+          "it": "Ruote in festa – laboratorio (incontro 2)",
+          "en": "Festive Wheels – workshop (session 2)"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-12T16:00",
+        "end": "2026-12-13",
+        "title": {
+          "it": "Apertura Ga.Mu. Arterastra (16:00-18:30, su prenotazione)",
+          "en": "Ga.Mu. Arterastra open (16:00-18:30, booking required)"
+        },
+        "venue": "Ga.Mu. Arterastra"
+      },
+      {
+        "start": "2026-12-18T14:30",
+        "title": {
+          "it": "Auguri di Natale con canti e poesie delle scuole",
+          "en": "School Christmas greetings with songs and poems"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-18T20:00",
+        "title": {
+          "it": "Cena di Natale",
+          "en": "Christmas dinner"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-18T21:00",
+        "title": {
+          "it": "Il burattino che sapeva sognare",
+          "en": "The Puppet Who Could Dream"
+        },
+        "venue": "Teatro degli Unanimi"
+      },
+      {
+        "start": "2026-12-19T15:30",
+        "title": {
+          "it": "Ruote in festa – installazione in paese e festa (incontro 3)",
+          "en": "Festive Wheels – village installation and party (session 3)"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-19T16:00",
+        "end": "2026-12-20",
+        "title": {
+          "it": "Apertura Ga.Mu. Arterastra (16:00-18:30, su prenotazione)",
+          "en": "Ga.Mu. Arterastra open (16:00-18:30, booking required)"
+        },
+        "venue": "Ga.Mu. Arterastra"
+      },
+      {
+        "start": "2026-12-19T16:30",
+        "title": {
+          "it": "Aspettando Natale con AVIS – aperitivo aperto a tutti",
+          "en": "Waiting for Christmas with AVIS – aperitif open to all"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-19T21:00",
+        "title": {
+          "it": "Il burattino che sapeva sognare",
+          "en": "The Puppet Who Could Dream"
+        },
+        "venue": "Teatro degli Unanimi"
+      },
+      {
+        "start": "2026-12-20T17:30",
+        "title": {
+          "it": "Saggi, pazzi e svalvolati – spettacolo",
+          "en": "Saggi, pazzi e svalvolati (Sages, Madmen and Oddballs) – show"
+        },
+        "venue": "Ala Sinistra, Montelaterone"
+      },
+      {
+        "start": "2026-12-20T21:00",
+        "title": {
+          "it": "Tradizionale tombolata di Natale",
+          "en": "Traditional Christmas tombola"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-21",
+        "end": "2027-01-06",
+        "title": {
+          "it": "Presepi in rima 2026",
+          "en": "Nativity Scenes in Rhyme 2026"
+        },
+        "venue": "Salaiola"
+      },
+      {
+        "start": "2026-12-23T21:00",
+        "title": {
+          "it": "Torneo di biliardino",
+          "en": "Table football tournament"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-24T15:00",
+        "title": {
+          "it": "Leggenda del Natale – scuola di musica della Arcidosso Street Band",
+          "en": "The Legend of Christmas – Arcidosso Street Band music school"
+        },
+        "venue": "Arcidosso"
+      },
+      {
+        "start": "2026-12-24T22:00",
+        "title": {
+          "it": "Messa della Vigilia, benedizione dei Bambinelli e Luce di Betlemme",
+          "en": "Christmas Eve Mass, blessing of Baby Jesus figures and Light of Bethlehem"
+        },
+        "venue": "Chiesa di San Leonardo"
+      },
+      {
+        "start": "2026-12-25T11:00",
+        "title": {
+          "it": "Celebrazione eucaristica di Natale",
+          "en": "Christmas Day Mass"
+        },
+        "venue": "Madonna Incoronata"
+      },
+      {
+        "start": "2026-12-26T16:00",
+        "end": "2026-12-27",
+        "title": {
+          "it": "Apertura Ga.Mu. Arterastra (16:00-18:30, su prenotazione)",
+          "en": "Ga.Mu. Arterastra open (16:00-18:30, booking required)"
+        },
+        "venue": "Ga.Mu. Arterastra"
+      },
+      {
+        "start": "2026-12-26T22:30",
+        "title": {
+          "it": "Vacanze di Natale! – serata disco anni 80/90",
+          "en": "Christmas Holidays! – 80s/90s disco night"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
         "start": "2026-12-27T21:00",
         "title": {
-          "it": "Panfortata di Natale, torneo competitivo",
-          "en": "Christmas panforte tournament"
+          "it": "Panfortata di Natale – torneo",
+          "en": "Christmas Panforte-throwing tournament"
         },
         "venue": "Nido di Fate"
       },
       {
         "start": "2026-12-29T21:00",
         "title": {
-          "it": "«Il burattino che sapeva sognare», con l’Associazione Corale G. Verdi",
-          "en": "“The puppet who could dream”, with the G. Verdi choir"
+          "it": "Il burattino che sapeva sognare",
+          "en": "The Puppet Who Could Dream"
         },
         "venue": "Teatro degli Unanimi"
       },
       {
         "start": "2026-12-31",
         "title": {
-          "it": "Capodanno al Nido di Fate: cenone con animazione e DJ set",
-          "en": "New Year’s Eve at Nido di Fate: dinner, entertainment and DJ set"
+          "it": "Capodanno al Nido di Fate – cenone con animazione e DJ set",
+          "en": "New Year's Eve at Nido di Fate – dinner with entertainment and DJ set"
         },
         "venue": "Nido di Fate"
       },
       {
         "start": "2027-01-01T00:00",
         "title": {
-          "it": "DJ set a ingresso libero",
-          "en": "Free-entry DJ set"
+          "it": "DJ set di Capodanno a ingresso libero",
+          "en": "Free-entry New Year DJ set"
         },
         "venue": "Nido di Fate"
       },
       {
+        "start": "2027-01-02T16:00",
+        "end": "2027-01-03",
+        "title": {
+          "it": "Apertura Ga.Mu. Arterastra (16:00-18:30, su prenotazione)",
+          "en": "Ga.Mu. Arterastra open (16:00-18:30, booking required)"
+        },
+        "venue": "Ga.Mu. Arterastra"
+      },
+      {
         "start": "2027-01-03",
         "title": {
-          "it": "Festa dei Musei, ingresso gratuito mattina e pomeriggio",
-          "en": "Museum Day, free entry morning and afternoon"
+          "it": "Festa dei Musei – ingresso gratuito",
+          "en": "Museum Festival – free entry"
         },
         "venue": "Castello Aldobrandesco"
       },
       {
         "start": "2027-01-03T16:00",
         "title": {
-          "it": "Laboratorio per bambini «Fuochi d’artificio di carta»",
-          "en": "Children’s workshop “Paper fireworks”"
+          "it": "Laboratorio per bambini \"Fuochi d'artificio di carta\"",
+          "en": "Children's workshop \"Paper Fireworks\""
         },
         "venue": "Castello Aldobrandesco"
       },
       {
         "start": "2027-01-03T21:00",
         "title": {
-          "it": "Panfortata di inizio anno, torneo competitivo",
-          "en": "New Year panforte tournament"
+          "it": "Panfortata di inizio anno – torneo",
+          "en": "New Year Panforte-throwing tournament"
         },
         "venue": "Nido di Fate"
       },
       {
         "start": "2027-01-06T16:30",
         "title": {
-          "it": "Arriva la Befana: giochi per bambini",
-          "en": "The Befana arrives: games for children"
+          "it": "Arriva la Befana",
+          "en": "The Befana Arrives"
         },
         "venue": "Nido di Fate"
       }
     ]
+  },
+  {
+    "id": "2026-12-02-arcidosso-presepi-per-il-paese",
+    "title": {
+      "it": "Presepi per il paese",
+      "en": "Nativity scenes around the village"
+    },
+    "summary": {
+      "it": "Presepi da visitare in vari punti del paese, compreso quello meccanico nella chiesa di San Leonardo.",
+      "en": "Nativity scenes to visit at several spots in the village, including a mechanical one in San Leonardo church."
+    },
+    "start": "2026-12-02",
+    "end": "2027-01-06",
+    "village": "Arcidosso",
+    "categories": [
+      "religione",
+      "cultura",
+      "famiglia"
+    ],
+    "part_of": "Natale di Luce – IX Edizione",
+    "sources": [
+      {
+        "source_id": "ig-proloco-arcidosso",
+        "url": "https://www.instagram.com/proloco_arcidosso/p/DgaFwzMiCOb/",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.85,
+    "updated_at": "2026-12-30",
+    "parent": "2026-12-02-arcidosso-natale-di-luce"
   },
   {
     "id": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
@@ -213,6 +558,37 @@
     "status": "unverified",
     "confidence": 0.9,
     "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2026-12-21-arcidosso-presepi-in-rima-2026",
+    "title": {
+      "it": "Presepi in rima 2026",
+      "en": "Nativity Scenes in Rhyme 2026"
+    },
+    "summary": {
+      "it": "La quattordicesima edizione dei presepi accompagnati da rime a Salaiola.",
+      "en": "The 14th edition of the nativity scenes with rhymes in Salaiola."
+    },
+    "start": "2026-12-21",
+    "end": "2027-01-06",
+    "village": "Arcidosso",
+    "place": "Salaiola",
+    "categories": [
+      "cultura",
+      "religione"
+    ],
+    "part_of": "Natale di Luce – IX Edizione",
+    "sources": [
+      {
+        "source_id": "ig-proloco-arcidosso",
+        "url": "https://www.instagram.com/proloco_arcidosso/p/DgaFwzMiCOb/",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.9,
+    "updated_at": "2026-12-30",
+    "parent": "2026-12-02-arcidosso-natale-di-luce"
   },
   {
     "id": "2026-12-24-abbadia-fiaccole",
@@ -326,37 +702,28 @@
       }
     ],
     "status": "unverified",
-    "confidence": 0.85,
+    "confidence": 0.95,
     "updated_at": "2026-12-30",
     "parent": "2026-12-02-arcidosso-natale-di-luce",
-    "part_of": "Natale di Luce"
-  },
-  {
-    "id": "2026-12-31-castel-del-piano-capodanno-in-piazza-a-castel-del-piano",
-    "title": {
-      "it": "Capodanno in piazza a Castel del Piano",
-      "en": "New Year's Eve in the square in Castel del Piano"
-    },
-    "summary": {
-      "it": "Festa di Capodanno in piazza, in diretta su Radio Toscana.",
-      "en": "New Year's Eve party in the square, broadcast live on Radio Toscana."
-    },
-    "start": "2026-12-31",
-    "village": "Castel del Piano",
-    "categories": [
-      "serate",
-      "musica"
-    ],
-    "sources": [
+    "part_of": "Natale di Luce",
+    "programme": [
       {
-        "source_id": "ig-comune-casteldelpiano",
-        "url": "https://www.instagram.com/comunedicasteldelpiano/",
-        "seen_at": "2026-12-29"
+        "start": "2026-12-31",
+        "title": {
+          "it": "Cenone di Capodanno con animazione e DJ set",
+          "en": "New Year's Eve dinner with entertainment and DJ set"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2027-01-01T00:00",
+        "title": {
+          "it": "DJ set a ingresso libero",
+          "en": "Free-entry DJ set"
+        },
+        "venue": "Nido di Fate"
       }
-    ],
-    "status": "unverified",
-    "confidence": 0.95,
-    "updated_at": "2026-12-30"
+    ]
   },
   {
     "id": "2026-12-31-santa-fiora-capodanno-in-piazza",
@@ -384,6 +751,38 @@
     ],
     "status": "unverified",
     "confidence": 0.9,
+    "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2026-12-31-castel-del-piano-capodanno-in-piazza-a-castel-del-piano",
+    "title": {
+      "it": "Capodanno in piazza a Castel del Piano",
+      "en": "New Year's Eve in the square in Castel del Piano"
+    },
+    "summary": {
+      "it": "Festa di Capodanno in piazza, in diretta su Radio Toscana.",
+      "en": "New Year's Eve party in the square, broadcast live on Radio Toscana."
+    },
+    "start": "2026-12-31T22:00",
+    "village": "Castel del Piano",
+    "categories": [
+      "serate",
+      "musica"
+    ],
+    "sources": [
+      {
+        "source_id": "ig-comune-casteldelpiano",
+        "url": "https://www.instagram.com/comunedicasteldelpiano/",
+        "seen_at": "2026-12-29"
+      },
+      {
+        "source_id": "ig-comune-casteldelpiano",
+        "url": "https://www.instagram.com/comunedicasteldelpiano/p/DhhxuBkjO7O/",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.98,
     "updated_at": "2026-12-30"
   },
   {
@@ -469,7 +868,7 @@
         "seen_at": "2026-12-29"
       }
     ],
-    "status": "unverified",
+    "status": "confirmed",
     "confidence": 0.75,
     "updated_at": "2026-12-30"
   },
@@ -499,6 +898,36 @@
     "status": "unverified",
     "confidence": 0.85,
     "updated_at": "2026-12-30"
+  },
+  {
+    "id": "2027-01-02-arcidosso-ga-mu-arterastra-aperture-di-gennaio",
+    "title": {
+      "it": "Ga.Mu. Arterastra – aperture di gennaio",
+      "en": "Ga.Mu. Arterastra – January openings"
+    },
+    "summary": {
+      "it": "Apertura pomeridiana dalle 16:00 alle 18:30, su prenotazione.",
+      "en": "Afternoon opening, 16:00-18:30, by reservation."
+    },
+    "start": "2027-01-02T16:00",
+    "end": "2027-01-03",
+    "village": "Arcidosso",
+    "venue": "Ga.Mu. Arterastra",
+    "categories": [
+      "cultura"
+    ],
+    "part_of": "Natale di Luce – IX Edizione",
+    "sources": [
+      {
+        "source_id": "ig-proloco-arcidosso",
+        "url": "https://www.instagram.com/proloco_arcidosso/p/DgaFwzMiCOb/",
+        "seen_at": "2026-12-30"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.75,
+    "updated_at": "2026-12-30",
+    "parent": "2026-12-02-arcidosso-natale-di-luce"
   },
   {
     "id": "2027-01-03-piancastagnaio-forest-bathing-nei-boschi-di-piancastagnaio",
@@ -732,7 +1161,7 @@
       }
     ],
     "status": "unverified",
-    "confidence": 0.95,
+    "confidence": 0.97,
     "updated_at": "2026-12-30",
     "parent": "2026-12-02-arcidosso-natale-di-luce",
     "part_of": "Natale di Luce"

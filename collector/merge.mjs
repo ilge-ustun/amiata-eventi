@@ -42,7 +42,7 @@ const held = [];
 const slug = (s) => norm(s).replace(/ /g, '-').slice(0, 50);
 const sameEvent = (e, c) => e.start.slice(0, 10) === c.start.slice(0, 10) && norm(e.village) === norm(c.village) && similar(e.title.it, c.title_it);
 
-const prog = (items) => items.filter((i) => realDay(i.start) && i.title_it).map((i) => ({ start: i.start, title: { it: i.title_it, ...(i.title_en ? { en: i.title_en } : {}) }, ...(i.venue ? { venue: i.venue } : {}) })).sort((a, b) => a.start.localeCompare(b.start));
+const prog = (items) => items.filter((i) => realDay(i.start) && i.title_it).map((i) => ({ start: i.start, ...(i.end && realDay(i.end) ? { end: i.end } : {}), title: { it: i.title_it, ...(i.title_en ? { en: i.title_en } : {}) }, ...(i.venue ? { venue: i.venue } : {}) })).sort((a, b) => a.start.localeCompare(b.start));
 let added = 0, updated = 0;
 for (const c0 of found) {
   const c = { ...c0, ...locate(c0) };

@@ -24,7 +24,7 @@ const ui = {
     emptyMine: 'Non hai ancora eventi salvati. Tocca «☆ Mi interessa» su un evento: resta salvato solo su questo dispositivo, senza account.',
     icsMine: 'Aggiungi i miei eventi al calendario', icsHint: 'Scarica un file .ics con solo gli eventi salvati: aprilo e finiscono nel calendario del telefono o di Google, con un promemoria il giorno prima.',
     icsAll: 'Calendario iCal', other: 'English', otherHref: `${base}/en/`, cancelled: 'Annullato', unverified: 'Da verificare',
-    organizer: 'Sei un organizzatore? Segnala la tua pagina o un evento', organizerHref: `${base}/segnala/`, stats: 'Contiamo le visite in forma anonima, senza cookie (GoatCounter).', runningUntil: 'In corso fino al', partOf: 'Parte di:', since: 'dal', past: 'Eventi passati', ended: 'Concluso', madeBy: 'Ideato e realizzato da', madeFor: ', per vivere l’Amiata, un evento alla volta.', tagline: 'AmmodoLab: idee e strumenti digitali per il territorio.', contact: 'Sei un organizzatore e vuoi correggere o rimuovere un evento? Scrivi a',
+    organizer: 'Sei un organizzatore? Segnala la tua pagina o un evento', organizerHref: `${base}/segnala/`, stats: 'Contiamo le visite in forma anonima, senza cookie (GoatCounter).', runningUntil: 'In corso fino al', partOf: 'Parte di:', overDays: 'Appuntamenti già passati', since: 'dal', past: 'Eventi passati', ended: 'Concluso', madeBy: 'Ideato e realizzato da', madeFor: ', per vivere l’Amiata, un evento alla volta.', tagline: 'AmmodoLab: idee e strumenti digitali per il territorio.', contact: 'Sei un organizzatore e vuoi correggere o rimuovere un evento? Scrivi a',
     labels: { oggi: 'Oggi', weekend: 'Questo weekend', settimana: 'Prossimi 7 giorni', mese: 'Prossimi 30 giorni', miei: 'Mi interessa' },
     wd: ['D', 'L', 'M', 'M', 'G', 'V', 'S'], months: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
   },
@@ -40,7 +40,7 @@ const ui = {
     emptyMine: 'No saved events yet. Tap “☆ Interested” on an event: it is saved only on this device, no account needed.',
     icsMine: 'Add my events to my calendar', icsHint: 'Downloads an .ics file with only your saved events: open it to add them to your phone or Google calendar, with a reminder the day before.',
     icsAll: 'iCal calendar', other: 'Italiano', otherHref: `${base}/`, cancelled: 'Cancelled', unverified: 'Unverified',
-    organizer: 'Organizer? Send us your page or an event', organizerHref: `${base}/en/submit/`, stats: 'Visits are counted anonymously, without cookies (GoatCounter).', runningUntil: 'On now, until', partOf: 'Part of:', since: 'since', past: 'Past events', ended: 'Ended', madeBy: 'Conceived and built by', madeFor: ', to experience Amiata one event at a time.', tagline: 'AmmodoLab: digital ideas and tools for the local community.', contact: 'Organizer and want to fix or remove an event? Write to',
+    organizer: 'Organizer? Send us your page or an event', organizerHref: `${base}/en/submit/`, stats: 'Visits are counted anonymously, without cookies (GoatCounter).', runningUntil: 'On now, until', partOf: 'Part of:', overDays: 'Already over', since: 'since', past: 'Past events', ended: 'Ended', madeBy: 'Conceived and built by', madeFor: ', to experience Amiata one event at a time.', tagline: 'AmmodoLab: digital ideas and tools for the local community.', contact: 'Organizer and want to fix or remove an event? Write to',
     labels: { oggi: 'Today', weekend: 'This weekend', settimana: 'Next 7 days', mese: 'Next 30 days', miei: 'Interested' },
     wd: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   },
@@ -138,8 +138,9 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     a.parent { display:inline-block; margin:6px 0 2px; font-size:14px; font-weight:700; color:var(--red-text); text-decoration:none; border-bottom:2px solid var(--red); }
     ol.prog { list-style:none; margin:12px 0 4px; padding:0; border-top:2px solid var(--ink); max-width:640px; }
     ol.prog li { display:flex; gap:14px; padding:7px 0; border-bottom:1px solid #c9c5bb; font-size:15px; line-height:1.35; }
-    ol.prog li.done { color:#8a8780; } ol.prog .when { flex:0 0 96px; display:flex; gap:8px; font-weight:700; }
-    ol.prog .when b { color:var(--red-text); } ol.prog li.done .when b { color:#8a8780; } ol.prog em { font-style:normal; color:#555; }
+    ol.prog li.done { color:#6b6862; } ol.prog .when { flex:0 0 96px; display:flex; flex-wrap:wrap; gap:0 8px; font-weight:700; }
+    details.over summary { cursor:pointer; margin-top:12px; font-size:14px; color:#6b6862; }
+    ol.prog .when b { color:var(--red-text); } ol.prog li.done .when b { color:inherit; } ol.prog em { font-style:normal; color:#555; } ol.prog li.done em { color:inherit; }
     .date .until { font-size:20px; letter-spacing:.04em; margin-top:6px; }
     .body { flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:8px; }
     .meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
@@ -308,19 +309,27 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
               {e.parent && byId.get(e.parent) && <a class="parent" href={`#ev-${e.parent}`} data-parent={e.parent}>{ui.partOf} {byId.get(e.parent)!.title[lang] ?? byId.get(e.parent)!.title.it}</a>}
               <p class="where">{where(e)}</p>
               {e.summary?.[lang] && <p class="sum">{e.summary[lang]}</p>}
-              {e.programme && e.programme.length > 0 && (
-                <ol class="prog">
-                  {e.programme.map((p) => {
-                    const multiDay = e.programme!.some((x) => x.start.slice(0, 10) !== e.programme![0].start.slice(0, 10));
-                    return (
-                      <li class={p.start.slice(0, 10) < config.today ? 'done' : ''}>
-                        <span class="when">{multiDay && <b>{Number(p.start.slice(8, 10))} {fmt(p.start, { month: 'short' }).replace('.', '')}</b>}{p.start.length > 10 && <span>{p.start.slice(11, 16)}</span>}</span>
-                        <span class="what">{p.title[lang] ?? p.title.it}{p.venue && <em> · {p.venue}</em>}</span>
-                      </li>
-                    );
-                  })}
-                </ol>
-              )}
+              {e.programme && e.programme.length > 0 && (() => {
+                const multiDay = e.programme!.some((x) => x.start.slice(0, 10) !== e.programme![0].start.slice(0, 10));
+                type Row = NonNullable<typeof e.programme>[number];
+                const day = (s: string) => `${Number(s.slice(8, 10))} ${fmt(s, { month: 'short' }).replace('.', '')}`;
+                const isOver = (p: Row) => (p.end ?? p.start).slice(0, 10) < config.today;
+                const row = (p: Row) => (
+                  <li class={isOver(p) ? 'done' : ''}>
+                    <span class="when">{multiDay && <b>{day(p.start)}</b>}{p.end && <b>→ {day(p.end)}</b>}{p.start.length > 10 && <span>{p.start.slice(11, 16)}</span>}</span>
+                    <span class="what">{p.title[lang] ?? p.title.it}{p.venue && <em> · {p.venue}</em>}</span>
+                  </li>
+                );
+                // Days that are over stay in the card, folded: a month-long programme can have 40 of them.
+                const over = e.programme!.filter(isOver);
+                const ahead = e.programme!.filter((p) => !isOver(p));
+                return (
+                  <>
+                    {over.length > 0 && <details class="over"><summary>{ui.overDays} ({over.length})</summary><ol class="prog">{over.map(row)}</ol></details>}
+                    {ahead.length > 0 && <ol class="prog">{ahead.map(row)}</ol>}
+                  </>
+                );
+              })()}
               <div class="actions">
                 <button type="button" class="fav" data-fav={e.id} aria-pressed="false">☆ {ui.interested}</button>
                 <a class="addcal" href={`${base}/calendar.ics`}>{ui.calendar}</a>

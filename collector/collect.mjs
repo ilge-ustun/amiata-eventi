@@ -1,5 +1,6 @@
 // Visits every source once with the saved session and stores what a person would see:
 // a screenshot plus the visible text, per post (Instagram) or per screen (Facebook),
+// every picture of an Instagram post in full size,
 // plus profile bios and Instagram stories. No DOM parsing beyond finding post links,
 // so Meta's markup changes do not break it; the LLM reads screenshots and text.
 //
@@ -7,7 +8,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { PROFILE_DIR, RAW_DIR, STATE_FILE, SOURCES, PAUSE_MS, IG_POSTS_PER_PROFILE, FB_SCREENS_PER_PAGE, MAX_STORY_FRAMES } from './config.mjs';
+import { PROFILE_DIR, RAW_DIR, STATE_FILE, SOURCES, PAUSE_MS, IG_POSTS_PER_PROFILE, IG_PICTURES_PER_POST, FB_SCREENS_PER_PAGE, MAX_STORY_FRAMES } from './config.mjs';
 
 const args = process.argv.slice(2);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
@@ -47,6 +48,30 @@ async function loginWall() {
   return /Log in|Accedi|Sign up|Iscriviti|You must log in|confirm.*(identity|it'?s you)|conferma.*identit/i.test(t) && !/Home|Notifiche|Notifications/.test(t);
 }
 
+// Every picture of the open post, in full size: a programme often goes on over pictures 2, 3, 4…
+// Videos are skipped: this browser cannot play most of them, Instagram then shows an error in their place.
+async function pictures(item) {
+  item.pictures = [];
+  const saved = new Set();
+  for (let k = 1; k <= IG_PICTURES_PER_POST; k++) {
+    // The picture on show: visible at its centre, its longer side 500 px or more (the previews of other posts are smaller).
+    const src = await page.evaluate(() => [...document.images].find((i) => {
+      const r = i.getBoundingClientRect();
+      return Math.max(r.width, r.height) >= 500 && document.elementsFromPoint(r.x + r.width / 2, r.y + r.height / 2).includes(i);
+    })?.currentSrc);
+    if (src && !saved.has(src)) {
+      saved.add(src);
+      const file = item.screenshot.replace(/\.png$/, `-${k}.jpg`);
+      await fs.writeFile(file, await (await ctx.request.get(src, { failOnStatusCode: true })).body());
+      item.pictures.push(file);
+    }
+    const next = page.getByRole('button', { name: /^(Avanti|Next)$/ });
+    if (!(await next.count())) break;
+    await next.first().click({ timeout: 5000 });
+    await page.waitForTimeout(1000 + Math.random() * 1500);
+  }
+}
+
 async function instagram(source) {
   await page.goto(source.url, { waitUntil: 'domcontentloaded' });
   await pause();
@@ -59,7 +84,14 @@ async function instagram(source) {
     await page.goto(u, { waitUntil: 'domcontentloaded' });
     await pause();
     await capture(source, 'post', u, n++);
-    state.seen[u] = runId;
+    try {
+      if (source.kind !== 'instagram_stories') await pictures(items.at(-1)); // a private person's profile: only the screenshot
+      state.seen[u] = runId;
+    } catch (e) { // a picture did not open: read what there is, and open the post again next time
+      const error = `${u}: ${e.message.split('\n')[0]}`; // the lines after the first can hold request headers with cookies
+      problems.push({ source_id: source.id, error });
+      console.log(`part ${source.id} ${error}`);
+    }
   }
 }
 
