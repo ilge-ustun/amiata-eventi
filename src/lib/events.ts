@@ -77,7 +77,7 @@ export function groupByDay(events: EventItem[]): [string, EventItem[]][] {
 
 export const t = {
   it: {
-    title: 'Cosa succede in Amiata',
+    title: 'Amiata eventi',
     lead: 'Sagre, concerti, mercati e feste nei paesi del Monte Amiata, raccolti ogni giorno dalle pagine degli organizzatori.',
     all: 'Tutti i paesi',
     empty: 'Nessun evento in programma per ora.',
@@ -93,7 +93,7 @@ export const t = {
     removal: 'Sei un organizzatore e vuoi correggere o rimuovere un evento? Scrivici.',
   },
   en: {
-    title: "What's on in Amiata",
+    title: 'Amiata events',
     lead: 'Food festivals, concerts, markets and village feasts around Monte Amiata, collected daily from the organizers’ own pages.',
     all: 'All villages',
     empty: 'No events scheduled right now.',

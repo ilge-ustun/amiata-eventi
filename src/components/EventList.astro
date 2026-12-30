@@ -13,7 +13,7 @@ const past = pastEvents();
 
 const ui = {
   it: {
-    h1a: 'Amiata', h1b: 'si fa festa',
+    h1a: 'Amiata', h1b: 'eventi',
     lead: 'Tutte le sagre, i concerti e le feste dei paesi della montagna, in un unico manifesto. Aggiornato ogni mattina.',
     when: 'Quando', today: 'Oggi', weekend: 'Weekend', week: '7 giorni', month: '30 giorni', orDay: 'Oppure un giorno',
     where: 'Dove', whereHint: 'Il comune include le sue frazioni', all: 'Tutta l’Amiata',
@@ -29,7 +29,7 @@ const ui = {
     wd: ['D', 'L', 'M', 'M', 'G', 'V', 'S'], months: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
   },
   en: {
-    h1a: 'Amiata', h1b: 'what’s on',
+    h1a: 'Amiata', h1b: 'events',
     lead: 'Every food festival, concert and village feast on the mountain, on one poster. Updated every morning.',
     when: 'When', today: 'Today', weekend: 'Weekend', week: '7 days', month: '30 days', orDay: 'Or pick a day',
     where: 'Where', whereHint: 'A town includes its hamlets', all: 'All of Amiata',
@@ -76,7 +76,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
   <meta property="og:title" content={s.title} />
   <meta property="og:description" content={s.lead} />
   <meta property="og:url" content={new URL(`${base}/${lang === 'en' ? 'en/' : ''}`, Astro.site).href} />
-  <meta property="og:image" content={new URL(`${base}/og-image.png`, Astro.site).href} />
+  <meta property="og:image" content={new URL(`${base}/og-image.png?v=2`, Astro.site).href} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'it_IT'} />
