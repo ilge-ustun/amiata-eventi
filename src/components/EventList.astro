@@ -179,14 +179,16 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     .fav { display:flex; align-items:center; min-height:44px; padding:0 12px; border:2px solid var(--red); background:transparent; color:var(--red-text); font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
     .fav[aria-pressed="true"] { background:var(--red); color:#fff; }
     .addcal { display:flex; align-items:center; min-height:44px; padding:0 16px; background:var(--ink); color:#fff !important; text-decoration:none; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-    footer.foot { padding:24px 0 40px; font-size:14px; line-height:1.6; }
+    /* Dark full-width band, so the footer never reads as part of the past-events block. */
+    footer.foot { margin-top:72px; padding:44px 0 48px; font-size:14px; line-height:1.6; background:var(--ink); color:#ECEAE4; box-shadow:0 0 0 100vmax var(--ink); clip-path:inset(0 -100vmax -100vmax); }
+    footer.foot a { color:#fff; }
     footer.foot p { margin:0 0 6px; } footer.foot .org { margin-bottom:28px; }
-    footer.foot .agenda { font-family:Anton, Impact, sans-serif; font-size:44px; line-height:1; margin:0 0 8px; color:var(--ink); }
-    footer.foot .by { font-size:18px; margin:0 0 28px; color:var(--ink); }
-    footer.foot .by .cura { font-family:Anton, Impact, sans-serif; font-size:24px; } footer.foot .by .brand { color:var(--red-text); }
-    footer.foot .by .sl { color:#999; margin:0 4px; }
-    footer.foot .auto { border-top:1px solid #c9c5bb; padding-top:12px; font-size:15px; color:#333; }
-    footer.foot .auto .ah { font-family:Anton, Impact, sans-serif; font-size:18px; color:var(--ink); }
+    footer.foot .agenda { font-family:Anton, Impact, sans-serif; font-size:44px; line-height:1; margin:0 0 8px; color:#fff; }
+    footer.foot .by { font-size:18px; margin:0 0 28px; color:#ECEAE4; }
+    footer.foot .by .cura { font-family:Anton, Impact, sans-serif; font-size:24px; } footer.foot .by .brand { color:#FF5A4E; }
+    footer.foot .by .sl { color:#777; margin:0 4px; }
+    footer.foot .auto { border-top:1px solid #444; padding-top:12px; font-size:15px; color:#bbb; }
+    footer.foot .auto .ah { font-family:Anton, Impact, sans-serif; font-size:18px; color:#fff; }
     @media (max-width: 700px) { footer.foot .agenda { font-size:34px; } footer.foot .by .what { display:block; margin-top:4px; } footer.foot .by .sl { display:none; } }
     details.past { margin-top:36px; border-top:6px solid #8a8780; }
     details.past summary { cursor:pointer; list-style:none; padding:14px 0; font-size:26px; color:#6f6c66; }
