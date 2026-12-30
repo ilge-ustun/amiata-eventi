@@ -58,6 +58,7 @@ const usedCats = CATEGORIES.filter((c) => events.some((e) => e.categories.includ
 const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { ...o, timeZone: 'Europe/Rome' });
 const where = (e: (typeof events)[number]) => [e.venue, e.place && e.place !== e.village ? `${e.place} (${e.village})` : e.village].filter(Boolean).join(', ');
 const config = { ui, today: today(), base, lang };
+const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // titles come from posts and must not close the script tag
 ---
 <html lang={lang}>
 <head>
@@ -290,7 +291,7 @@ const config = { ui, today: today(), base, lang };
                 {e.sources.map((src) => <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id)}</a>)}
               </div>
             </div>
-            <script type="application/ld+json" set:html={JSON.stringify({
+            <script type="application/ld+json" set:html={jsonLd({
               '@context': 'https://schema.org', '@type': 'Event',
               name: e.title[lang] ?? e.title.it, startDate: e.start, endDate: e.end,
               eventStatus: e.status === 'cancelled' ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
