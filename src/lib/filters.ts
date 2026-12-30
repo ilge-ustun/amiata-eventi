@@ -150,6 +150,13 @@ export function initFilters() {
   document.addEventListener('click', (ev) => {
     const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a');
     if (!a) return;
+    // "Parte di …": show the umbrella event even if the current filters hide it.
+    if (a.dataset.parent) {
+      ev.preventDefault();
+      st.view = 'tutti'; st.loc = 'Tutti'; st.types = []; st.day = null; st.mode = 'mese'; render();
+      document.getElementById(`ev-${a.dataset.parent}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      track('parent'); return;
+    }
     const art = a.closest<HTMLElement>('article');
     if (a.classList.contains('addcal')) track('calendar-all');
     else if (art && a.target === '_blank') track(`source/${art.dataset.id ?? 'past'}`);

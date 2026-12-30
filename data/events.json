@@ -40,8 +40,8 @@
       "en": "Christmas of Light"
     },
     "summary": {
-      "it": "Rassegna di appuntamenti natalizi ad Arcidosso che dura fino all'Epifania.",
-      "en": "A Christmas season programme in Arcidosso running until Epiphany."
+      "it": "Rassegna natalizia di Arcidosso, IX edizione: luci in paese e un programma di appuntamenti fino all’Epifania.",
+      "en": "Arcidosso’s Christmas season, 9th edition: lights in town and a programme of events until Epiphany."
     },
     "start": "2026-12-02",
     "end": "2027-01-06",
@@ -58,7 +58,73 @@
     ],
     "status": "unverified",
     "confidence": 0.95,
-    "updated_at": "2026-12-30"
+    "updated_at": "2026-12-30",
+    "programme": [
+      {
+        "start": "2026-12-27T21:00",
+        "title": {
+          "it": "Panfortata di Natale, torneo competitivo",
+          "en": "Christmas panforte tournament"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2026-12-29T21:00",
+        "title": {
+          "it": "«Il burattino che sapeva sognare», con l’Associazione Corale G. Verdi",
+          "en": "“The puppet who could dream”, with the G. Verdi choir"
+        },
+        "venue": "Teatro degli Unanimi"
+      },
+      {
+        "start": "2026-12-31",
+        "title": {
+          "it": "Capodanno al Nido di Fate: cenone con animazione e DJ set",
+          "en": "New Year’s Eve at Nido di Fate: dinner, entertainment and DJ set"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2027-01-01T00:00",
+        "title": {
+          "it": "DJ set a ingresso libero",
+          "en": "Free-entry DJ set"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2027-01-03",
+        "title": {
+          "it": "Festa dei Musei, ingresso gratuito mattina e pomeriggio",
+          "en": "Museum Day, free entry morning and afternoon"
+        },
+        "venue": "Castello Aldobrandesco"
+      },
+      {
+        "start": "2027-01-03T16:00",
+        "title": {
+          "it": "Laboratorio per bambini «Fuochi d’artificio di carta»",
+          "en": "Children’s workshop “Paper fireworks”"
+        },
+        "venue": "Castello Aldobrandesco"
+      },
+      {
+        "start": "2027-01-03T21:00",
+        "title": {
+          "it": "Panfortata di inizio anno, torneo competitivo",
+          "en": "New Year panforte tournament"
+        },
+        "venue": "Nido di Fate"
+      },
+      {
+        "start": "2027-01-06T16:30",
+        "title": {
+          "it": "Arriva la Befana: giochi per bambini",
+          "en": "The Befana arrives: games for children"
+        },
+        "venue": "Nido di Fate"
+      }
+    ]
   },
   {
     "id": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
@@ -261,7 +327,9 @@
     ],
     "status": "unverified",
     "confidence": 0.85,
-    "updated_at": "2026-12-30"
+    "updated_at": "2026-12-30",
+    "parent": "2026-12-02-arcidosso-natale-di-luce",
+    "part_of": "Natale di Luce"
   },
   {
     "id": "2026-12-31-castel-del-piano-capodanno-in-piazza-a-castel-del-piano",
@@ -486,7 +554,9 @@
     ],
     "status": "unverified",
     "confidence": 0.95,
-    "updated_at": "2026-12-30"
+    "updated_at": "2026-12-30",
+    "parent": "2026-12-02-arcidosso-natale-di-luce",
+    "part_of": "Natale di Luce"
   },
   {
     "id": "2027-01-03-santa-fiora-escursioni-di-teatro-fate-streghe-e-magie-al-sasso",
@@ -549,7 +619,9 @@
     ],
     "status": "unverified",
     "confidence": 0.95,
-    "updated_at": "2026-12-30"
+    "updated_at": "2026-12-30",
+    "parent": "2026-12-02-arcidosso-natale-di-luce",
+    "part_of": "Natale di Luce"
   },
   {
     "id": "2027-01-03-arcidosso-panfortata-di-inizio-anno",
@@ -576,7 +648,9 @@
     ],
     "status": "unverified",
     "confidence": 0.95,
-    "updated_at": "2026-12-30"
+    "updated_at": "2026-12-30",
+    "parent": "2026-12-02-arcidosso-natale-di-luce",
+    "part_of": "Natale di Luce"
   },
   {
     "id": "2027-01-04-castel-del-piano-polenta-in-piazza",
@@ -659,7 +733,9 @@
     ],
     "status": "unverified",
     "confidence": 0.95,
-    "updated_at": "2026-12-30"
+    "updated_at": "2026-12-30",
+    "parent": "2026-12-02-arcidosso-natale-di-luce",
+    "part_of": "Natale di Luce"
   },
   {
     "id": "2027-01-08-santa-fiora-torneo-di-panforte",

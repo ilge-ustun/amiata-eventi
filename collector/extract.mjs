@@ -26,6 +26,8 @@ const schema = {
           date_evidence: { enum: ['explicit_date', 'relative', 'ongoing', 'unclear'], description: 'explicit_date: the day is written (e.g. 31 dicembre); relative: only words like domani, sabato, stasera; ongoing: something already running; unclear: guessed' },
           post_date: { type: 'string', description: 'YYYY-MM-DD the post was published, if visible (e.g. "2 giorni fa" resolved against today)' },
           title_it: { type: 'string' }, title_en: { type: 'string' },
+          programme: { type: 'array', description: 'Timed items written on the poster', items: { type: 'object', required: ['start', 'title_it'], properties: { start: { type: 'string', description: 'YYYY-MM-DDTHH:MM, or YYYY-MM-DD if no time' }, title_it: { type: 'string' }, title_en: { type: 'string' }, venue: { type: 'string' } } } },
+          part_of: { type: 'string', description: 'Italian title of the umbrella programme this item belongs to, if any' },
           summary_it: { type: 'string' }, summary_en: { type: 'string' },
           start: { type: 'string', description: 'YYYY-MM-DD or YYYY-MM-DDTHH:MM' },
           end: { type: 'string' },
@@ -50,7 +52,8 @@ Return every announcement of an event that takes place today or later. Rules:
 - Ignore reports about past events, generic photos, ads for products, and personal posts that are not public events.
 - Dates: resolve relative words ("sabato", "domani") against the post's date if visible (give it as post_date), else against today, and set date_evidence "relative".
 - Something already running (exhibition, Christmas village): start is the first day written on the flyer, never today; if the first day is not written, use date_evidence "ongoing" and give end if known. If the year is missing, pick the next occurrence. If you cannot tell the day, do not return the event.
-- A programme poster ("dal 27 dicembre al 6 gennaio" with a list of days): return the whole programme as one event with start and end, AND every dated item of the list as its own event (time, venue, title). Phone numbers and personal names never go into summaries.
+- A programme poster ("dal 27 dicembre al 6 gennaio" with a list of days): return the umbrella event with start, end and the full programme (every item with day, time, title, venue); AND each day of the list as its own event with part_of = the umbrella's Italian title (and that day's items in its programme if there are several).
+- A single-day event with a timetable ("ore 16 ..., ore 21 ..."): one event, with the timetable in programme. Phone numbers and personal names never go into titles, summaries or programme.
 - Several dates with gaps (film screenings 28/12, 1/1 and 2/1; a programme with separate days) are separate events, one per date: never one event with a start-end range that covers days with nothing on. Use start-end only for something that runs every day.
 - The village/venue comes from the flyer or text, not from who posted it (promoters post events held elsewhere).
 - place: the town or hamlet where it happens (e.g. "Montelaterone", not "Arcidosso", if the flyer says Montelaterone).

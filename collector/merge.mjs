@@ -42,6 +42,7 @@ const held = [];
 const slug = (s) => norm(s).replace(/ /g, '-').slice(0, 50);
 const sameEvent = (e, c) => e.start.slice(0, 10) === c.start.slice(0, 10) && norm(e.village) === norm(c.village) && similar(e.title.it, c.title_it);
 
+const prog = (items) => items.filter((i) => realDay(i.start) && i.title_it).map((i) => ({ start: i.start, title: { it: i.title_it, ...(i.title_en ? { en: i.title_en } : {}) }, ...(i.venue ? { venue: i.venue } : {}) })).sort((a, b) => a.start.localeCompare(b.start));
 let added = 0, updated = 0;
 for (const c0 of found) {
   const c = { ...c0, ...locate(c0) };
@@ -57,6 +58,9 @@ for (const c0 of found) {
     if (c.cancelled) e.status = 'cancelled';
     if (c.start.length > e.start.length) e.start = c.start; // keep the version that has a time
     e.categories = [...new Set([...(e.categories ?? []), ...(c.categories ?? [])])].slice(0, 3);
+    if ((c.programme?.length ?? 0) > (e.programme?.length ?? 0)) e.programme = prog(c.programme);
+    if (c.part_of && !e.part_of) e.part_of = c.part_of;
+    if (c.end && !e.end) e.end = c.end;
     e.confidence = Math.max(e.confidence, c.confidence);
     e.updated_at = today;
     updated++;
@@ -68,12 +72,19 @@ for (const c0 of found) {
       start: c.start, ...(c.end ? { end: c.end } : {}),
       village: c.village, ...(c.place ? { place: c.place } : {}), ...(c.venue ? { venue: c.venue } : {}),
       categories: c.categories?.length ? c.categories : ['altro'], ...(c.price ? { price: c.price } : {}),
+      ...(c.programme?.length ? { programme: prog(c.programme) } : {}), ...(c.part_of ? { part_of: c.part_of } : {}),
       sources: [src],
       status: c.cancelled ? 'cancelled' : 'unverified',
       confidence: c.confidence, updated_at: today,
     });
     added++;
   }
+}
+// Days of a programme point to their umbrella event (same comune, similar title, date inside its range).
+for (const e of events) {
+  if (!e.part_of || e.parent) continue;
+  const u = events.find((x) => x !== e && x.end && norm(x.village) === norm(e.village) && similar(x.title.it, e.part_of) && x.start.slice(0, 10) <= e.start.slice(0, 10) && x.end.slice(0, 10) >= e.start.slice(0, 10));
+  if (u) e.parent = u.id;
 }
 // An event seen in two independent sources counts as confirmed.
 for (const e of events) if (e.status === 'unverified' && new Set(e.sources.map((s) => s.source_id)).size >= 2) e.status = 'confirmed';

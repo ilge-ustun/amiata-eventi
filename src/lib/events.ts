@@ -16,6 +16,11 @@ export interface EventItem {
   venue?: string;
   categories: Category[];
   price?: string;
+  /** Timed programme shown inside the card (one day with hours, or the days of a festival). */
+  programme?: { start: string; title: { it: string; en?: string }; venue?: string }[];
+  /** id of the umbrella event this day belongs to ("Parte di …"). */
+  parent?: string;
+  part_of?: string;
   sources: { url: string; source_id: string; seen_at?: string }[];
   status: 'confirmed' | 'cancelled' | 'unverified';
   confidence: number;
