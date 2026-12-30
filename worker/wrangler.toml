@@ -9,7 +9,7 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-ALLOWED_ORIGIN = "https://ilge-ustun.github.io"
+ALLOWED_ORIGIN = "https://inamiata.it,https://www.inamiata.it,https://ilge-ustun.github.io"
 
 [[kv_namespaces]]
 binding = "SUBMISSIONS"

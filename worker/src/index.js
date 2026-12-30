@@ -37,11 +37,15 @@ const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(b
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    const cors = { 'access-control-allow-origin': env.ALLOWED_ORIGIN, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', vary: 'origin' };
+    // ALLOWED_ORIGIN may list several origins, comma-separated (github.io + custom domain).
+    const origins = String(env.ALLOWED_ORIGIN).split(',').map((o) => o.trim());
+    const origin = req.headers.get('origin') ?? '';
+    const okOrigin = origins.includes(origin);
+    const cors = { 'access-control-allow-origin': okOrigin ? origin : origins[0], 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', vary: 'origin' };
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
     if (url.pathname === '/submit' && req.method === 'POST') {
-      if (req.headers.get('origin') !== env.ALLOWED_ORIGIN) return json({ ok: false, error: 'origin' }, 403, cors);
+      if (!okOrigin) return json({ ok: false, error: 'origin' }, 403, cors);
       let body; try { body = await req.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400, cors); }
       const ip = req.headers.get('cf-connecting-ip') ?? '';
       // 1. Turnstile first, so bots never reach storage (KV writes are the scarce free resource: 1,000/day).
@@ -61,7 +65,7 @@ export default {
     }
 
     if (url.pathname === '/submit-event' && req.method === 'POST') {
-      if (req.headers.get('origin') !== env.ALLOWED_ORIGIN) return json({ ok: false, error: 'origin' }, 403, cors);
+      if (!okOrigin) return json({ ok: false, error: 'origin' }, 403, cors);
       if (Number(req.headers.get('content-length') ?? 0) > MAX_IMAGE + 64 * 1024) return json({ ok: false, error: 'too_big' }, 413, cors);
       let form; try { form = await req.formData(); } catch { return json({ ok: false, error: 'bad_request' }, 400, cors); }
       const ip = req.headers.get('cf-connecting-ip') ?? '';
