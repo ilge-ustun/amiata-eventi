@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { upcomingEvents } from '../lib/events';
 
 // RFC 5545: escape text, fold is skipped because our lines stay short enough for common clients.
-const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 const dt = (s: string) => (s.length > 10 ? `;TZID=Europe/Rome:${s.replace(/[-:]/g, '')}00` : `;VALUE=DATE:${s.replace(/-/g, '')}`);
 // For all-day events DTEND is exclusive, so add one day.
 const nextDay = (d: string) => new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(0, 10);
@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
       `DTSTART${dt(e.start)}`,
       ...(dtend ? [`DTEND${dtend}`] : []),
       `SUMMARY:${esc(e.title.it)}`,
-      `LOCATION:${esc([e.venue, e.village].filter(Boolean).join(', '))}`,
+      `LOCATION:${esc([e.venue, e.place && e.place !== e.village ? e.place : null, e.village].filter(Boolean).join(', '))}`,
       ...(e.sources.find((x) => x.url) ? [`URL:${e.sources.find((x) => x.url)!.url}`] : []),
       'END:VEVENT',
     );
