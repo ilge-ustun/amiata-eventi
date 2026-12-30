@@ -14,12 +14,13 @@ const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const words = (s) => new Set(norm(s).split(' ').filter((w) => w.length > 2 && !['del', 'della', 'dei', 'con', 'per', 'festa', 'evento'].includes(w)));
 const similar = (a, b) => { const A = words(a), B = words(b); const inter = [...A].filter((w) => B.has(w)).length; return inter / Math.max(1, Math.min(A.size, B.size)) >= 0.5; };
-// place -> comune, using data/places.json. Unknown places fall back to the source's village and are reported.
+// place -> comune, using data/places.json; an event in the comune's main town gets no place. Unknown places fall back to the source's village and are reported.
 const PLACES = JSON.parse(await fs.readFile(path.join(REPO, 'data', 'places.json'), 'utf8'));
+const key = (s) => norm(s).replace(/ (gr|si)$/, '').replace(/ /g, ''); // "Santa Fiora (GR)", "Casteldelpiano"
 const placeIndex = new Map();
-for (const [comune, fr] of Object.entries(PLACES)) { if (comune.startsWith('_')) continue; placeIndex.set(norm(comune), { village: comune }); for (const f of fr) placeIndex.set(norm(f), { village: comune, place: f }); }
+for (const [comune, fr] of Object.entries(PLACES)) { if (comune.startsWith('_')) continue; placeIndex.set(key(comune), { village: comune, place: undefined }); for (const f of fr) placeIndex.set(key(f), { village: comune, place: f }); }
 const unknownPlaces = new Set();
-const locate = (c) => { const hit = placeIndex.get(norm(c.place ?? '')); if (hit) return hit; if (c.place) unknownPlaces.add(`${c.place} (source ${c.source_id})`); return { village: c.village_hint ?? c.place ?? '?' }; };
+const locate = (c) => { const hit = placeIndex.get(key(c.place ?? '')); if (hit) return hit; if (c.place) unknownPlaces.add(`${c.place} (source ${c.source_id})`); const village = c.village_hint ?? c.place ?? '?'; return { village, place: c.place === village ? undefined : c.place }; };
 const slug = (s) => norm(s).replace(/ /g, '-').slice(0, 50);
 const sameEvent = (e, c) => e.start.slice(0, 10) === c.start.slice(0, 10) && norm(e.village) === norm(c.village) && similar(e.title.it, c.title_it);
 
@@ -35,7 +36,6 @@ for (const c0 of found) {
     if (c.cancelled) e.status = 'cancelled';
     if (c.start.length > e.start.length) e.start = c.start; // keep the version that has a time
     e.categories = [...new Set([...(e.categories ?? []), ...(c.categories ?? [])])].slice(0, 3);
-    if (!e.place && c.place) e.place = c.place;
     e.confidence = Math.max(e.confidence, c.confidence);
     e.updated_at = today;
     updated++;
