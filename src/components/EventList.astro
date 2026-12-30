@@ -354,7 +354,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                 const childFor = (p: Row) => {
                   const day = kids.filter((c) => c.start.slice(0, 10) === p.start.slice(0, 10));
                   // An exact time match wins; when both have a time and it differs, it is a different event.
-                  const exact = day.find((c) => hm(c.start) && hm(c.start) === hm(p.start));
+                  const exact = day.find((c) => [c, ...(c.programme ?? [])].some((x) => hm(x.start) && x.start === p.start));
                   if (exact) return exact;
                   const pw = words(p.title.it);
                   const scored = day.filter((c) => !(hm(c.start) && hm(p.start)))
