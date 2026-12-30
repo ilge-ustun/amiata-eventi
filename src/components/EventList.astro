@@ -1,7 +1,7 @@
 ---
 // "Manifesto" design: village-poster look. The page is fully rendered at build time (good for search engines);
 // a small script (src/lib/filters.ts) adds filters, favourites (stored only in this browser) and the favourites .ics download.
-import { upcomingEvents, formatTime, sourceName, today, t, CATEGORIES, type Lang } from '../lib/events';
+import { upcomingEvents, pastEvents, CONTACT_EMAIL, MADE_BY, formatTime, sourceName, today, t, CATEGORIES, type Lang } from '../lib/events';
 import places from '../../data/places.json';
 
 interface Props { lang: Lang }
@@ -9,6 +9,7 @@ const { lang } = Astro.props;
 const s = t[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const events = upcomingEvents();
+const past = pastEvents();
 
 const ui = {
   it: {
@@ -23,6 +24,7 @@ const ui = {
     emptyMine: 'Non hai ancora eventi salvati. Tocca «☆ Mi interessa» su un evento: resta salvato solo su questo dispositivo, senza account.',
     icsMine: 'Aggiungi i miei eventi al calendario', icsHint: 'Scarica un file .ics con solo gli eventi salvati: aprilo e finiscono nel calendario del telefono o di Google, con un promemoria il giorno prima.',
     icsAll: 'Calendario iCal', other: 'English', otherHref: `${base}/en/`, cancelled: 'Annullato', unverified: 'Da verificare',
+    past: 'Eventi passati', ended: 'Concluso', madeBy: 'Sito realizzato da', contact: 'Sei un organizzatore e vuoi correggere o rimuovere un evento? Scrivi a',
     labels: { oggi: 'Oggi', weekend: 'Questo weekend', settimana: 'Prossimi 7 giorni', mese: 'Prossimi 30 giorni', miei: 'Mi interessa' },
     wd: ['D', 'L', 'M', 'M', 'G', 'V', 'S'], months: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
   },
@@ -38,6 +40,7 @@ const ui = {
     emptyMine: 'No saved events yet. Tap “☆ Interested” on an event: it is saved only on this device, no account needed.',
     icsMine: 'Add my events to my calendar', icsHint: 'Downloads an .ics file with only your saved events: open it to add them to your phone or Google calendar, with a reminder the day before.',
     icsAll: 'iCal calendar', other: 'Italiano', otherHref: `${base}/`, cancelled: 'Cancelled', unverified: 'Unverified',
+    past: 'Past events', ended: 'Ended', madeBy: 'Site made by', contact: 'Organizer and want to fix or remove an event? Write to',
     labels: { oggi: 'Today', weekend: 'This weekend', settimana: 'Next 7 days', mese: 'Next 30 days', miei: 'Interested' },
     wd: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   },
@@ -53,7 +56,7 @@ for (const c of [...comuni.filter((c) => usedVillages.has(c)), ...[...usedVillag
 }
 const usedCats = CATEGORIES.filter((c) => events.some((e) => e.categories.includes(c)));
 const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { ...o, timeZone: 'Europe/Rome' });
-const where = (e: (typeof events)[number]) => [e.venue, e.place ? `${e.place} (${e.village})` : e.village].filter(Boolean).join(', ');
+const where = (e: (typeof events)[number]) => [e.venue, e.place && e.place !== e.village ? `${e.place} (${e.village})` : e.village].filter(Boolean).join(', ');
 const config = { ui, today: today(), base, lang };
 ---
 <html lang={lang}>
@@ -143,6 +146,13 @@ const config = { ui, today: today(), base, lang };
     .fav[aria-pressed="true"] { background:var(--red); color:#fff; }
     .addcal { display:flex; align-items:center; min-height:44px; padding:0 16px; background:var(--ink); color:#fff !important; text-decoration:none; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
     footer.foot { padding:24px 0 40px; font-size:14px; line-height:1.6; }
+    footer.foot p { margin:0 0 6px; } footer.foot .made { margin-top:14px; text-transform:uppercase; letter-spacing:.06em; font-size:12px; }
+    details.past { margin-top:36px; border-top:6px solid #8a8780; }
+    details.past summary { cursor:pointer; list-style:none; padding:14px 0; font-size:26px; color:#6f6c66; }
+    details.past summary::before { content:'+ '; } details.past[open] summary::before { content:'− '; }
+    article.ev-past { display:flex; gap:14px 28px; padding:16px 0; border-bottom:1px solid #b9b5ab; color:#77746d; filter:grayscale(1); }
+    article.ev-past .date .d { font-size:34px; } article.ev-past h3 { margin:0; font-size:24px; line-height:1.05; color:#6f6c66; }
+    article.ev-past .flag { background:#8a8780; color:#fff; } article.ev-past .date .m { color:#77746d; font-size:14px; } article.ev-past .date { flex-basis:90px; } article.ev-past a { color:#6f6c66; }
     .mbar, .sheet-head, .sheet-foot, .scrim { display:none; }
     /* Phone: "when" bar + day strip on top; where/type move into a sheet behind one button. */
     @media (max-width: 820px) {
@@ -289,7 +299,27 @@ const config = { ui, today: today(), base, lang };
             })} />
           </article>
         ))}
-        <footer class="foot">{s.auto} {s.removal}</footer>
+        {past.length > 0 && (
+          <details class="past" data-when-only>
+            <summary class="display">{ui.past} ({past.length})</summary>
+            {past.map((e) => (
+              <article class="ev-past">
+                <div class="date display"><span class="d">{e.start.slice(8, 10)}</span><span class="m">{fmt(e.start, { month: 'short' }).replace('.', '')} {e.start.slice(0, 4)}</span></div>
+                <div class="body">
+                  <div class="meta"><span class="flag">{ui.ended}</span>{e.categories.map((c) => <span class="tag">{s.categories[c]}</span>)}</div>
+                  <h3 class="display">{e.title[lang] ?? e.title.it}</h3>
+                  <p class="where">{where(e)}</p>
+                  <div class="actions">{e.sources.map((src) => <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id)}</a>)}</div>
+                </div>
+              </article>
+            ))}
+          </details>
+        )}
+        <footer class="foot">
+          <p>{s.auto}</p>
+          {CONTACT_EMAIL && <p>{ui.contact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
+          <p class="made">{ui.madeBy} <strong>{MADE_BY}</strong></p>
+        </footer>
       </main>
     </div>
   </div>

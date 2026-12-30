@@ -42,6 +42,19 @@ export function upcomingEvents(): EventItem[] {
     .sort((a, b) => a.start.localeCompare(b.start));
 }
 
+/** Events that have ended: kept on the site in a separate, greyed-out archive, newest first. */
+export function pastEvents(): EventItem[] {
+  const t = today();
+  return (rawEvents as EventItem[])
+    .filter((e) => e.confidence >= PUBLISH_THRESHOLD)
+    .filter((e) => dateOnly(e.end ?? e.start) < t)
+    .sort((a, b) => b.start.localeCompare(a.start));
+}
+
+/** Contact for organizers (fix or remove an event). Empty = the contact line is not shown. */
+export const CONTACT_EMAIL = '';
+export const MADE_BY = 'AmmodoLab';
+
 export const sources = rawSources as Source[];
 export const sourceName = (id: string) => sources.find((s) => s.id === id)?.name ?? id;
 
