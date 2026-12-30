@@ -347,9 +347,21 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                 const day = (s: string) => `${Number(s.slice(8, 10))} ${fmt(s, { month: 'short' }).replace('.', '')}`;
                 // A programme line links to the day's own card when there is one: same day, and same time or similar title.
                 const kids = events.filter((c) => c.parent === e.id);
-                const words = (t: string) => new Set(t.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ').split(' ').filter((w) => w.length > 3));
-                const childFor = (p: Row) => kids.find((c) => c.start.slice(0, 10) === p.start.slice(0, 10) &&
-                  ((p.start.length > 10 && c.start.length > 10 && c.start.slice(11, 16) === p.start.slice(11, 16)) || [...words(c.title.it)].some((w) => words(p.title.it).has(w))));
+                // Words shared by most titles in a seasonal programme say nothing about which card is meant.
+                const COMMON = new Set(['natale', 'natalizi', 'natalizio', 'festa', 'feste', 'piazza', 'santa', 'fiora', 'arcidosso', 'castel', 'piano', 'amiata', 'della', 'delle', 'degli', 'dello', 'anno', 'nuovo', 'con', 'per']);
+                const words = (t: string) => new Set(t.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ').split(' ').filter((w) => w.length > 3 && !COMMON.has(w)));
+                const hm = (x: string) => (x.length > 10 ? x.slice(11, 16) : '');
+                const childFor = (p: Row) => {
+                  const day = kids.filter((c) => c.start.slice(0, 10) === p.start.slice(0, 10));
+                  // An exact time match wins; when both have a time and it differs, it is a different event.
+                  const exact = day.find((c) => hm(c.start) && hm(c.start) === hm(p.start));
+                  if (exact) return exact;
+                  const pw = words(p.title.it);
+                  const scored = day.filter((c) => !(hm(c.start) && hm(p.start)))
+                    .map((c) => ({ c, n: [...words(c.title.it)].filter((w) => pw.has(w)).length }))
+                    .filter((x) => x.n > 0).sort((x, y) => y.n - x.n);
+                  return scored[0]?.c;
+                };
                 const isOver = (p: Row) => (p.end ?? p.start).slice(0, 10) < config.today;
                 const row = (p: Row) => (
                   <li class={isOver(p) ? 'done' : ''}>
