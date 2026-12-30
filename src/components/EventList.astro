@@ -152,7 +152,9 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     details.more[open] summary .open { display:none; } details.more[open] summary .close { display:inline; } details.more[open] summary .close::after { content:' ▴'; }
     details.more[open] summary { margin-bottom:0; } details.more { display:block; }
     ol.prog.cont { border-top:0; margin-top:0; } p.over-h { margin:12px 0 4px; font-size:13px; color:#6b6862; text-transform:uppercase; letter-spacing:.04em; }
-    details.over summary { cursor:pointer; margin-top:12px; font-size:14px; color:#6b6862; }
+    details.over summary { cursor:pointer; list-style:none; display:inline-block; margin-top:12px; font-size:14px; font-weight:700; color:#6b6862; border-bottom:2px solid #b5b1a8; padding-bottom:1px; }
+    details.over summary::-webkit-details-marker, details.past summary::-webkit-details-marker { display:none; }
+    details.over summary::after { content:' ▾'; } details.over[open] summary::after { content:' ▴'; }
     ol.prog .when b { color:var(--red-text); } ol.prog li.done .when b { color:inherit; } ol.prog em { font-style:normal; color:#555; } ol.prog li.done em { color:inherit; }
     .date .until { font-size:20px; letter-spacing:.04em; margin-top:6px; }
     .body { flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:8px; }
@@ -177,7 +179,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     @media (max-width: 700px) { footer.foot .made { font-size:21px; } footer.foot .tagline { font-size:15px; } }
     details.past { margin-top:36px; border-top:6px solid #8a8780; }
     details.past summary { cursor:pointer; list-style:none; padding:14px 0; font-size:26px; color:#6f6c66; }
-    details.past summary::before { content:'+ '; } details.past[open] summary::before { content:'− '; }
+    details.past summary::after { content:' ▾'; font-size:.7em; vertical-align:.15em; } details.past[open] summary::after { content:' ▴'; }
     article.ev-past { display:flex; gap:14px 28px; padding:16px 0; border-bottom:1px solid #b9b5ab; color:#77746d; filter:grayscale(1); }
     article.ev-past .date .d { font-size:34px; } article.ev-past h3 { margin:0; font-size:24px; line-height:1.05; color:#6f6c66; }
     article.ev-past .flag { background:#8a8780; color:#fff; } article.ev-past .date .m { color:#77746d; font-size:14px; } article.ev-past .date { flex-basis:90px; } article.ev-past a { color:#6f6c66; }
@@ -294,7 +296,6 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
           <button type="button" class="display" data-ics>{ui.icsMine}</button>
           <p>{ui.icsHint}</p>
         </div>
-        <button type="button" class="more-events" data-more hidden></button>
         <p class="msg" data-empty-filter hidden>{ui.emptyFilter}</p>
         <p class="msg" data-empty-mine hidden>{ui.emptyMine}</p>
 
@@ -387,6 +388,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
             })} />
           </article>
         ))}
+        <button type="button" class="more-events" data-more hidden></button>
         {past.length > 0 && (
           <details class="past" data-when-only>
             <summary class="display">{ui.past} ({past.length})</summary>
