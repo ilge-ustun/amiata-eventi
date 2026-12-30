@@ -48,6 +48,7 @@ Return every announcement of an event that takes place today or later. Rules:
 - Ignore reports about past events, generic photos, ads for products, and personal posts that are not public events.
 - Dates: resolve relative words ("sabato", "domani") against the post's date if visible (give it as post_date), else against today, and set date_evidence "relative".
 - Something already running (exhibition, Christmas village): start is the first day written on the flyer, never today; if the first day is not written, use date_evidence "ongoing" and give end if known. If the year is missing, pick the next occurrence. If you cannot tell the day, do not return the event.
+- Several dates with gaps (film screenings 28/12, 1/1 and 2/1; a programme with separate days) are separate events, one per date: never one event with a start-end range that covers days with nothing on. Use start-end only for something that runs every day.
 - The village/venue comes from the flyer or text, not from who posted it (promoters post events held elsewhere).
 - place: the town or hamlet where it happens (e.g. "Montelaterone", not "Arcidosso", if the flyer says Montelaterone).
 - categories: 1 to 3 that really apply, most important first. sagra = food is a main reason to go; musica = live concert; serate = DJ set, disco, party night; cultura = exhibitions, theatre, books, talks; mercato = markets and fairs; religione = religious feasts, processions, blessings; sport = walks, races, outdoor activities; famiglia = made for children and families. Use altro only if none fits.
