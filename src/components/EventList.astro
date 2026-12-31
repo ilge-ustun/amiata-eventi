@@ -23,7 +23,7 @@ const ui = {
     emptyFilter: 'Nessun evento con questi filtri. Prova un periodo più lungo o togli un filtro.',
     emptyMine: 'Non hai ancora eventi salvati. Tocca «☆ Mi interessa» su un evento: resta salvato solo su questo dispositivo, senza account.',
     icsMine: 'Aggiungi i miei eventi al calendario', icsHint: 'Scarica un file .ics con solo gli eventi salvati: aprilo e finiscono nel calendario del telefono o di Google, con un promemoria il giorno prima.',
-    icsAll: 'Calendario iCal', other: 'English', otherHref: `${base}/en/`, cancelled: 'Annullato', unverified: 'Da verificare',
+    other: 'English', otherHref: `${base}/en/`, cancelled: 'Annullato', unverified: 'Da verificare',
     organizer: 'Sei un organizzatore? Segnala la tua pagina o un evento', organizerHref: `${base}/segnala/`, stats: 'Contiamo le visite in forma anonima, senza cookie (GoatCounter).', runningUntil: 'In corso fino al', partOf: 'Parte di:', overDays: 'Appuntamenti già passati', progMore: 'Tutto il programma', progLess: 'Chiudi il programma', since: 'dal', past: 'Eventi passati', ended: 'Concluso', agenda: 'L’agenda della montagna', curaDi: 'a cura di', madeBy: 'Ideato e realizzato da', madeFor: ', per vivere l’Amiata, un evento alla volta.', tagline: 'AmmodoLab: idee e strumenti digitali per il territorio.', contact: 'Sei un organizzatore e vuoi correggere o rimuovere un evento? Scrivi a',
     labels: { oggi: 'Oggi', weekend: 'Questo weekend', settimana: 'Prossimi 7 giorni', mese: 'Prossimi 30 giorni', miei: 'Mi interessa' },
     wd: ['D', 'L', 'M', 'M', 'G', 'V', 'S'], months: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
@@ -39,7 +39,7 @@ const ui = {
     emptyFilter: 'No events match. Try a longer period or remove a filter.',
     emptyMine: 'No saved events yet. Tap “☆ Interested” on an event: it is saved only on this device, no account needed.',
     icsMine: 'Add my events to my calendar', icsHint: 'Downloads an .ics file with only your saved events: open it to add them to your phone or Google calendar, with a reminder the day before.',
-    icsAll: 'iCal calendar', other: 'Italiano', otherHref: `${base}/`, cancelled: 'Cancelled', unverified: 'Unverified',
+    other: 'Italiano', otherHref: `${base}/`, cancelled: 'Cancelled', unverified: 'Unverified',
     organizer: 'Organizer? Send us your page or an event', organizerHref: `${base}/en/submit/`, stats: 'Visits are counted anonymously, without cookies (GoatCounter).', runningUntil: 'On now, until', partOf: 'Part of:', overDays: 'Already over', progMore: 'Full programme', progLess: 'Close programme', since: 'since', past: 'Past events', ended: 'Ended', agenda: 'The mountain’s agenda', curaDi: 'curated by', madeBy: 'Conceived and built by', madeFor: ', to experience Amiata one event at a time.', tagline: 'AmmodoLab: digital ideas and tools for the local community.', contact: 'Organizer and want to fix or remove an event? Write to',
     labels: { oggi: 'Today', weekend: 'This weekend', settimana: 'Next 7 days', mese: 'Next 30 days', miei: 'Interested' },
     wd: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -245,7 +245,6 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
   <div class="topbar"><div class="wrap">
     <nav>
       <button type="button" data-view="miei"><span aria-hidden="true">★</span> {ui.mineShort} (<span data-fav-count>0</span>)</button>
-      <a href={`${base}/calendar.ics`}>{ui.icsAll}</a>
       <a href={ui.otherHref} lang={lang === 'it' ? 'en' : 'it'} hreflang={lang === 'it' ? 'en' : 'it'}>{ui.other}</a>
     </nav>
   </div></div>
@@ -412,7 +411,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
               })()}
               <div class="actions">
                 <button type="button" class="fav" data-fav={e.id} aria-pressed="false"><span aria-hidden="true" data-star>☆</span>&nbsp;{ui.interested}<span class="sr">: {e.title[lang] ?? e.title.it}</span></button>
-                <a class="addcal" href={`${base}/calendar.ics`}>{ui.calendar}</a>
+                {e.status !== 'cancelled' && <a class="addcal" href={`${base}/ics/${lang}/${e.id}.ics`}>{ui.calendar}<span class="sr">: {e.title[lang] ?? e.title.it}</span></a>}
                 <span>{e.status === 'confirmed' ? `${ui.verified}: ${new Set(e.sources.map((x) => x.source_id)).size} ${ui.sources}` : ui.unverified}</span>
                 {e.sources.map((src) => src.url ? <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id, lang)}<span class="sr"> ({ui.newTab})</span></a> : <span class="by-org">{sourceName(src.source_id, lang)}</span>)}
               </div>

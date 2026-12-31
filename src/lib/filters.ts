@@ -194,7 +194,7 @@ export function initFilters() {
       track(a.dataset.parent ? 'parent' : 'programme-item'); return;
     }
     const art = a.closest<HTMLElement>('article');
-    if (a.classList.contains('addcal')) track('calendar-all');
+    if (a.classList.contains('addcal')) track(`calendar/${art?.dataset.id}`);
     else if (art && a.target === '_blank') track(`source/${art.dataset.id ?? 'past'}`);
   });
 
