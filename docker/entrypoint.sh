@@ -18,7 +18,7 @@ repo() {
   git config --global credential.helper '!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f'
   git config --global user.name "amiata-bot"; git config --global user.email "amiata-bot@users.noreply.github.com"
   if [ ! -d "$REPO_DIR/.git" ]; then git clone -q "https://github.com/$GITHUB_REPO" "$REPO_DIR"; fi
-  cd "$REPO_DIR"; git pull -q --rebase
+  cd "$REPO_DIR"; git pull -q --rebase --autostash
   [ -d node_modules ] && [ package-lock.json -ot node_modules ] || npm ci --no-audit --no-fund --silent
 }
 

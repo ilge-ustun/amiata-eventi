@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 export PATH="$HOME/.local/bin:$HOME/.claude/local:/opt/homebrew/bin:/usr/local/bin:$PATH"
 notify() { if command -v osascript >/dev/null; then osascript -e "display notification \"$1\" with title \"Amiata eventi\""; elif command -v notify-send >/dev/null; then notify-send "Amiata eventi" "$1"; fi; [ -n "${AMIATA_TELEGRAM:-}" ] && curl -s "$AMIATA_TELEGRAM" --data-urlencode "text=Amiata eventi: $1" >/dev/null; echo "$1"; }
 
-git pull --rebase --quiet || { notify "git pull failed"; exit 1; }
+git pull --rebase --autostash --quiet || { notify "git pull failed"; exit 1; }
 node collector/collect.mjs; rc=$?
 [ $rc -eq 2 ] && notify "Meta asks to confirm the account: log in once with 'node collector/login.mjs'."
 node collector/extract.mjs || { notify "extraction failed"; exit 1; }
