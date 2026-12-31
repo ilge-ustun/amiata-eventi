@@ -2,6 +2,12 @@
 // "Manifesto" design: village-poster look. The page is fully rendered at build time (good for search engines);
 // a small script (src/lib/filters.ts) adds filters, favourites (stored only in this browser) and the favourites .ics download.
 import { upcomingEvents, pastEvents, CONTACT_EMAIL, MADE_BY, formatTime, sourceName, today, t, CATEGORIES, type Lang } from '../lib/events';
+// One source with several posts: its name once, then a link per post.
+const srcGroups = (list: { source_id: string; url?: string }[]) => {
+  const m = new Map<string, string[]>();
+  for (const x of list) { const u = m.get(x.source_id) ?? []; if (x.url && !u.includes(x.url)) u.push(x.url); m.set(x.source_id, u); }
+  return [...m].map(([id, urls]) => ({ id, urls }));
+};
 import places from '../../data/places.json';
 
 interface Props { lang: Lang }
@@ -17,7 +23,7 @@ const ui = {
     lead: 'Tutte le sagre, i concerti e le feste dei paesi della montagna, in un unico manifesto. Aggiornato ogni mattina.',
     when: 'Quando', today: 'Oggi', weekend: 'Weekend', week: '7 giorni', month: '30 giorni', orDay: 'Oppure un giorno',
     where: 'Dove', whereHint: 'Il comune include le sue frazioni', all: 'Tutta l’Amiata',
-    type: 'Tipo', typeHint: 'Anche più di uno', filters: 'Filtri', skip: 'Vai agli eventi', browse: 'Scegli gli eventi', views: 'Quali eventi', prevMonth: 'Mese precedente', nextMonth: 'Mese successivo', hasEvents: 'ci sono eventi', until: 'fino al', newTab: 'si apre in una nuova scheda', removeFilter: 'Togli il filtro', subHead: 'Tutti gli eventi nel tuo calendario', subVerb: 'Iscriviti', subText: 'Ti iscrivi una volta e il calendario si aggiorna da solo, con i nuovi eventi e le modifiche.', show: 'Mostra', reset: 'Azzera', close: 'Chiudi',
+    type: 'Tipo', typeHint: 'Anche più di uno', filters: 'Filtri', skip: 'Vai agli eventi', browse: 'Scegli gli eventi', views: 'Quali eventi', prevMonth: 'Mese precedente', nextMonth: 'Mese successivo', hasEvents: 'ci sono eventi', until: 'fino al', newTab: 'si apre in una nuova scheda', post: 'post', removeFilter: 'Togli il filtro', subHead: 'Tutti gli eventi nel tuo calendario', subVerb: 'Iscriviti', subText: 'Ti iscrivi una volta e il calendario si aggiorna da solo, con i nuovi eventi e le modifiche.', show: 'Mostra', reset: 'Azzera', close: 'Chiudi',
     allEvents: 'Tutti gli eventi', mine: 'I miei eventi', mineShort: 'I miei', interested: 'Mi interessa',
     event: 'evento', events: 'eventi', moreEvents: 'Mostra altri eventi', at: 'Ore', calendar: '+ Calendario', verified: 'Verificato', sources: 'fonti',
     emptyFilter: 'Nessun evento con questi filtri. Prova un periodo più lungo o togli un filtro.',
@@ -33,7 +39,7 @@ const ui = {
     lead: 'Every food festival, concert and village feast on the mountain, on one poster. Updated every morning.',
     when: 'When', today: 'Today', weekend: 'Weekend', week: '7 days', month: '30 days', orDay: 'Or pick a day',
     where: 'Where', whereHint: 'A town includes its hamlets', all: 'All of Amiata',
-    type: 'Type', typeHint: 'Pick one or more', filters: 'Filters', skip: 'Skip to events', browse: 'Browse events', views: 'Which events', prevMonth: 'Previous month', nextMonth: 'Next month', hasEvents: 'has events', until: 'until', newTab: 'opens in a new tab', removeFilter: 'Remove filter', subHead: 'All events in your calendar', subVerb: 'Subscribe', subText: 'Subscribe once and the calendar keeps updating by itself, with new events and changes.', show: 'Show', reset: 'Reset', close: 'Close',
+    type: 'Type', typeHint: 'Pick one or more', filters: 'Filters', skip: 'Skip to events', browse: 'Browse events', views: 'Which events', prevMonth: 'Previous month', nextMonth: 'Next month', hasEvents: 'has events', until: 'until', newTab: 'opens in a new tab', post: 'post', removeFilter: 'Remove filter', subHead: 'All events in your calendar', subVerb: 'Subscribe', subText: 'Subscribe once and the calendar keeps updating by itself, with new events and changes.', show: 'Show', reset: 'Reset', close: 'Close',
     allEvents: 'All events', mine: 'My events', mineShort: 'Mine', interested: 'Interested',
     event: 'event', events: 'events', moreEvents: 'Show more events', at: 'At', calendar: '+ Calendar', verified: 'Verified', sources: 'sources',
     emptyFilter: 'No events match. Try a longer period or remove a filter.',
@@ -425,7 +431,12 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                 <button type="button" class="fav" data-fav={e.id} aria-pressed="false"><span aria-hidden="true" data-star>☆</span>&nbsp;{ui.interested}<span class="sr">: {e.title[lang] ?? e.title.it}</span></button>
                 {e.status !== 'cancelled' && <a class="addcal" href={`${base}/ics/${lang}/${e.id}.ics`}>{ui.calendar}<span class="sr">: {e.title[lang] ?? e.title.it}</span></a>}
                 <span>{e.status === 'confirmed' ? `${ui.verified}: ${new Set(e.sources.map((x) => x.source_id)).size} ${ui.sources}` : ui.unverified}</span>
-                {e.sources.map((src) => src.url ? <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id, lang)}<span class="sr"> ({ui.newTab})</span></a> : <span class="by-org">{sourceName(src.source_id, lang)}</span>)}
+                {srcGroups(e.sources).map(({ id, urls }) => {
+                  const name = sourceName(id, lang);
+                  if (!urls.length) return <span class="by-org">{name}</span>;
+                  if (urls.length === 1) return <a href={urls[0]} rel="nofollow noopener" target="_blank">{name}<span class="sr"> ({ui.newTab})</span></a>;
+                  return <span class="src-posts">{name}{/[?!.]$/.test(name) ? " " : ": "}{urls.map((u, i) => <>{i > 0 && ', '}<a href={u} rel="nofollow noopener" target="_blank">{ui.post} {i + 1}<span class="sr"> — {name} ({ui.newTab})</span></a></>)}</span>;
+                })}
               </div>
             </div>
             <script type="application/ld+json" set:html={jsonLd({
@@ -448,7 +459,12 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                   <div class="meta"><span class="flag">{ui.ended}</span>{e.categories.map((c) => <span class="tag">{s.categories[c]}</span>)}</div>
                   <h3 class="display">{e.title[lang] ?? e.title.it}</h3>
                   <p class="where">{where(e)}</p>
-                  <div class="actions">{e.sources.map((src) => src.url ? <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id, lang)}<span class="sr"> ({ui.newTab})</span></a> : <span class="by-org">{sourceName(src.source_id, lang)}</span>)}</div>
+                  <div class="actions">{srcGroups(e.sources).map(({ id, urls }) => {
+                  const name = sourceName(id, lang);
+                  if (!urls.length) return <span class="by-org">{name}</span>;
+                  if (urls.length === 1) return <a href={urls[0]} rel="nofollow noopener" target="_blank">{name}<span class="sr"> ({ui.newTab})</span></a>;
+                  return <span class="src-posts">{name}{/[?!.]$/.test(name) ? " " : ": "}{urls.map((u, i) => <>{i > 0 && ', '}<a href={u} rel="nofollow noopener" target="_blank">{ui.post} {i + 1}<span class="sr"> — {name} ({ui.newTab})</span></a></>)}</span>;
+                })}</div>
                 </div>
               </article>
             ))}
