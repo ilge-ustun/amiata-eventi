@@ -7,7 +7,7 @@ Events are collected automatically from organizers' pages, extracted by an LLM a
 
 - `data/sources.json` — registry of sources (Facebook pages/group, Instagram profiles, iCal, web).
 - `data/events.json` — published events. Shape: `schema/event.schema.json`.
-- `src/` — Astro static site: Italian at `/`, English at `/en/`, one `.ics` file per event at `/ics/<it|en>/<id>.ics`.
+- `src/` — Astro static site: Italian at `/`, English at `/en/`, subscription feeds at `/calendar.ics` and `/en/calendar.ics`, one `.ics` file per event at `/ics/<it|en>/<id>.ics`.
 
 - `data/places.json` — comune → frazioni table; the collector maps a hamlet to its comune with it.
 - `collector/` — runs on the owner's Mac every morning (launchd): a logged-in Playwright browser takes screenshots of new posts and stories, each post with its own link, and saves every picture of a post in full size (if it begins with a video, the cover; on Facebook without the photos that show no text), `claude -p` (owner's subscription, no API key) reads each one and returns date, place, 1–3 types and a short summary (a post it could not read is opened again on the next runs, while it is among the last six of its page and until the third failure), `merge.mjs` dedupes, `run.sh` commits `data/events.json` and pushes.

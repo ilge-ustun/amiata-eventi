@@ -17,7 +17,7 @@ const ui = {
     lead: 'Tutte le sagre, i concerti e le feste dei paesi della montagna, in un unico manifesto. Aggiornato ogni mattina.',
     when: 'Quando', today: 'Oggi', weekend: 'Weekend', week: '7 giorni', month: '30 giorni', orDay: 'Oppure un giorno',
     where: 'Dove', whereHint: 'Il comune include le sue frazioni', all: 'Tutta l’Amiata',
-    type: 'Tipo', typeHint: 'Anche più di uno', filters: 'Filtri', skip: 'Vai agli eventi', browse: 'Scegli gli eventi', views: 'Quali eventi', prevMonth: 'Mese precedente', nextMonth: 'Mese successivo', hasEvents: 'ci sono eventi', until: 'fino al', newTab: 'si apre in una nuova scheda', removeFilter: 'Togli il filtro', show: 'Mostra', reset: 'Azzera', close: 'Chiudi',
+    type: 'Tipo', typeHint: 'Anche più di uno', filters: 'Filtri', skip: 'Vai agli eventi', browse: 'Scegli gli eventi', views: 'Quali eventi', prevMonth: 'Mese precedente', nextMonth: 'Mese successivo', hasEvents: 'ci sono eventi', until: 'fino al', newTab: 'si apre in una nuova scheda', removeFilter: 'Togli il filtro', subHead: 'Tutti gli eventi nel tuo calendario:', subText: 'ti iscrivi una volta e il calendario si aggiorna da solo, con i nuovi eventi e le modifiche.', subApple: 'Iscriviti (iPhone, Mac, Outlook)', subGoogle: 'Iscriviti con Google Calendar', show: 'Mostra', reset: 'Azzera', close: 'Chiudi',
     allEvents: 'Tutti gli eventi', mine: 'I miei eventi', mineShort: 'I miei', interested: 'Mi interessa',
     event: 'evento', events: 'eventi', moreEvents: 'Mostra altri eventi', at: 'Ore', calendar: '+ Calendario', verified: 'Verificato', sources: 'fonti',
     emptyFilter: 'Nessun evento con questi filtri. Prova un periodo più lungo o togli un filtro.',
@@ -33,7 +33,7 @@ const ui = {
     lead: 'Every food festival, concert and village feast on the mountain, on one poster. Updated every morning.',
     when: 'When', today: 'Today', weekend: 'Weekend', week: '7 days', month: '30 days', orDay: 'Or pick a day',
     where: 'Where', whereHint: 'A town includes its hamlets', all: 'All of Amiata',
-    type: 'Type', typeHint: 'Pick one or more', filters: 'Filters', skip: 'Skip to events', browse: 'Browse events', views: 'Which events', prevMonth: 'Previous month', nextMonth: 'Next month', hasEvents: 'has events', until: 'until', newTab: 'opens in a new tab', removeFilter: 'Remove filter', show: 'Show', reset: 'Reset', close: 'Close',
+    type: 'Type', typeHint: 'Pick one or more', filters: 'Filters', skip: 'Skip to events', browse: 'Browse events', views: 'Which events', prevMonth: 'Previous month', nextMonth: 'Next month', hasEvents: 'has events', until: 'until', newTab: 'opens in a new tab', removeFilter: 'Remove filter', subHead: 'All events in your calendar:', subText: 'subscribe once and the calendar keeps updating by itself, with new events and changes.', subApple: 'Subscribe (iPhone, Mac, Outlook)', subGoogle: 'Subscribe with Google Calendar', show: 'Show', reset: 'Reset', close: 'Close',
     allEvents: 'All events', mine: 'My events', mineShort: 'Mine', interested: 'Interested',
     event: 'event', events: 'events', moreEvents: 'Show more events', at: 'At', calendar: '+ Calendar', verified: 'Verified', sources: 'sources',
     emptyFilter: 'No events match. Try a longer period or remove a filter.',
@@ -58,6 +58,9 @@ const usedCats = CATEGORIES.filter((c) => events.some((e) => e.categories.includ
 const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { ...o, timeZone: 'Europe/Rome' });
 const byId = new Map([...events, ...past].map((e) => [e.id, e]));
 const where = (e: (typeof events)[number]) => [e.venue, e.place && e.place !== e.village ? `${e.place} (${e.village})` : e.village].filter(Boolean).join(', ');
+// webcal:// makes calendar apps subscribe instead of importing the file once. Google Calendar takes the same address as a parameter.
+const feed = new URL(`${base}/${lang === 'en' ? 'en/' : ''}calendar.ics`, Astro.site).href.replace(/^https?:/, 'webcal:');
+const googleFeed = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(feed)}`;
 const config = { ui, today: today(), base, lang };
 const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // titles come from posts and must not close the script tag
 ---
@@ -199,6 +202,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     footer.foot .by .sl { color:#777; margin:0 4px; }
     footer.foot .auto { border-top:1px solid #444; padding-top:12px; font-size:15px; color:#bbb; }
     footer.foot .auto .ah { font-family:Anton, Impact, sans-serif; font-size:18px; color:#fff; }
+    footer.foot .sub { margin-bottom:14px; } footer.foot .sub .links { display:flex; flex-wrap:wrap; gap:4px 24px; } footer.foot .sub a { display:inline-block; padding:6px 0; font-weight:700; }
     @media (max-width: 700px) { footer.foot .agenda { font-size:34px; } footer.foot .by .what { display:block; margin-top:4px; } footer.foot .by .sl { display:none; } }
     details.past { margin-top:36px; border-top:6px solid #8a8780; }
     details.past summary { cursor:pointer; list-style:none; padding:14px 0; font-size:26px; color:#5f5c56; }
@@ -450,6 +454,8 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
             {CONTACT_EMAIL && <p>{ui.contact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
             <p class="agenda">{ui.agenda}</p>
             <p class="by"><span class="cura">{ui.curaDi} <span class="brand">{MADE_BY}</span></span> <span class="sl" aria-hidden="true">/</span> <span class="what">{ui.tagline.slice(MADE_BY.length + 2).replace(/\.$/, '')}</span></p>
+            <div class="auto sub"><p><span class="ah">{ui.subHead}</span> {ui.subText}</p>
+              <p class="links"><a href={feed} data-sub="app">{ui.subApple}</a> <a href={googleFeed} data-sub="google" target="_blank" rel="noopener">{ui.subGoogle}<span class="sr"> ({ui.newTab})</span></a></p></div>
             <p class="auto"><span class="ah">{s.auto.split(':')[0]}:</span> {s.auto.split(':').slice(1).join(':').trim()}</p>
   </div></footer>
 
