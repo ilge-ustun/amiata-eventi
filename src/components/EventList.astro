@@ -17,13 +17,13 @@ const ui = {
     lead: 'Tutte le sagre, i concerti e le feste dei paesi della montagna, in un unico manifesto. Aggiornato ogni mattina.',
     when: 'Quando', today: 'Oggi', weekend: 'Weekend', week: '7 giorni', month: '30 giorni', orDay: 'Oppure un giorno',
     where: 'Dove', whereHint: 'Il comune include le sue frazioni', all: 'Tutta l’Amiata',
-    type: 'Tipo', typeHint: 'Anche più di uno', filters: 'Filtri', show: 'Mostra', reset: 'Azzera', close: 'Chiudi',
+    type: 'Tipo', typeHint: 'Anche più di uno', filters: 'Filtri', skip: 'Vai agli eventi', browse: 'Scegli gli eventi', views: 'Quali eventi', prevMonth: 'Mese precedente', nextMonth: 'Mese successivo', hasEvents: 'ci sono eventi', until: 'fino al', newTab: 'si apre in una nuova scheda', removeFilter: 'Togli il filtro', show: 'Mostra', reset: 'Azzera', close: 'Chiudi',
     allEvents: 'Tutti gli eventi', mine: 'I miei eventi', mineShort: 'I miei', interested: 'Mi interessa',
     event: 'evento', events: 'eventi', moreEvents: 'Mostra altri eventi', at: 'Ore', calendar: '+ Calendario', verified: 'Verificato', sources: 'fonti',
     emptyFilter: 'Nessun evento con questi filtri. Prova un periodo più lungo o togli un filtro.',
     emptyMine: 'Non hai ancora eventi salvati. Tocca «☆ Mi interessa» su un evento: resta salvato solo su questo dispositivo, senza account.',
     icsMine: 'Aggiungi i miei eventi al calendario', icsHint: 'Scarica un file .ics con solo gli eventi salvati: aprilo e finiscono nel calendario del telefono o di Google, con un promemoria il giorno prima.',
-    icsAll: 'Calendario iCal', other: 'English', otherHref: `${base}/en/`, cancelled: 'Annullato', unverified: 'Da verificare',
+    other: 'English', otherHref: `${base}/en/`, cancelled: 'Annullato', unverified: 'Da verificare',
     organizer: 'Sei un organizzatore? Segnala la tua pagina o un evento', organizerHref: `${base}/segnala/`, stats: 'Contiamo le visite in forma anonima, senza cookie (GoatCounter).', runningUntil: 'In corso fino al', partOf: 'Parte di:', overDays: 'Appuntamenti già passati', progMore: 'Tutto il programma', progLess: 'Chiudi il programma', since: 'dal', past: 'Eventi passati', ended: 'Concluso', agenda: 'L’agenda della montagna', curaDi: 'a cura di', madeBy: 'Ideato e realizzato da', madeFor: ', per vivere l’Amiata, un evento alla volta.', tagline: 'AmmodoLab: idee e strumenti digitali per il territorio.', contact: 'Sei un organizzatore e vuoi correggere o rimuovere un evento? Scrivi a',
     labels: { oggi: 'Oggi', weekend: 'Questo weekend', settimana: 'Prossimi 7 giorni', mese: 'Prossimi 30 giorni', miei: 'Mi interessa' },
     wd: ['D', 'L', 'M', 'M', 'G', 'V', 'S'], months: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
@@ -33,13 +33,13 @@ const ui = {
     lead: 'Every food festival, concert and village feast on the mountain, on one poster. Updated every morning.',
     when: 'When', today: 'Today', weekend: 'Weekend', week: '7 days', month: '30 days', orDay: 'Or pick a day',
     where: 'Where', whereHint: 'A town includes its hamlets', all: 'All of Amiata',
-    type: 'Type', typeHint: 'Pick one or more', filters: 'Filters', show: 'Show', reset: 'Reset', close: 'Close',
+    type: 'Type', typeHint: 'Pick one or more', filters: 'Filters', skip: 'Skip to events', browse: 'Browse events', views: 'Which events', prevMonth: 'Previous month', nextMonth: 'Next month', hasEvents: 'has events', until: 'until', newTab: 'opens in a new tab', removeFilter: 'Remove filter', show: 'Show', reset: 'Reset', close: 'Close',
     allEvents: 'All events', mine: 'My events', mineShort: 'Mine', interested: 'Interested',
     event: 'event', events: 'events', moreEvents: 'Show more events', at: 'At', calendar: '+ Calendar', verified: 'Verified', sources: 'sources',
     emptyFilter: 'No events match. Try a longer period or remove a filter.',
     emptyMine: 'No saved events yet. Tap “☆ Interested” on an event: it is saved only on this device, no account needed.',
     icsMine: 'Add my events to my calendar', icsHint: 'Downloads an .ics file with only your saved events: open it to add them to your phone or Google calendar, with a reminder the day before.',
-    icsAll: 'iCal calendar', other: 'Italiano', otherHref: `${base}/`, cancelled: 'Cancelled', unverified: 'Unverified',
+    other: 'Italiano', otherHref: `${base}/`, cancelled: 'Cancelled', unverified: 'Unverified',
     organizer: 'Organizer? Send us your page or an event', organizerHref: `${base}/en/submit/`, stats: 'Visits are counted anonymously, without cookies (GoatCounter).', runningUntil: 'On now, until', partOf: 'Part of:', overDays: 'Already over', progMore: 'Full programme', progLess: 'Close programme', since: 'since', past: 'Past events', ended: 'Ended', agenda: 'The mountain’s agenda', curaDi: 'curated by', madeBy: 'Conceived and built by', madeFor: ', to experience Amiata one event at a time.', tagline: 'AmmodoLab: digital ideas and tools for the local community.', contact: 'Organizer and want to fix or remove an event? Write to',
     labels: { oggi: 'Today', weekend: 'This weekend', settimana: 'Next 7 days', mese: 'Next 30 days', miei: 'Interested' },
     wd: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -92,7 +92,16 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     button { font:inherit; cursor:pointer; color:inherit; }
     a { color:var(--ink); } a:hover { color:var(--red); }
     [hidden] { display:none !important; }
+    .sr { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    /* Keyboard focus: ink ring with a light halo, so it shows on paper, red and black alike. */
+    :focus-visible, .day:focus-visible { outline:3px solid var(--ink); outline-offset:2px; box-shadow:0 0 0 2px #fff; }
+    .topbar :focus-visible, footer.foot :focus-visible { outline-color:#fff; box-shadow:none; }
+    .day:focus-visible { outline-offset:-3px; box-shadow:inset 0 0 0 5px #fff; z-index:1; }
+    [tabindex="-1"]:focus { outline:none; box-shadow:none; }
+    .skip { position:absolute; left:16px; top:-80px; z-index:30; padding:12px 18px; background:var(--ink); color:#fff; font-weight:700; } .skip:focus { top:8px; color:#fff; outline-color:#fff; }
+    @media (forced-colors:active) { [aria-pressed="true"], .day.has::after { forced-color-adjust:none; } }
     .display { font-family:Anton, Impact, sans-serif; font-weight:400; text-transform:uppercase; }
+    article h2, article h3 { overflow-wrap:break-word; }
     .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
     .topbar { background:var(--red); color:#fff; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
     .topbar .wrap { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:12px; padding-top:10px; padding-bottom:10px; }
@@ -103,9 +112,9 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     header.hero h1 span { color:var(--red); }
     header.hero p { margin:20px 0 0; max-width:560px; font-size:19px; line-height:1.45; font-weight:500; }
     .layout { display:flex; flex-wrap:wrap; gap:0 40px; align-items:flex-start; padding-bottom:48px; }
-    aside.side { flex:1 1 280px; max-width:300px; }
-    aside.side section { padding:20px 0; border-bottom:2px solid var(--ink); }
-    aside.side section:last-child { border-bottom:0; }
+    .side { flex:1 1 280px; max-width:300px; }
+    .side section { padding:20px 0; border-bottom:2px solid var(--ink); }
+    .side section:last-child { border-bottom:0; }
     .h2 { margin:0 0 2px; font-size:26px; }
     .hint { margin:0 0 8px; font-size:13px; }
     .tabs { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; }
@@ -118,18 +127,18 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     .day { position:relative; height:36px; border:0; padding:0; background:transparent; font-size:14px; color:#6B6860; }
     .day.has { color:var(--ink); font-weight:700; }
     .day.has::after { content:""; position:absolute; left:50%; bottom:3px; width:5px; height:5px; margin-left:-2px; background:var(--red); }
-    .day.in { background:var(--range); }
+    .day.in { background:var(--range); } .day.in:not(.has) { color:#5a5750; }
     .day.sel { background:var(--red); color:#fff; } .day.sel::after { background:#fff; }
     .day.today { outline:2px solid var(--ink); outline-offset:-2px; }
     .row { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; min-height:44px; padding:0 10px; border:0; background:transparent; text-align:left; font-size:15px; font-weight:700; }
     .row .n { font-weight:400; }
     .row.lvl1 { padding-left:30px; font-size:14px; font-weight:500; }
     .row.loc[aria-pressed="true"] { background:var(--ink); color:#fff; }
-    .row.loc::before { content:"○"; margin-right:6px; } .row.loc[aria-pressed="true"]::before { content:"●"; }
+    .row.loc::before { content:"○"; content:"○" / ""; margin-right:6px; } .row.loc[aria-pressed="true"]::before { content:"●"; content:"●" / ""; }
     .row.loc span:first-child { margin-right:auto; }
     .row.cat[aria-pressed="true"] { background:var(--fav-bg); }
     .box { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin-right:10px; border:2px solid var(--red); font-size:14px; color:#fff; vertical-align:middle; }
-    .row.cat[aria-pressed="true"] .box { background:var(--red); } .row.cat[aria-pressed="true"] .box::before { content:"✓"; }
+    .row.cat[aria-pressed="true"] .box { background:var(--red); } .row.cat[aria-pressed="true"] .box::before { content:"✓"; content:"✓" / ""; }
     main.feed { flex:999 1 560px; min-width:0; }
     .feed-head { display:flex; flex-direction:column; gap:14px; padding:24px 0 18px; border-bottom:2px solid var(--ink); }
     .views { display:flex; flex-wrap:wrap; gap:6px; }
@@ -148,22 +157,23 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     article.ev { display:flex; flex-wrap:wrap; gap:14px 28px; padding:26px 0; border-bottom:2px solid var(--ink); }
     .date { flex:0 0 120px; display:flex; flex-direction:column; }
     .date .d { font-size:84px; line-height:.85; }
-    .date .m { font-size:20px; letter-spacing:.04em; color:var(--red); }
+    .date .m { font-size:20px; letter-spacing:.04em; color:var(--red-text); }
     .date .now { font-size:13px; letter-spacing:.04em; line-height:1.15; background:var(--red); color:#fff; padding:3px 6px; margin-bottom:8px; align-self:flex-start; }
     a.parent { display:inline-block; margin:6px 0 2px; font-size:14px; font-weight:700; color:var(--red-text); text-decoration:none; border-bottom:2px solid var(--red); }
     ol.prog { list-style:none; margin:12px 0 4px; padding:0; border-top:2px solid var(--ink); max-width:640px; }
     ol.prog li { display:flex; gap:14px; padding:7px 0; border-bottom:1px solid #c9c5bb; font-size:15px; line-height:1.35; }
+    ol.prog .what { min-width:0; overflow-wrap:anywhere; }
     ol.prog li.done { color:#6b6862; } ol.prog .when { flex:0 0 96px; display:flex; flex-wrap:wrap; gap:0 8px; font-weight:700; }
     button.more-events { display:block; margin:24px auto; padding:12px 22px; font:inherit; font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:.04em; background:var(--paper, #fff); color:var(--ink); border:2px solid var(--ink); cursor:pointer; } button.more-events:hover { background:var(--ink); color:#fff; }
     details.more summary { cursor:pointer; list-style:none; display:inline-block; margin:6px 0 2px; font-size:14px; font-weight:700; color:var(--red-text); border-bottom:2px solid var(--red); padding-bottom:1px; }
     details.more summary::-webkit-details-marker { display:none; }
-    details.more summary .open::after { content:' ▾'; } details.more summary .close { display:none; }
-    details.more[open] summary .open { display:none; } details.more[open] summary .close { display:inline; } details.more[open] summary .close::after { content:' ▴'; }
+    details.more summary .open::after { content:' ▾'; content:' ▾' / ''; } details.more summary .close { display:none; }
+    details.more[open] summary .open { display:none; } details.more[open] summary .close { display:inline; } details.more[open] summary .close::after { content:' ▴'; content:' ▴' / ''; }
     details.more[open] summary { margin-bottom:0; } details.more { display:block; }
     ol.prog.cont { border-top:0; margin-top:0; } p.over-h { margin:12px 0 4px; font-size:13px; color:#6b6862; text-transform:uppercase; letter-spacing:.04em; }
     details.over summary { cursor:pointer; list-style:none; display:inline-block; margin-top:12px; font-size:14px; font-weight:700; color:#6b6862; border-bottom:2px solid #b5b1a8; padding-bottom:1px; }
     details.over summary::-webkit-details-marker, details.past summary::-webkit-details-marker { display:none; }
-    details.over summary::after { content:' ▾'; } details.over[open] summary::after { content:' ▴'; }
+    details.over summary::after { content:' ▾'; content:' ▾' / ''; } details.over[open] summary::after { content:' ▴'; content:' ▴' / ''; }
     ol.prog .when b { color:var(--red-text); } ol.prog li.done .when b { color:inherit; } ol.prog em { font-style:normal; color:#555; } ol.prog li.done em { color:inherit; }
     .date .until { font-size:20px; letter-spacing:.04em; margin-top:6px; }
     .body { flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:8px; }
@@ -191,29 +201,30 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
     footer.foot .auto .ah { font-family:Anton, Impact, sans-serif; font-size:18px; color:#fff; }
     @media (max-width: 700px) { footer.foot .agenda { font-size:34px; } footer.foot .by .what { display:block; margin-top:4px; } footer.foot .by .sl { display:none; } }
     details.past { margin-top:36px; border-top:6px solid #8a8780; }
-    details.past summary { cursor:pointer; list-style:none; padding:14px 0; font-size:26px; color:#6f6c66; }
-    details.past summary::after { content:' ▾'; font-size:.7em; vertical-align:.15em; } details.past[open] summary::after { content:' ▴'; }
-    article.ev-past { display:flex; gap:14px 28px; padding:16px 0; border-bottom:1px solid #b9b5ab; color:#77746d; filter:grayscale(1); }
-    article.ev-past .date .d { font-size:34px; } article.ev-past h3 { margin:0; font-size:24px; line-height:1.05; color:#6f6c66; }
-    article.ev-past .flag { background:#8a8780; color:#fff; } article.ev-past .date .m { color:#77746d; font-size:14px; } article.ev-past .date { flex-basis:90px; } article.ev-past a { color:#6f6c66; }
+    details.past summary { cursor:pointer; list-style:none; padding:14px 0; font-size:26px; color:#5f5c56; }
+    details.past summary h2 { display:inline; margin:0; font:inherit; }
+    details.past summary::after { content:' ▾'; content:' ▾' / ''; font-size:.7em; vertical-align:.15em; } details.past[open] summary::after { content:' ▴'; content:' ▴' / ''; }
+    article.ev-past { display:flex; gap:14px 28px; padding:16px 0; border-bottom:1px solid #b9b5ab; color:#5f5c56; filter:grayscale(1); }
+    article.ev-past .date .d { font-size:34px; } article.ev-past h3 { margin:0; font-size:24px; line-height:1.05; color:#5f5c56; }
+    article.ev-past .flag { background:#6b6862; color:#fff; } article.ev-past .date .m { color:#5f5c56; font-size:14px; } article.ev-past .date { flex-basis:90px; } article.ev-past a { color:#5f5c56; }
     .mbar, .sheet-head, .sheet-foot, .scrim { display:none; }
     /* Phone: "when" bar + day strip on top; where/type move into a sheet behind one button. */
     @media (max-width: 820px) {
       .wrap { padding:0 16px; }
       header.hero { padding:18px 0 14px; border-bottom-width:4px; }
       header.hero p { display:none; }
-      aside.side .when { display:none; }
+      .side .when { display:none; }
       .mbar { display:flex; flex-direction:column; gap:10px; padding:14px 0 12px; border-bottom:2px solid var(--ink); }
       .mbar .tabs { grid-template-columns:repeat(4, minmax(0,1fr)); } .mbar .tab { font-size:16px; }
       .strip { display:flex; gap:4px; overflow-x:auto; margin:0 -16px; padding:2px 16px 6px; }
       .strip .day { flex:0 0 44px; height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
       .strip .day small { font-size:11px; font-weight:400; }
       .mrow { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-      .mrow p { margin:0; font-size:22px; line-height:1.1; color:var(--red); }
+      .mrow p { margin:0; font-size:22px; line-height:1.1; color:var(--red-text); }
       .mrow .open { min-height:44px; padding:0 14px; border:2px solid var(--ink); background:var(--ink); color:#fff; font-weight:700; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
       .feed-head { padding:0; border:0; gap:0; } .feed-head .views, .feed-head .result p { display:none; } .feed-head .result:has(button) { padding:10px 0; }
-      aside.side { position:fixed; left:0; right:0; bottom:0; top:96px; max-width:none; z-index:20; display:none; flex-direction:column; background:var(--paper); border-top:6px solid var(--red); }
-      body.sheet-open aside.side { display:flex; } body.sheet-open { overflow:hidden; }
+      .side { position:fixed; left:0; right:0; bottom:0; top:96px; max-width:none; z-index:20; display:none; flex-direction:column; background:var(--paper); border-top:6px solid var(--red); }
+      body.sheet-open .side { display:flex; } body.sheet-open { overflow:hidden; }
       .scrim { position:fixed; inset:0; z-index:19; background:rgba(17,17,17,.55); }
       body.sheet-open .scrim { display:block; }
       .sheet-head { display:flex; justify-content:space-between; align-items:center; padding:10px 16px; border-bottom:2px solid var(--ink); }
@@ -230,11 +241,11 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
   <script data-goatcounter="https://ammodo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+  <a class="skip" href="#eventi">{ui.skip}</a>
   <div class="topbar"><div class="wrap">
     <nav>
-      <button type="button" data-view="miei">★ {ui.mineShort} (<span data-fav-count>0</span>)</button>
-      <a href={`${base}/calendar.ics`}>{ui.icsAll}</a>
-      <a href={ui.otherHref}>{ui.other}</a>
+      <button type="button" data-view="miei"><span aria-hidden="true">★</span> {ui.mineShort} (<span data-fav-count>0</span>)</button>
+      <a href={ui.otherHref} lang={lang === 'it' ? 'en' : 'it'} hreflang={lang === 'it' ? 'en' : 'it'}>{ui.other}</a>
     </nav>
   </div></div>
 
@@ -244,10 +255,10 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
       <p>{ui.lead}</p>
     </header>
 
-    <div class="mbar">
-      <div class="views" role="group">
+    <div class="mbar" role="region" aria-label={ui.browse}>
+      <div class="views" role="group" aria-label={ui.views}>
         <button type="button" class="view" data-view="tutti">{ui.allEvents}</button>
-        <button type="button" class="view mine" data-view="miei">★ {ui.mineShort} (<span data-fav-count>0</span>)</button>
+        <button type="button" class="view mine" data-view="miei"><span aria-hidden="true">★</span> {ui.mineShort} (<span data-fav-count>0</span>)</button>
       </div>
       <div class="tabs" role="group" aria-label={ui.when} data-when-only>
         <button type="button" class="tab display" data-mode="oggi">{ui.today}</button>
@@ -255,16 +266,16 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
         <button type="button" class="tab display" data-mode="settimana">{ui.week}</button>
         <button type="button" class="tab display" data-mode="mese">{ui.month}</button>
       </div>
-      <div class="strip" data-strip aria-label={ui.orDay} data-when-only></div>
+      <div class="strip" data-strip role="group" aria-label={ui.orDay} data-when-only></div>
       <div class="mrow">
         <p class="display" data-result></p>
-        <button type="button" class="open" data-open-sheet data-when-only>{ui.filters}<span data-filter-count></span></button>
+        <button type="button" class="open" data-open-sheet aria-haspopup="dialog" data-when-only>{ui.filters}<span data-filter-count></span></button>
       </div>
     </div>
 
     <div class="layout">
       <div class="scrim" data-close-sheet></div>
-      <aside class="side" aria-label={ui.filters} data-when-only>
+      <div class="side" role="complementary" aria-label={ui.filters} data-when-only>
         <div class="sheet-head"><span class="display" style="font-size:28px">{ui.filters}</span><span><button type="button" class="linkbtn" data-reset>{ui.reset}</button> <button type="button" class="x" data-close-sheet aria-label={ui.close}>×</button></span></div>
         <div class="sheet-body">
           <section class="when">
@@ -275,8 +286,8 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
               <button type="button" class="tab display" data-mode="settimana">{ui.week}</button>
               <button type="button" class="tab display" data-mode="mese">{ui.month}</button>
             </div>
-            <div class="cal-head"><button type="button" data-cal-prev aria-label="‹">‹</button><span data-cal-title></span><button type="button" data-cal-next aria-label="›">›</button></div>
-            <div class="cal" data-cal></div>
+            <div class="cal-head"><button type="button" data-cal-prev aria-label={ui.prevMonth}>‹</button><span data-cal-title aria-live="polite"></span><button type="button" data-cal-next aria-label={ui.nextMonth}>›</button></div>
+            <div class="cal" data-cal role="group" aria-label={ui.orDay}></div>
           </section>
           <section>
             <h2 class="h2 display">{ui.where}</h2>
@@ -295,13 +306,14 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
           </section>
         </div>
         <div class="sheet-foot"><button type="button" class="display" data-close-sheet data-show-label></button></div>
-      </aside>
+      </div>
 
-      <main class="feed">
+      <main class="feed" id="eventi" tabindex="-1">
+        <p class="sr" role="status" data-status></p>
         <div class="feed-head">
-          <div class="views" role="group">
+          <div class="views" role="group" aria-label={ui.views}>
             <button type="button" class="view" data-view="tutti">{ui.allEvents}</button>
-            <button type="button" class="view mine" data-view="miei">★ {ui.mine} (<span data-fav-count>0</span>)</button>
+            <button type="button" class="view mine" data-view="miei"><span aria-hidden="true">★</span> {ui.mine} (<span data-fav-count>0</span>)</button>
           </div>
           <div class="result"><p class="display" data-result></p><span data-chips style="display:contents"></span></div>
         </div>
@@ -313,7 +325,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
         <p class="msg" data-empty-mine hidden>{ui.emptyMine}</p>
 
         {events.map((e) => (
-          <article class={`ev${e.status === 'cancelled' ? ' cancelled' : ''}`} id={`ev-${e.id}`}
+          <article aria-labelledby={`t-${e.id}`} class={`ev${e.status === 'cancelled' ? ' cancelled' : ''}`} id={`ev-${e.id}`}
             data-id={e.id} data-start={e.start} data-end={e.end ?? ''} data-village={e.village} data-place={e.place ?? ''}
             data-cats={e.categories.join(' ')} data-title={e.title[lang] ?? e.title.it} data-where={where(e)} data-url={e.sources.find((x) => x.url)?.url ?? ''}>
             {(() => {
@@ -326,7 +338,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                   {running && <span class="now">{ui.runningUntil}</span>}
                   <span class="d">{shown.slice(8, 10)}</span>
                   <span class="m">{fmt(shown, { month: 'short' }).replace('.', '')} · {fmt(shown, { weekday: 'long' })}</span>
-                  {multi && !running && <span class="until">→ {Number(e.end!.slice(8, 10))} {fmt(e.end!, { month: 'short' }).replace('.', '')}</span>}
+                  {multi && !running && <span class="until"><span aria-hidden="true">→</span><span class="sr">{ui.until}</span> {Number(e.end!.slice(8, 10))} {fmt(e.end!, { month: 'short' }).replace('.', '')}</span>}
                   {running && <span class="until">{ui.since} {Number(e.start.slice(8, 10))} {fmt(e.start, { month: 'short' }).replace('.', '')}</span>}
                 </div>
               );
@@ -337,7 +349,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                 {e.status === 'cancelled' && <span class="flag">{ui.cancelled}</span>}
                 {e.categories.map((c) => <span class="tag">{s.categories[c]}</span>)}
               </div>
-              <h2 class="display">{e.title[lang] ?? e.title.it}</h2>
+              <h2 class="display" id={`t-${e.id}`} tabindex="-1">{e.title[lang] ?? e.title.it}</h2>
               {e.parent && byId.get(e.parent) && <a class="parent" href={`#ev-${e.parent}`} data-parent={e.parent}>{ui.partOf} {byId.get(e.parent)!.title[lang] ?? byId.get(e.parent)!.title.it}</a>}
               <p class="where">{where(e)}</p>
               {e.summary?.[lang] && <p class="sum">{e.summary[lang]}</p>}
@@ -365,7 +377,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                 const isOver = (p: Row) => (p.end ?? p.start).slice(0, 10) < config.today;
                 const row = (p: Row) => (
                   <li class={isOver(p) ? 'done' : ''}>
-                    <span class="when">{multiDay && <b>{day(p.start)}</b>}{p.end && <b>→ {day(p.end)}</b>}{p.start.length > 10 && <span>{p.start.slice(11, 16)}</span>}</span>
+                    <span class="when">{multiDay && <b>{day(p.start)}</b>}{p.end && <b><span aria-hidden="true">→</span><span class="sr">{ui.until}</span> {day(p.end)}</b>}{p.start.length > 10 && <span>{p.start.slice(11, 16)}</span>}</span>
                     <span class="what">{(() => { const c = childFor(p); const label = p.title[lang] ?? p.title.it; return c ? <a class="prog-link" href={`#ev-${c.id}`} data-goto={c.id}>{label}</a> : label; })()}{p.venue && <em> · {p.venue}</em>}</span>
                   </li>
                 );
@@ -383,12 +395,12 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                       const hidden = restAhead.length + restOver.length;
                       return (
                         <>
-                          <ol class="prog">{first.map(row)}</ol>
+                          <ol role="list" class="prog">{first.map(row)}</ol>
                           {hidden > 0 && (
                             <details class="more">
                               <summary><span class="open">{ui.progMore} ({hidden})</span><span class="close">{ui.progLess}</span></summary>
-                              {restAhead.length > 0 && <ol class="prog cont">{restAhead.map(row)}</ol>}
-                              {restOver.length > 0 && <details class="over"><summary>{ui.overDays} ({restOver.length})</summary><ol class="prog cont">{restOver.map(row)}</ol></details>}
+                              {restAhead.length > 0 && <ol role="list" class="prog cont">{restAhead.map(row)}</ol>}
+                              {restOver.length > 0 && <details class="over"><summary>{ui.overDays} ({restOver.length})</summary><ol role="list" class="prog cont">{restOver.map(row)}</ol></details>}
                             </details>
                           )}
                         </>
@@ -398,10 +410,10 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                 );
               })()}
               <div class="actions">
-                <button type="button" class="fav" data-fav={e.id} aria-pressed="false">☆ {ui.interested}</button>
-                <a class="addcal" href={`${base}/calendar.ics`}>{ui.calendar}</a>
+                <button type="button" class="fav" data-fav={e.id} aria-pressed="false"><span aria-hidden="true" data-star>☆</span>&nbsp;{ui.interested}<span class="sr">: {e.title[lang] ?? e.title.it}</span></button>
+                {e.status !== 'cancelled' && <a class="addcal" href={`${base}/ics/${lang}/${e.id}.ics`}>{ui.calendar}<span class="sr">: {e.title[lang] ?? e.title.it}</span></a>}
                 <span>{e.status === 'confirmed' ? `${ui.verified}: ${new Set(e.sources.map((x) => x.source_id)).size} ${ui.sources}` : ui.unverified}</span>
-                {e.sources.map((src) => src.url ? <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id, lang)}</a> : <span class="by-org">{sourceName(src.source_id, lang)}</span>)}
+                {e.sources.map((src) => src.url ? <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id, lang)}<span class="sr"> ({ui.newTab})</span></a> : <span class="by-org">{sourceName(src.source_id, lang)}</span>)}
               </div>
             </div>
             <script type="application/ld+json" set:html={jsonLd({
@@ -416,7 +428,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
         <button type="button" class="more-events" data-more hidden></button>
         {past.length > 0 && (
           <details class="past" data-when-only>
-            <summary class="display">{ui.past} ({past.length})</summary>
+            <summary class="display"><h2>{ui.past} ({past.length})</h2></summary>
             {past.map((e) => (
               <article class="ev-past">
                 <div class="date display"><span class="d">{e.start.slice(8, 10)}</span><span class="m">{fmt(e.start, { month: 'short' }).replace('.', '')} {e.start.slice(0, 4)}</span></div>
@@ -424,7 +436,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                   <div class="meta"><span class="flag">{ui.ended}</span>{e.categories.map((c) => <span class="tag">{s.categories[c]}</span>)}</div>
                   <h3 class="display">{e.title[lang] ?? e.title.it}</h3>
                   <p class="where">{where(e)}</p>
-                  <div class="actions">{e.sources.map((src) => src.url ? <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id, lang)}</a> : <span class="by-org">{sourceName(src.source_id, lang)}</span>)}</div>
+                  <div class="actions">{e.sources.map((src) => src.url ? <a href={src.url} rel="nofollow noopener" target="_blank">{sourceName(src.source_id, lang)}<span class="sr"> ({ui.newTab})</span></a> : <span class="by-org">{sourceName(src.source_id, lang)}</span>)}</div>
                 </div>
               </article>
             ))}
@@ -437,7 +449,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
             {import.meta.env.PUBLIC_FORM_ENDPOINT && <p class="org"><a href={ui.organizerHref}><strong>{ui.organizer}</strong></a></p>}
             {CONTACT_EMAIL && <p>{ui.contact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
             <p class="agenda">{ui.agenda}</p>
-            <p class="by"><span class="cura">{ui.curaDi} <span class="brand">{MADE_BY}</span></span> <span class="sl">/</span> <span class="what">{ui.tagline.slice(MADE_BY.length + 2).replace(/\.$/, '')}</span></p>
+            <p class="by"><span class="cura">{ui.curaDi} <span class="brand">{MADE_BY}</span></span> <span class="sl" aria-hidden="true">/</span> <span class="what">{ui.tagline.slice(MADE_BY.length + 2).replace(/\.$/, '')}</span></p>
             <p class="auto"><span class="ah">{s.auto.split(':')[0]}:</span> {s.auto.split(':').slice(1).join(':').trim()}</p>
   </div></footer>
 
