@@ -493,31 +493,32 @@
       {
         "start": "2026-12-04T10:00",
         "title": {
-          "it": "Miniere e minatori: incontro con gli studenti e visita al museo",
-          "en": "Mines and miners: meeting with students and museum visit"
-        }
+          "it": "Miniere e minatori – incontro degli ex minatori con gli studenti e visita al museo",
+          "en": "Mines and Miners – former miners meet students, with a visit to the museum"
+        },
+        "venue": "Museo delle Miniere"
       },
       {
         "start": "2026-12-04T16:00",
         "title": {
-          "it": "Si accende il Natale: accensione dell'albero, canti, merenda e giochi",
-          "en": "Christmas tree lighting with carols, snacks and games"
+          "it": "Si accende il Natale – accensione dell'albero con i canti dei bambini, poi merenda e giocoleria",
+          "en": "Christmas Lights Up – tree lighting with children's carols, then snacks and juggling"
         },
         "venue": "Piazza Garibaldi"
       },
       {
         "start": "2026-12-04T21:00",
         "title": {
-          "it": "Torneo di panforte itinerante, 1ª tappa",
-          "en": "Travelling panforte tournament, round 1"
+          "it": "Torneo di panforte itinerante – 1ª tappa",
+          "en": "Travelling panforte-throwing tournament – round 1"
         },
         "venue": "Circolo Marroneto"
       },
       {
         "start": "2026-12-05T21:00",
         "title": {
-          "it": "Spettacolo teatrale Venerdì 13",
-          "en": "Play: Friday the 13th"
+          "it": "Venerdì 13 – spettacolo teatrale",
+          "en": "Venerdì 13 (Friday the 13th) – theatre"
         },
         "venue": "Teatro Camilleri"
       },
@@ -525,14 +526,14 @@
         "start": "2026-12-06T10:00",
         "title": {
           "it": "Festeggiamenti in onore di Santa Barbara",
-          "en": "Saint Barbara celebrations"
+          "en": "Celebrations for St Barbara, patron saint of miners"
         }
       },
       {
         "start": "2026-12-07T21:00",
         "title": {
-          "it": "Torneo di panforte itinerante, 2ª tappa",
-          "en": "Travelling panforte tournament, round 2"
+          "it": "Torneo di panforte itinerante – 2ª tappa",
+          "en": "Travelling panforte-throwing tournament – round 2"
         },
         "venue": "Circolo Bagnore"
       },
@@ -540,15 +541,15 @@
         "start": "2026-12-12T21:00",
         "title": {
           "it": "Torneo di panforte",
-          "en": "Panforte tournament"
+          "en": "Panforte-throwing tournament"
         },
         "venue": "Circolo Bagnore"
       },
       {
         "start": "2026-12-18T21:00",
         "title": {
-          "it": "Torneo di panforte itinerante, 3ª tappa",
-          "en": "Travelling panforte tournament, round 3"
+          "it": "Torneo di panforte itinerante – 3ª tappa",
+          "en": "Travelling panforte-throwing tournament – round 3"
         },
         "venue": "Circolino Selva"
       },
@@ -556,16 +557,16 @@
         "start": "2026-12-19",
         "end": "2027-01-06",
         "title": {
-          "it": "Casa di Babbo Natale",
-          "en": "Santa Claus's House"
+          "it": "Casa di Babbo Natale – laboratori e intrattenimento per bambini",
+          "en": "Santa Claus's House – workshops and entertainment for children"
         },
         "venue": "Piazza Garibaldi"
       },
       {
         "start": "2026-12-19T15:00",
         "title": {
-          "it": "Natale InSieme: il villaggio di Natale",
-          "en": "Christmas Together: the Christmas village"
+          "it": "Natale InSieme – villaggio di Natale con giochi e laboratori",
+          "en": "Natale InSieme – Christmas village with games and workshops"
         },
         "venue": "Piazza Garibaldi"
       },
@@ -573,76 +574,62 @@
         "start": "2026-12-19T19:00",
         "title": {
           "it": "Apericena aspettando il Natale",
-          "en": "Aperitif supper awaiting Christmas"
+          "en": "Aperitif supper waiting for Christmas"
         }
       },
       {
         "start": "2026-12-19T21:00",
         "title": {
-          "it": "Rumori fuori scena, spettacolo teatrale",
-          "en": "Noises Off, stage play"
+          "it": "Rumori fuori scena – spettacolo teatrale",
+          "en": "Noises Off – theatre"
         },
         "venue": "Teatro Camilleri"
-      },
-      {
-        "start": "2026-12-24",
-        "title": {
-          "it": "Giochi di circo con i folletti di Natale",
-          "en": "Circus games with the Christmas elves"
-        }
       },
       {
         "start": "2026-12-24T16:00",
         "title": {
           "it": "Merenda in attesa di Babbo Natale",
-          "en": "Snack while waiting for Santa"
+          "en": "Snacks while waiting for Santa Claus"
         },
         "venue": "Sotto il portone"
       },
       {
         "start": "2026-12-24T17:00",
         "title": {
-          "it": "Arriva Babbo Natale con la slitta e i suoi elfi",
-          "en": "Santa arrives with his sleigh and elves"
+          "it": "Arriva Babbo Natale con la slitta e gli elfi; giochi di circo con i folletti",
+          "en": "Santa Claus arrives with his sleigh and elves; circus games"
         },
         "venue": "Piazza Garibaldi"
       },
       {
-        "start": "2026-12-26",
-        "title": {
-          "it": "Apericena aspettando la Fiaccolata",
-          "en": "Aperitif supper awaiting the torchlight festival"
-        }
-      },
-      {
         "start": "2026-12-26T09:00",
         "title": {
-          "it": "Escursione Viaggio nel sottosuolo: miniere e sorgenti",
-          "en": "Underground journey hike: mines and springs"
+          "it": "Escursione \"Viaggio nel sottosuolo: miniere e sorgenti\"",
+          "en": "Guided walk \"Journey Underground: Mines and Springs\""
         },
         "venue": "Museo delle Miniere di Mercurio"
       },
       {
         "start": "2026-12-26T17:30",
         "title": {
-          "it": "Concerto di Natale della Corale",
-          "en": "Choir Christmas concert"
+          "it": "Concerto di Natale della Corale Padre Corrado Vestri",
+          "en": "Christmas concert by the Padre Corrado Vestri choir"
         },
         "venue": "Pieve delle Sante Flora e Lucilla"
       },
       {
         "start": "2026-12-26T19:00",
         "title": {
-          "it": "Nevicata di bolle di sapone, spettacolo di fuoco e trampolieri",
-          "en": "Soap-bubble snowfall, fire show and stilt walkers"
+          "it": "La nevicata delle bolle di sapone – spettacolo di fuoco e trampolieri, con apericena",
+          "en": "Snowfall of Soap Bubbles – fire show and stilt walkers, with aperitif supper"
         },
         "venue": "Piazza Garibaldi"
       },
       {
         "start": "2026-12-26T21:00",
         "title": {
-          "it": "Gran finale del torneo di panforte itinerante",
-          "en": "Panforte tournament grand final"
+          "it": "Torneo di panforte itinerante – gran finale",
+          "en": "Travelling panforte-throwing tournament – grand final"
         },
         "venue": "Sala del Popolo, palazzo comunale"
       },
@@ -651,47 +638,47 @@
         "end": "2026-12-29",
         "title": {
           "it": "Mercatini di prodotti locali e artigianali",
-          "en": "Local produce and craft markets"
+          "en": "Market of local food and crafts"
         },
         "venue": "Piazza Garibaldi"
       },
       {
         "start": "2026-12-27T15:30",
         "title": {
-          "it": "Presentazione del libro sui francescani alla SS Trinità della Selva",
-          "en": "Book launch on the Franciscans at Selva's Holy Trinity convent"
+          "it": "Presentazione del libro \"I francescani alla SS. Trinità della Selva di Santa Fiora\"",
+          "en": "Book presentation: the Franciscans at the convent of Selva"
         },
-        "venue": "Convento della SS Trinità, Selva"
+        "venue": "Convento della SS. Trinità, Selva"
       },
       {
         "start": "2026-12-27T17:00",
         "title": {
           "it": "Concerto del Coro dei Minatori di Santa Fiora",
-          "en": "Santa Fiora Miners' Choir concert"
+          "en": "Concert by the Santa Fiora Miners' Choir"
         },
         "venue": "Sotto il portone"
       },
       {
         "start": "2026-12-27T18:30",
         "title": {
-          "it": "Aspettando il Presepe vivente: carboniera e cena tipica",
-          "en": "Awaiting the living nativity: charcoal pyre and local dinner"
+          "it": "Aspettando il Presepe vivente – accensione della carboniera e cena con piatti tipici",
+          "en": "Waiting for the living nativity – bonfire lighting and supper of local dishes"
         },
         "venue": "Montecatino"
       },
       {
         "start": "2026-12-27T21:00",
         "title": {
-          "it": "Presepe vivente e musica degli zampognari",
-          "en": "Living nativity with bagpipers"
+          "it": "Apertura del Presepe vivente e musica degli zampognari",
+          "en": "Living nativity opens, with bagpipers"
         },
         "venue": "Montecatino"
       },
       {
         "start": "2026-12-28T16:00",
         "title": {
-          "it": "Spettacolo L'albero dei desideri",
-          "en": "Show: The Wishing Tree"
+          "it": "L'albero dei desideri: un augurio per il nuovo anno – spettacolo",
+          "en": "The Wishing Tree: a wish for the new year – show"
         },
         "venue": "Piazza Garibaldi"
       },
@@ -706,72 +693,72 @@
       {
         "start": "2026-12-29T10:00",
         "title": {
-          "it": "Passeggiata narrata aspettando la Fiaccolata",
-          "en": "Storytelling walk awaiting the torchlight festival"
+          "it": "Passeggiata narrata nel centro storico aspettando la Fiaccolata (su prenotazione)",
+          "en": "Storytelling walk through the old town before the Fiaccolata (booking required)"
         },
         "venue": "Centro storico"
       },
       {
         "start": "2026-12-29T16:00",
         "title": {
-          "it": "Il Grinch arriva a Santa Fiora",
-          "en": "The Grinch comes to Santa Fiora"
+          "it": "Il Grinch arriva a Santa Fiora! – spettacolo itinerante",
+          "en": "The Grinch comes to Santa Fiora! – street show"
         },
-        "venue": "Via Roma e piazza Garibaldi"
+        "venue": "Via Roma e Piazza Garibaldi"
       },
       {
         "start": "2026-12-30T18:00",
         "title": {
-          "it": "Canti di Natale sotto l'albero e La Fiaccolata",
-          "en": "Carols under the tree and the torchlight festival"
+          "it": "Canti di Natale sotto l'albero, poi la Fiaccolata nel centro storico",
+          "en": "Carols under the tree, then the Fiaccolata through the old town"
         },
-        "venue": "Piazza Garibaldi e centro storico"
+        "venue": "Piazza Garibaldi"
       },
       {
         "start": "2026-12-31T22:30",
         "title": {
-          "it": "Follow Kartika, ultimo dell'anno in piazza",
-          "en": "Follow Kartika, New Year's Eve in the square"
+          "it": "Ultimo dell'anno in piazza con la discoteca Kartika",
+          "en": "New Year's Eve in the square with the Kartika disco"
         },
         "venue": "Piazza Garibaldi"
       },
       {
         "start": "2027-01-01T17:30",
         "title": {
-          "it": "Concerto di Capodanno della Filarmonica",
-          "en": "Philharmonic band New Year's concert"
+          "it": "Tradizionale concerto di Capodanno della Filarmonica Gioberto Pozzi",
+          "en": "Traditional New Year's concert by the town band"
         },
         "venue": "Teatro Camilleri"
       },
       {
         "start": "2027-01-02T09:00",
         "title": {
-          "it": "Escursione Viaggio nel sottosuolo: miniere e sorgenti",
-          "en": "Underground journey hike: mines and springs"
+          "it": "Escursione \"Viaggio nel sottosuolo: miniere e sorgenti\"",
+          "en": "Guided walk \"Journey Underground: Mines and Springs\""
         },
         "venue": "Museo delle Miniere di Mercurio"
       },
       {
         "start": "2027-01-02T17:00",
         "title": {
-          "it": "Festa d'inverno: accensione della fiaccola e buffet",
-          "en": "Winter festival: torch lighting and buffet"
+          "it": "Festa d'inverno – accensione della fiaccola e buffet a offerta libera",
+          "en": "Winter Party – bonfire lighting and buffet, pay what you like"
         },
         "venue": "Circolo Bagnore"
       },
       {
         "start": "2027-01-03T10:00",
         "title": {
-          "it": "Escursione teatrale Fate, Streghe e Magie al Sasso di Petorsola",
-          "en": "Theatre hike: Fairies, Witches and Magic at Sasso di Petorsola"
+          "it": "Escursioni di teatro \"Fate, Streghe e Magie al Sasso di Petorsola\" (fino alle 14 circa, pranzo al sacco)",
+          "en": "Theatre hike \"Fairies, Witches and Magic at Sasso di Petorsola\" (until about 2 pm, bring a packed lunch)"
         },
         "venue": "Sasso di Petorsola"
       },
       {
         "start": "2027-01-05T17:00",
         "title": {
-          "it": "Befanate tradizionali",
-          "en": "Traditional Epiphany Eve songs"
+          "it": "Befanate tradizionali – canti della tradizione",
+          "en": "Traditional Befanate – Epiphany Eve songs"
         },
         "venue": "Frazioni di Santa Fiora"
       },
@@ -779,15 +766,15 @@
         "start": "2027-01-08T21:00",
         "title": {
           "it": "Torneo di panforte",
-          "en": "Panforte tournament"
+          "en": "Panforte-throwing tournament"
         },
         "venue": "Circolo Marroneto"
       },
       {
         "start": "2027-01-09T21:00",
         "title": {
-          "it": "Collezioni, spettacolo con pianoforte dal vivo",
-          "en": "Collezioni, a show with live piano"
+          "it": "Collezioni con Pacifico – musica dal vivo e pianoforte",
+          "en": "Collezioni con Pacifico – live music and piano"
         },
         "venue": "Teatro Camilleri"
       }
@@ -1664,14 +1651,170 @@
     "updated_at": "2026-12-31"
   },
   {
-    "id": "2027-01-01-castel-del-piano-cinema-salute",
+    "id": "2027-01-01-castel-del-piano-al-cinema-teatro-amiatino",
     "title": {
-      "it": "Cinema: Salute!",
-      "en": "Film screening: Salute!"
+      "it": "Al Cinema Teatro Amiatino",
+      "en": "At the Cinema Teatro Amiatino"
     },
     "summary": {
-      "it": "Proiezione del film di Riccardo Milani al Cinema Teatro Amiatino.",
-      "en": "Screening of Riccardo Milani's film at the Cinema Teatro Amiatino."
+      "it": "In programma: «Salute!», «Bentornati al Sud», «Nella gioia e nel dolore».",
+      "en": "Showing: “Salute!”, “Bentornati al Sud”, “Nella gioia e nel dolore”."
+    },
+    "start": "2027-01-01",
+    "end": "2027-01-06",
+    "village": "Castel del Piano",
+    "venue": "Cinema Teatro Amiatino",
+    "categories": [
+      "cultura"
+    ],
+    "programme": [
+      {
+        "start": "2027-01-01T15:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-01T17:45",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-01T21:30",
+        "title": {
+          "it": "Nella gioia e nel dolore",
+          "en": "Nella gioia e nel dolore"
+        }
+      },
+      {
+        "start": "2027-01-02T15:45",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-02T17:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-02T21:30",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-03T15:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-03T17:45",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-03T21:30",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-04T15:45",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-04T17:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-04T21:30",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-05T15:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-05T17:45",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-05T21:15",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-06T15:45",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-06T17:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-06T21:15",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "fb-group-bello-casteldelpiano",
+        "url": "https://www.facebook.com/groups/1617807745125110/posts/4543893309183191/",
+        "seen_at": "2026-12-31"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.97,
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "2027-01-01-castel-del-piano-cinema-salute",
+    "title": {
+      "it": "Al cinema: Salute!, Bentornati al Sud e Nella gioia e nel dolore",
+      "en": "At the cinema: Salute!, Bentornati al Sud and Nella gioia e nel dolore"
+    },
+    "summary": {
+      "it": "Alle 15:45 «Salute!», alle 17:45 «Bentornati al Sud», alle 21:30 «Nella gioia e nel dolore».",
+      "en": "“Salute!” at 15:45, “Bentornati al Sud” at 17:45, “Nella gioia e nel dolore” at 21:30."
     },
     "start": "2027-01-01T15:45",
     "village": "Castel del Piano",
@@ -1688,7 +1831,32 @@
     ],
     "status": "unverified",
     "confidence": 0.97,
-    "updated_at": "2026-12-31"
+    "updated_at": "2026-12-31",
+    "programme": [
+      {
+        "start": "2027-01-01T15:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-01T17:45",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-01T21:30",
+        "title": {
+          "it": "Nella gioia e nel dolore",
+          "en": "Nella gioia e nel dolore"
+        }
+      }
+    ],
+    "part_of": "Al Cinema Teatro Amiatino",
+    "parent": "2027-01-01-castel-del-piano-al-cinema-teatro-amiatino"
   },
   {
     "id": "2027-01-01-abbadia-san-salvatore-proiezione-film-bentornati-al-sud",
@@ -1770,60 +1938,6 @@
     "updated_at": "2026-12-31"
   },
   {
-    "id": "2027-01-01-castel-del-piano-cinema-bentornati-al-sud",
-    "title": {
-      "it": "Cinema: Bentornati al Sud",
-      "en": "Film screening: Bentornati al Sud"
-    },
-    "summary": {
-      "it": "Proiezione del film di Luca Miniero al Cinema Teatro Amiatino.",
-      "en": "Screening of Luca Miniero's film at the Cinema Teatro Amiatino."
-    },
-    "start": "2027-01-01T17:45",
-    "village": "Castel del Piano",
-    "venue": "Cinema Teatro Amiatino",
-    "categories": [
-      "cultura"
-    ],
-    "sources": [
-      {
-        "source_id": "fb-group-bello-casteldelpiano",
-        "url": "https://www.facebook.com/groups/1617807745125110/posts/4543893309183191/",
-        "seen_at": "2026-12-31"
-      }
-    ],
-    "status": "unverified",
-    "confidence": 0.97,
-    "updated_at": "2026-12-31"
-  },
-  {
-    "id": "2027-01-01-castel-del-piano-cinema-nella-gioia-e-nel-dolore",
-    "title": {
-      "it": "Cinema: Nella gioia e nel dolore",
-      "en": "Film screening: Nella gioia e nel dolore"
-    },
-    "summary": {
-      "it": "Proiezione serale del film di Ozpetek al Cinema Teatro Amiatino.",
-      "en": "Evening screening of Ozpetek's film at the Cinema Teatro Amiatino."
-    },
-    "start": "2027-01-01T21:30",
-    "village": "Castel del Piano",
-    "venue": "Cinema Teatro Amiatino",
-    "categories": [
-      "cultura"
-    ],
-    "sources": [
-      {
-        "source_id": "fb-group-bello-casteldelpiano",
-        "url": "https://www.facebook.com/groups/1617807745125110/posts/4543893309183191/",
-        "seen_at": "2026-12-31"
-      }
-    ],
-    "status": "unverified",
-    "confidence": 0.97,
-    "updated_at": "2026-12-31"
-  },
-  {
     "id": "2027-01-02-santa-fiora-escursione-viaggio-nel-sottosuolo-miniere-e-sorgen",
     "title": {
       "it": "Escursione \"Viaggio nel sottosuolo: miniere e sorgenti\"",
@@ -1862,12 +1976,12 @@
   {
     "id": "2027-01-02-castel-del-piano-cinema-bentornati-al-sud",
     "title": {
-      "it": "Cinema: Bentornati al Sud",
-      "en": "Film screening: Bentornati al Sud"
+      "it": "Al cinema: Bentornati al Sud e Salute!",
+      "en": "At the cinema: Bentornati al Sud and Salute!"
     },
     "summary": {
-      "it": "Due proiezioni del film di Luca Miniero, pomeriggio e sera.",
-      "en": "Two screenings of Luca Miniero's film, afternoon and evening."
+      "it": "Alle 15:45 «Bentornati al Sud», alle 17:45 «Salute!», alle 21:30 «Bentornati al Sud».",
+      "en": "“Bentornati al Sud” at 15:45, “Salute!” at 17:45, “Bentornati al Sud” at 21:30."
     },
     "start": "2027-01-02T15:45",
     "village": "Castel del Piano",
@@ -1881,6 +1995,13 @@
         "title": {
           "it": "Bentornati al Sud",
           "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-02T17:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
         }
       },
       {
@@ -1900,7 +2021,9 @@
     ],
     "status": "unverified",
     "confidence": 0.97,
-    "updated_at": "2026-12-31"
+    "updated_at": "2026-12-31",
+    "part_of": "Al Cinema Teatro Amiatino",
+    "parent": "2027-01-01-castel-del-piano-al-cinema-teatro-amiatino"
   },
   {
     "id": "2027-01-02-abbadia-san-salvatore-proiezione-film-bentornati-al-sud",
@@ -2019,33 +2142,6 @@
     "status": "unverified",
     "confidence": 0.97,
     "updated_at": "2026-12-30"
-  },
-  {
-    "id": "2027-01-02-castel-del-piano-cinema-salute",
-    "title": {
-      "it": "Cinema: Salute!",
-      "en": "Film screening: Salute!"
-    },
-    "summary": {
-      "it": "Proiezione del film di Riccardo Milani al Cinema Teatro Amiatino.",
-      "en": "Screening of Riccardo Milani's film at the Cinema Teatro Amiatino."
-    },
-    "start": "2027-01-02T17:45",
-    "village": "Castel del Piano",
-    "venue": "Cinema Teatro Amiatino",
-    "categories": [
-      "cultura"
-    ],
-    "sources": [
-      {
-        "source_id": "fb-group-bello-casteldelpiano",
-        "url": "https://www.facebook.com/groups/1617807745125110/posts/4543893309183191/",
-        "seen_at": "2026-12-31"
-      }
-    ],
-    "status": "unverified",
-    "confidence": 0.97,
-    "updated_at": "2026-12-31"
   },
   {
     "id": "2027-01-03-piancastagnaio-forest-bathing-nei-boschi-di-piancastagnaio",
@@ -2183,12 +2279,12 @@
   {
     "id": "2027-01-03-castel-del-piano-cinema-salute",
     "title": {
-      "it": "Cinema: Salute!",
-      "en": "Film screening: Salute!"
+      "it": "Al cinema: Salute! e Bentornati al Sud",
+      "en": "At the cinema: Salute! and Bentornati al Sud"
     },
     "summary": {
-      "it": "Due proiezioni del film di Riccardo Milani, pomeriggio e sera.",
-      "en": "Two screenings of Riccardo Milani's film, afternoon and evening."
+      "it": "Alle 15:45 «Salute!», alle 17:45 «Bentornati al Sud», alle 21:30 «Salute!».",
+      "en": "“Salute!” at 15:45, “Bentornati al Sud” at 17:45, “Salute!” at 21:30."
     },
     "start": "2027-01-03T15:45",
     "village": "Castel del Piano",
@@ -2202,6 +2298,13 @@
         "title": {
           "it": "Salute!",
           "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-03T17:45",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
         }
       },
       {
@@ -2221,7 +2324,9 @@
     ],
     "status": "unverified",
     "confidence": 0.97,
-    "updated_at": "2026-12-31"
+    "updated_at": "2026-12-31",
+    "part_of": "Al Cinema Teatro Amiatino",
+    "parent": "2027-01-01-castel-del-piano-al-cinema-teatro-amiatino"
   },
   {
     "id": "2027-01-03-arcidosso-fuochi-d-artificio-di-carta",
@@ -2339,33 +2444,6 @@
     "updated_at": "2026-12-31"
   },
   {
-    "id": "2027-01-03-castel-del-piano-cinema-bentornati-al-sud",
-    "title": {
-      "it": "Cinema: Bentornati al Sud",
-      "en": "Film screening: Bentornati al Sud"
-    },
-    "summary": {
-      "it": "Proiezione del film di Luca Miniero al Cinema Teatro Amiatino.",
-      "en": "Screening of Luca Miniero's film at the Cinema Teatro Amiatino."
-    },
-    "start": "2027-01-03T17:45",
-    "village": "Castel del Piano",
-    "venue": "Cinema Teatro Amiatino",
-    "categories": [
-      "cultura"
-    ],
-    "sources": [
-      {
-        "source_id": "fb-group-bello-casteldelpiano",
-        "url": "https://www.facebook.com/groups/1617807745125110/posts/4543893309183191/",
-        "seen_at": "2026-12-31"
-      }
-    ],
-    "status": "unverified",
-    "confidence": 0.97,
-    "updated_at": "2026-12-31"
-  },
-  {
     "id": "2027-01-03-arcidosso-panfortata-di-inizio-anno",
     "title": {
       "it": "Panfortata di inizio anno",
@@ -2437,12 +2515,12 @@
   {
     "id": "2027-01-04-castel-del-piano-cinema-bentornati-al-sud",
     "title": {
-      "it": "Cinema: Bentornati al Sud",
-      "en": "Film screening: Bentornati al Sud"
+      "it": "Al cinema: Bentornati al Sud e Salute!",
+      "en": "At the cinema: Bentornati al Sud and Salute!"
     },
     "summary": {
-      "it": "Due proiezioni del film di Luca Miniero, pomeriggio e sera.",
-      "en": "Two screenings of Luca Miniero's film, afternoon and evening."
+      "it": "Alle 15:45 «Bentornati al Sud», alle 17:45 «Salute!», alle 21:30 «Bentornati al Sud».",
+      "en": "“Bentornati al Sud” at 15:45, “Salute!” at 17:45, “Bentornati al Sud” at 21:30."
     },
     "start": "2027-01-04T15:45",
     "village": "Castel del Piano",
@@ -2456,6 +2534,13 @@
         "title": {
           "it": "Bentornati al Sud",
           "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-04T17:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
         }
       },
       {
@@ -2475,44 +2560,19 @@
     ],
     "status": "unverified",
     "confidence": 0.97,
-    "updated_at": "2026-12-31"
-  },
-  {
-    "id": "2027-01-04-castel-del-piano-cinema-salute",
-    "title": {
-      "it": "Cinema: Salute!",
-      "en": "Film screening: Salute!"
-    },
-    "summary": {
-      "it": "Proiezione del film di Riccardo Milani al Cinema Teatro Amiatino.",
-      "en": "Screening of Riccardo Milani's film at the Cinema Teatro Amiatino."
-    },
-    "start": "2027-01-04T17:45",
-    "village": "Castel del Piano",
-    "venue": "Cinema Teatro Amiatino",
-    "categories": [
-      "cultura"
-    ],
-    "sources": [
-      {
-        "source_id": "fb-group-bello-casteldelpiano",
-        "url": "https://www.facebook.com/groups/1617807745125110/posts/4543893309183191/",
-        "seen_at": "2026-12-31"
-      }
-    ],
-    "status": "unverified",
-    "confidence": 0.97,
-    "updated_at": "2026-12-31"
+    "updated_at": "2026-12-31",
+    "part_of": "Al Cinema Teatro Amiatino",
+    "parent": "2027-01-01-castel-del-piano-al-cinema-teatro-amiatino"
   },
   {
     "id": "2027-01-05-castel-del-piano-cinema-salute",
     "title": {
-      "it": "Cinema: Salute!",
-      "en": "Film screening: Salute!"
+      "it": "Al cinema: Salute! e Bentornati al Sud",
+      "en": "At the cinema: Salute! and Bentornati al Sud"
     },
     "summary": {
-      "it": "Due proiezioni del film di Riccardo Milani, pomeriggio e sera.",
-      "en": "Two screenings of Riccardo Milani's film, afternoon and evening."
+      "it": "Alle 15:45 «Salute!», alle 17:45 «Bentornati al Sud», alle 21:15 «Salute!».",
+      "en": "“Salute!” at 15:45, “Bentornati al Sud” at 17:45, “Salute!” at 21:15."
     },
     "start": "2027-01-05T15:45",
     "village": "Castel del Piano",
@@ -2526,6 +2586,13 @@
         "title": {
           "it": "Salute!",
           "en": "Salute!"
+        }
+      },
+      {
+        "start": "2027-01-05T17:45",
+        "title": {
+          "it": "Bentornati al Sud",
+          "en": "Bentornati al Sud"
         }
       },
       {
@@ -2545,7 +2612,9 @@
     ],
     "status": "unverified",
     "confidence": 0.97,
-    "updated_at": "2026-12-31"
+    "updated_at": "2026-12-31",
+    "part_of": "Al Cinema Teatro Amiatino",
+    "parent": "2027-01-01-castel-del-piano-al-cinema-teatro-amiatino"
   },
   {
     "id": "2027-01-05-santa-fiora-le-befanate",
@@ -2576,33 +2645,6 @@
     ],
     "status": "unverified",
     "confidence": 0.85,
-    "updated_at": "2026-12-31"
-  },
-  {
-    "id": "2027-01-05-castel-del-piano-cinema-bentornati-al-sud",
-    "title": {
-      "it": "Cinema: Bentornati al Sud",
-      "en": "Film screening: Bentornati al Sud"
-    },
-    "summary": {
-      "it": "Proiezione del film di Luca Miniero al Cinema Teatro Amiatino.",
-      "en": "Screening of Luca Miniero's film at the Cinema Teatro Amiatino."
-    },
-    "start": "2027-01-05T17:45",
-    "village": "Castel del Piano",
-    "venue": "Cinema Teatro Amiatino",
-    "categories": [
-      "cultura"
-    ],
-    "sources": [
-      {
-        "source_id": "fb-group-bello-casteldelpiano",
-        "url": "https://www.facebook.com/groups/1617807745125110/posts/4543893309183191/",
-        "seen_at": "2026-12-31"
-      }
-    ],
-    "status": "unverified",
-    "confidence": 0.97,
     "updated_at": "2026-12-31"
   },
   {
@@ -2695,12 +2737,12 @@
   {
     "id": "2027-01-06-castel-del-piano-cinema-bentornati-al-sud",
     "title": {
-      "it": "Cinema: Bentornati al Sud",
-      "en": "Film screening: Bentornati al Sud"
+      "it": "Al cinema: Bentornati al Sud e Salute!",
+      "en": "At the cinema: Bentornati al Sud and Salute!"
     },
     "summary": {
-      "it": "Due proiezioni del film di Luca Miniero, pomeriggio e sera.",
-      "en": "Two screenings of Luca Miniero's film, afternoon and evening."
+      "it": "Alle 15:45 «Bentornati al Sud», alle 17:45 «Salute!», alle 21:15 «Bentornati al Sud».",
+      "en": "“Bentornati al Sud” at 15:45, “Salute!” at 17:45, “Bentornati al Sud” at 21:15."
     },
     "start": "2027-01-06T15:45",
     "village": "Castel del Piano",
@@ -2714,6 +2756,13 @@
         "title": {
           "it": "Bentornati al Sud",
           "en": "Bentornati al Sud"
+        }
+      },
+      {
+        "start": "2027-01-06T17:45",
+        "title": {
+          "it": "Salute!",
+          "en": "Salute!"
         }
       },
       {
@@ -2733,7 +2782,9 @@
     ],
     "status": "unverified",
     "confidence": 0.97,
-    "updated_at": "2026-12-31"
+    "updated_at": "2026-12-31",
+    "part_of": "Al Cinema Teatro Amiatino",
+    "parent": "2027-01-01-castel-del-piano-al-cinema-teatro-amiatino"
   },
   {
     "id": "2027-01-06-arcidosso-arriva-la-befana",
@@ -2763,33 +2814,6 @@
     "updated_at": "2026-12-30",
     "parent": "2026-12-02-arcidosso-natale-di-luce",
     "part_of": "Natale di Luce"
-  },
-  {
-    "id": "2027-01-06-castel-del-piano-cinema-salute",
-    "title": {
-      "it": "Cinema: Salute!",
-      "en": "Film screening: Salute!"
-    },
-    "summary": {
-      "it": "Proiezione del film di Riccardo Milani al Cinema Teatro Amiatino.",
-      "en": "Screening of Riccardo Milani's film at the Cinema Teatro Amiatino."
-    },
-    "start": "2027-01-06T17:45",
-    "village": "Castel del Piano",
-    "venue": "Cinema Teatro Amiatino",
-    "categories": [
-      "cultura"
-    ],
-    "sources": [
-      {
-        "source_id": "fb-group-bello-casteldelpiano",
-        "url": "https://www.facebook.com/groups/1617807745125110/posts/4543893309183191/",
-        "seen_at": "2026-12-31"
-      }
-    ],
-    "status": "unverified",
-    "confidence": 0.97,
-    "updated_at": "2026-12-31"
   },
   {
     "id": "2027-01-08-santa-fiora-torneo-di-panforte",

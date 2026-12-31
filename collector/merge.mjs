@@ -5,6 +5,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { RAW_DIR, EVENTS, SOURCES, PUBLISH_THRESHOLD, REPO } from './config.mjs';
+import { groupCinema, mergeProgramme } from './group-cinema.mjs';
 
 const runDir = process.argv[2] ?? path.join(RAW_DIR, (await fs.readdir(RAW_DIR)).sort().at(-1));
 const found = JSON.parse(await fs.readFile(path.join(runDir, 'extracted.json'), 'utf8'));
@@ -69,7 +70,7 @@ for (const c0 of found) {
     if (c.cancelled) e.status = 'cancelled';
     if (c.start.length > e.start.length) e.start = c.start; // keep the version that has a time
     e.categories = [...new Set([...(e.categories ?? []), ...(c.categories ?? [])])].slice(0, 3);
-    if ((c.programme?.length ?? 0) > (e.programme?.length ?? 0)) e.programme = prog(c.programme);
+    if (c.programme?.length) e.programme = mergeProgramme(e.programme, prog(c.programme));
     if (c.part_of && !e.part_of) e.part_of = c.part_of;
     if (c.end && !e.end) e.end = c.end;
     e.confidence = Math.max(e.confidence, c.confidence);
@@ -100,6 +101,7 @@ for (const e of events) {
   const u = events.find((x) => x !== e && x.end && norm(x.village) === norm(e.village) && similar(x.title.it, e.part_of) && x.start.slice(0, 10) <= e.start.slice(0, 10) && x.end.slice(0, 10) >= e.start.slice(0, 10));
   if (u) e.parent = u.id;
 }
+const grouped = groupCinema(events, today); events.length = 0; events.push(...grouped);
 // An event seen in two independent sources counts as confirmed.
 for (const e of events) if (e.status === 'unverified' && new Set(e.sources.map((s) => s.source_id)).size >= 2) e.status = 'confirmed';
 // Keep 60 days of past events out of the file.
