@@ -56,7 +56,8 @@ for (const c0 of found) {
   const c = { ...c0, ...locate(c0) };
   // Only places in data/places.json: a town outside Amiata (Grosseto, Livorno…) or an unknown place is held back, not published.
   if ((c0.place && !placeIndex.get(key(c0.place))) || !placeIndex.get(key(c.village))) { held.push({ title: c.title_it, start: c.start, village: c.village, place: c0.place, source: c.source_url, problem: 'place outside Amiata or unknown' }); continue; }
-  if (c.confidence < PUBLISH_THRESHOLD) continue;
+  // Too unsure to publish: dropped, but a plausible one is listed for the owner (Telegram digest).
+  if (c.confidence < PUBLISH_THRESHOLD) { if (c.confidence >= 0.4 && (c.end ?? c.start ?? '').slice(0, 10) >= today) held.push({ title: c.title_it, start: c.start, village: c.village, place: c0.place, source: c.source_url, problem: `low confidence ${c.confidence}` }); continue; }
   const problem = dateProblem(c);
   if (problem) { held.push({ title: c.title_it, start: c.start, village: c.village, source: c.source_url, problem }); continue; }
   if (isExcluded(c.start, c.village, c.title_it)) continue;
@@ -112,4 +113,4 @@ keep.sort((a, b) => a.start.localeCompare(b.start));
 await fs.writeFile(EVENTS, JSON.stringify(keep, null, 2) + '\n');
 if (held.length) await fs.writeFile(path.join(runDir, 'held-dates.json'), JSON.stringify(held, null, 2));
 if (unknownPlaces.size) await fs.writeFile(path.join(runDir, 'unknown-places.json'), JSON.stringify([...unknownPlaces], null, 2));
-console.log(`${added} added, ${updated} updated, ${keep.length} events in file${held.length ? `, ${held.length} held for unsure dates (see held-dates.json)` : ''}${unknownPlaces.size ? `, ${unknownPlaces.size} unknown places (see unknown-places.json)` : ''}`);
+console.log(`${added} added, ${updated} updated, ${keep.length} events in file${held.length ? `, ${held.length} held back (see held-dates.json)` : ''}${unknownPlaces.size ? `, ${unknownPlaces.size} unknown places (see unknown-places.json)` : ''}`);

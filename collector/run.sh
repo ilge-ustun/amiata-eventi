@@ -5,7 +5,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 # launchd starts jobs with a bare PATH: add the usual places for node, git and claude.
 export PATH="$HOME/.local/bin:$HOME/.claude/local:/opt/homebrew/bin:/usr/local/bin:$PATH"
-notify() { if command -v osascript >/dev/null; then osascript -e "display notification \"$1\" with title \"Amiata eventi\""; elif command -v notify-send >/dev/null; then notify-send "Amiata eventi" "$1"; fi; [ -n "${AMIATA_TELEGRAM:-}" ] && curl -s "$AMIATA_TELEGRAM" --data-urlencode "text=Amiata eventi: $1" >/dev/null; echo "$1"; }
+notify() { if command -v osascript >/dev/null; then osascript -e "display notification \"$1\" with title \"Amiata eventi\""; elif command -v notify-send >/dev/null; then notify-send "Amiata eventi" "$1"; fi; node collector/telegram.mjs "Amiata eventi: $1" >/dev/null 2>&1; echo "$1"; }
 
 git pull --rebase --autostash --quiet || { notify "git pull failed"; exit 1; }
 node collector/collect.mjs; rc=$?
@@ -19,6 +19,7 @@ node collector/review-submissions.mjs || notify "submission review failed"
 ls "${AMIATA_HOME:-$HOME/.amiata}"/submitted-held/*.json >/dev/null 2>&1 && notify "Events sent by organizers wait for your approval (submitted-held/)"
 node collector/discover.mjs || notify "search for new pages failed"
 [ -s "${AMIATA_HOME:-$HOME/.amiata}/discover-new.txt" ] && notify "New pages found, waiting for your decision: see discover-new.txt"
+node collector/telegram.mjs --digest
 if ! git diff --quiet data/events.json data/sources.json; then
   git add data/events.json data/sources.json && git commit -qm "events: update $(date +%F)" && git push -q || notify "git push failed"
 fi
