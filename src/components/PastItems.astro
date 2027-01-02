@@ -1,0 +1,22 @@
+---
+// Past events as bare <article> elements, fetched by the page only when "Eventi passati" is opened.
+import { pastEvents, t, type Lang } from '../lib/events';
+import SourceLinks from './SourceLinks.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const ended = lang === 'en' ? 'Ended' : 'Concluso';
+const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { ...o, timeZone: 'Europe/Rome' });
+const where = (e: ReturnType<typeof pastEvents>[number]) => [e.venue, e.place && e.place !== e.village ? `${e.place} (${e.village})` : e.village].filter(Boolean).join(', ');
+---
+{pastEvents().map((e) => (
+  <article class="ev-past">
+    <div class="date display"><span class="d">{e.start.slice(8, 10)}</span><span class="m">{fmt(e.start, { month: 'short' }).replace('.', '')} {e.start.slice(0, 4)}</span></div>
+    <div class="body">
+      <div class="meta"><span class="flag">{ended}</span>{e.categories.map((c) => <span class="tag">{s.categories[c]}</span>)}</div>
+      <h3 class="display">{e.title[lang] ?? e.title.it}</h3>
+      <p class="where">{where(e)}</p>
+      <div class="actions"><SourceLinks sources={e.sources} lang={lang} /></div>
+    </div>
+  </article>
+))}

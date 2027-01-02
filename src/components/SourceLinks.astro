@@ -1,0 +1,15 @@
+---
+import { sourceName, type Lang } from '../lib/events';
+interface Props { sources: { source_id: string; url?: string }[]; lang: Lang }
+const { sources, lang } = Astro.props;
+const newTab = lang === 'en' ? 'opens in a new tab' : 'si apre in una nuova scheda';
+// One source with several posts: its name once, then a link per post.
+const m = new Map<string, string[]>();
+for (const x of sources) { const u = m.get(x.source_id) ?? []; if (x.url && !u.includes(x.url)) u.push(x.url); m.set(x.source_id, u); }
+const groups = [...m].map(([id, urls]) => ({ id, urls, name: sourceName(id, lang) }));
+---
+{groups.map(({ name, urls }) => {
+  if (!urls.length) return <span class="by-org">{name}</span>;
+  if (urls.length === 1) return <a href={urls[0]} rel="nofollow noopener" target="_blank">{name}<span class="sr"> ({newTab})</span></a>;
+  return <span class="src-posts">{name}{/[?!.]$/.test(name) ? ' ' : ': '}{urls.map((u, i) => <>{i > 0 && ', '}<a href={u} rel="nofollow noopener" target="_blank">post {i + 1}<span class="sr"> — {name} ({newTab})</span></a></>)}</span>;
+})}

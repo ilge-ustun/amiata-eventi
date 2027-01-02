@@ -2,12 +2,7 @@
 // "Manifesto" design: village-poster look. The page is fully rendered at build time (good for search engines);
 // a small script (src/lib/filters.ts) adds filters, favourites (stored only in this browser) and the favourites .ics download.
 import { upcomingEvents, pastEvents, CONTACT_EMAIL, MADE_BY, formatTime, sourceName, today, t, CATEGORIES, type Lang } from '../lib/events';
-// One source with several posts: its name once, then a link per post.
-const srcGroups = (list: { source_id: string; url?: string }[]) => {
-  const m = new Map<string, string[]>();
-  for (const x of list) { const u = m.get(x.source_id) ?? []; if (x.url && !u.includes(x.url)) u.push(x.url); m.set(x.source_id, u); }
-  return [...m].map(([id, urls]) => ({ id, urls }));
-};
+import SourceLinks from './SourceLinks.astro';
 import places from '../../data/places.json';
 
 interface Props { lang: Lang }
@@ -429,12 +424,7 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
                 <button type="button" class="fav" data-fav={e.id} aria-pressed="false"><span aria-hidden="true" data-star>☆</span>&nbsp;{ui.interested}<span class="sr">: {e.title[lang] ?? e.title.it}</span></button>
                 {e.status !== 'cancelled' && <a class="addcal" href={`${base}/ics/${lang}/${e.id}.ics`}>{ui.calendar}<span class="sr">: {e.title[lang] ?? e.title.it}</span></a>}
                 <span>{e.status === 'confirmed' ? `${ui.verified}: ${new Set(e.sources.map((x) => x.source_id)).size} ${ui.sources}` : ui.unverified}</span>
-                {srcGroups(e.sources).map(({ id, urls }) => {
-                  const name = sourceName(id, lang);
-                  if (!urls.length) return <span class="by-org">{name}</span>;
-                  if (urls.length === 1) return <a href={urls[0]} rel="nofollow noopener" target="_blank">{name}<span class="sr"> ({ui.newTab})</span></a>;
-                  return <span class="src-posts">{name}{/[?!.]$/.test(name) ? " " : ": "}{urls.map((u, i) => <>{i > 0 && ', '}<a href={u} rel="nofollow noopener" target="_blank">{ui.post} {i + 1}<span class="sr"> — {name} ({ui.newTab})</span></a></>)}</span>;
-                })}
+                <SourceLinks sources={e.sources} lang={lang} />
               </div>
             </div>
             <script type="application/ld+json" set:html={jsonLd({
@@ -448,24 +438,10 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
         ))}
         <button type="button" class="more-events" data-more hidden></button>
         {past.length > 0 && (
-          <details class="past" data-when-only>
+          <details class="past" data-when-only data-past-src={`${base}/${lang === 'en' ? 'en/' : ''}past/`}>
             <summary class="display"><h2>{ui.past} ({past.length})</h2></summary>
-            {past.map((e) => (
-              <article class="ev-past">
-                <div class="date display"><span class="d">{e.start.slice(8, 10)}</span><span class="m">{fmt(e.start, { month: 'short' }).replace('.', '')} {e.start.slice(0, 4)}</span></div>
-                <div class="body">
-                  <div class="meta"><span class="flag">{ui.ended}</span>{e.categories.map((c) => <span class="tag">{s.categories[c]}</span>)}</div>
-                  <h3 class="display">{e.title[lang] ?? e.title.it}</h3>
-                  <p class="where">{where(e)}</p>
-                  <div class="actions">{srcGroups(e.sources).map(({ id, urls }) => {
-                  const name = sourceName(id, lang);
-                  if (!urls.length) return <span class="by-org">{name}</span>;
-                  if (urls.length === 1) return <a href={urls[0]} rel="nofollow noopener" target="_blank">{name}<span class="sr"> ({ui.newTab})</span></a>;
-                  return <span class="src-posts">{name}{/[?!.]$/.test(name) ? " " : ": "}{urls.map((u, i) => <>{i > 0 && ', '}<a href={u} rel="nofollow noopener" target="_blank">{ui.post} {i + 1}<span class="sr"> — {name} ({ui.newTab})</span></a></>)}</span>;
-                })}</div>
-                </div>
-              </article>
-            ))}
+            <div data-past-list aria-live="polite"></div>
+            <button type="button" class="more-events" data-past-more hidden>{ui.moreEvents}</button>
           </details>
         )}
       </main>
