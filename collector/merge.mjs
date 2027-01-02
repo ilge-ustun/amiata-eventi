@@ -54,6 +54,8 @@ const prog = (items) => items.filter((i) => realDay(i.start) && i.title_it).map(
 let added = 0, updated = 0;
 for (const c0 of found) {
   const c = { ...c0, ...locate(c0) };
+  // Only places in data/places.json: a town outside Amiata (Grosseto, Livorno…) or an unknown place is held back, not published.
+  if ((c0.place && !placeIndex.get(key(c0.place))) || !placeIndex.get(key(c.village))) { held.push({ title: c.title_it, start: c.start, village: c.village, place: c0.place, source: c.source_url, problem: 'place outside Amiata or unknown' }); continue; }
   if (c.confidence < PUBLISH_THRESHOLD) continue;
   const problem = dateProblem(c);
   if (problem) { held.push({ title: c.title_it, start: c.start, village: c.village, source: c.source_url, problem }); continue; }
