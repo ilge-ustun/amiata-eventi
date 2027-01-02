@@ -11,7 +11,7 @@ const t = {
   it: { title: 'Sei un organizzatore?', lead: 'Segnalaci la pagina Facebook o il profilo Instagram dove pubblicate i vostri eventi. La controlliamo e, se organizza eventi sull’Amiata, la aggiungiamo alle fonti: da lì i vostri eventi arrivano qui da soli.',
     url: 'Link alla pagina Facebook o al profilo Instagram', note: 'Note (facoltativo): chi siete, in quale paese', email: 'E-mail (facoltativa, solo per risponderti)', send: 'Invia',
     fix: 'Vuoi correggere o togliere un evento? Scrivilo nelle note, con il nome dell’evento.', ok: 'Grazie! La controlleremo nei prossimi giorni.', dup: 'Questa pagina ci è già stata segnalata. Grazie!',
-    sending: 'Invio in corso…', thanks: 'Grazie!', received: 'Abbiamo ricevuto la tua locandina', files: (n: number) => `(${n} file)`, uploading: (n: number) => `Caricamento di ${n} file, non chiudere la pagina.`, nextHead: 'Cosa succede ora', next1: 'La leggiamo entro domattina. Se data e luogo sono chiari, la pubblichiamo con la dicitura «Segnalato dall’organizzatore».', next2: 'Se qualcosa non è chiaro, ti scriviamo all’e-mail che ci hai lasciato.', another: 'Segnala un altro evento', anotherPage: 'Segnala un’altra pagina', toEvents: 'Torna agli eventi', err: { network: 'Invio non riuscito. Controlla la connessione e riprova.', captcha: 'Verifica non riuscita, riprova.', too_many: 'Troppe segnalazioni oggi, riprova domani.', generic: 'Il link deve essere una pagina Facebook o un profilo Instagram (https://…).' }, back: '← Torna agli eventi', soon: 'Il modulo sarà attivo a breve.',
+    sending: 'Invio in corso…', thanks: 'Grazie!', stamp: 'Ricevuto', received: 'Abbiamo ricevuto la tua locandina', files: (n: number) => `(${n} file)`, uploading: (n: number) => `Caricamento di ${n} file, non chiudere la pagina.`, nextHead: 'Cosa succede ora', next1: 'La leggiamo entro domattina. Se data e luogo sono chiari, la pubblichiamo con la dicitura «Segnalato dall’organizzatore».', next2: 'Se qualcosa non è chiaro, ti scriviamo all’e-mail che ci hai lasciato.', another: 'Segnala un altro evento', anotherPage: 'Segnala un’altra pagina', toEvents: 'Torna agli eventi', err: { network: 'Invio non riuscito. Controlla la connessione e riprova.', captcha: 'Verifica non riuscita, riprova.', too_many: 'Troppe segnalazioni oggi, riprova domani.', generic: 'Il link deve essere una pagina Facebook o un profilo Instagram (https://…).' }, back: '← Torna agli eventi', soon: 'Il modulo sarà attivo a breve.',
     evTitle: 'Segnala un evento', evLead: 'Hai una locandina? Caricala qui, con due righe di descrizione se vuoi. La leggiamo, controlliamo data e luogo e la pubblichiamo con la dicitura «Segnalato dall’organizzatore».',
     image: 'Locandina: fino a 10 file, foto, immagini (JPG, PNG) o PDF', drop: 'Trascina qui i file o sceglili dal dispositivo. PDF fino a 5 MB, 20 MB in tutto.', chosen: 'File scelti', removeFile: 'Togli', desc: 'Descrizione (facoltativa): cosa, quando, dove, prezzo', contact: 'La tua e-mail (obbligatoria, solo per chiarimenti)', page: 'Pagina Facebook o Instagram dell’evento (facoltativa)',
     privacy: 'Usiamo l’e-mail solo per contattarti se qualcosa non è chiaro: non viene pubblicata e viene cancellata entro 30 giorni. La locandina viene cancellata dopo l’analisi; sul sito pubblichiamo solo data, luogo, titolo e un breve riassunto.',
@@ -19,7 +19,7 @@ const t = {
   en: { title: 'Are you an organizer?', lead: 'Send us the Facebook page or Instagram profile where you post your events. We check it and, if it organizes events around Amiata, add it to our sources: your events then show up here on their own.',
     url: 'Link to the Facebook page or Instagram profile', note: 'Notes (optional): who you are, which village', email: 'E-mail (optional, only to reply to you)', send: 'Send',
     fix: 'Want to fix or remove an event? Say so in the notes, with the event name.', ok: 'Thank you! We will check it in the next few days.', dup: 'This page was already sent to us. Thank you!',
-    sending: 'Sending…', thanks: 'Thank you!', received: 'We have received your poster', files: (n: number) => `(${n} ${n === 1 ? 'file' : 'files'})`, uploading: (n: number) => `Uploading ${n} ${n === 1 ? 'file' : 'files'}, keep this page open.`, nextHead: 'What happens next', next1: 'We read it by tomorrow morning. If date and place are clear, we publish it marked «Sent by the organizer».', next2: 'If something is unclear, we write to the e-mail you left.', another: 'Send another event', anotherPage: 'Send another page', toEvents: 'Back to events', err: { network: 'Could not send. Check your connection and try again.', captcha: 'Check failed, please try again.', too_many: 'Too many submissions today, try tomorrow.', generic: 'The link must be a Facebook page or an Instagram profile (https://…).' }, back: '← Back to events', soon: 'The form will be available soon.',
+    sending: 'Sending…', thanks: 'Thank you!', stamp: 'Received', received: 'We have received your poster', files: (n: number) => `(${n} ${n === 1 ? 'file' : 'files'})`, uploading: (n: number) => `Uploading ${n} ${n === 1 ? 'file' : 'files'}, keep this page open.`, nextHead: 'What happens next', next1: 'We read it by tomorrow morning. If date and place are clear, we publish it marked «Sent by the organizer».', next2: 'If something is unclear, we write to the e-mail you left.', another: 'Send another event', anotherPage: 'Send another page', toEvents: 'Back to events', err: { network: 'Could not send. Check your connection and try again.', captcha: 'Check failed, please try again.', too_many: 'Too many submissions today, try tomorrow.', generic: 'The link must be a Facebook page or an Instagram profile (https://…).' }, back: '← Back to events', soon: 'The form will be available soon.',
     evTitle: 'Send us an event', evLead: 'Got a poster? Upload it here, with a couple of lines if you like. We read it, check date and place, and publish it marked “Sent by the organizer”.',
     image: 'Poster: up to 10 files, photos, images (JPG, PNG) or PDF', drop: 'Drag the files here or choose them from your device. PDF up to 5 MB, 20 MB in all.', chosen: 'Chosen files', removeFile: 'Remove', desc: 'Description (optional): what, when, where, price', contact: 'Your e-mail (required, only for questions)', page: 'Facebook or Instagram page of the event (optional)',
     privacy: 'We use your e-mail only to contact you if something is unclear: it is never published and is deleted within 30 days. The poster is deleted after it is read; the site shows only date, place, title and a short summary.',
@@ -53,10 +53,17 @@ const t = {
     @keyframes spin { to { transform:rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { :global(.spin) { animation:none; } }
     .bar { height:6px; background:#d6d2c8; margin-top:14px; overflow:hidden; } .bar i { display:block; height:100%; width:0; background:#D7261E; transition:width .2s; }
-    .done { margin-top:8px; } .done:focus, .done:focus-visible { outline:none; box-shadow:none; }
-    .done .big { font-family:Anton, Impact, sans-serif; text-transform:uppercase; color:#D7261E; font-size:clamp(56px, 18vw, 84px); line-height:.9; margin:10px 0 14px; }
-    .done .steps { border-top:2px solid #111; margin-top:16px; padding-top:10px; }
-    .done .step-head { font-family:Anton, Impact, sans-serif; text-transform:uppercase; font-size:20px; margin:0 0 6px; }
+    .done { margin:8px 0 32px; } .done:focus, .done:focus-visible { outline:none; box-shadow:none; }
+    form { position:relative; }
+    form.sent > :not(.stamp) { opacity:.35; filter:grayscale(1); transition:opacity .5s, filter .5s; }
+    form.sent button[type="submit"], form.sent .bar, form.sent .msg, form.sent .cf-turnstile { display:none; }
+    .stamp { display:none; position:absolute; top:90px; left:50%; z-index:2; border:7px solid #D7261E; color:#D7261E; background:rgba(236,234,228,.9); font-family:Anton, Impact, sans-serif; font-size:clamp(52px, 17vw, 76px); line-height:1; padding:6px 20px 8px; text-transform:uppercase; transform:translateX(-50%) rotate(-8deg); pointer-events:none; }
+    .stamp small { display:block; font:700 15px Archivo, system-ui, sans-serif; text-transform:none; color:#B01E17; }
+    form.sent .stamp { display:block; animation:stamp .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+    @keyframes stamp { 0% { opacity:0; transform:translateX(-50%) rotate(-14deg) scale(2.4); } 60% { opacity:1; transform:translateX(-50%) rotate(-7deg) scale(.94); } 100% { opacity:1; transform:translateX(-50%) rotate(-8deg) scale(1); } }
+    .done { animation:rise .5s .35s both; }
+    @keyframes rise { from { opacity:0; transform:translateY(10px); } }
+    @media (prefers-reduced-motion: reduce) { form.sent .stamp, .done { animation:none; } }
     .ghost { display:inline-block; margin:14px 8px 0 0; padding:12px 18px; border:2px solid #111; background:none; color:#111; font-family:Anton, Impact, sans-serif; font-size:18px; text-transform:uppercase; text-decoration:none; cursor:pointer; }
     .drop { border:2px dashed #111; background:#fff; padding:14px; }
     .drop input { border:0; padding:0; background:none; }
@@ -74,6 +81,7 @@ const t = {
   <p>{t.lead}</p>
   {endpoint && sitekey ? (<>
     <form id="f" aria-labelledby="pagina" data-sending={t.sending} data-endpoint={endpoint} data-ok={t.ok} data-dup={t.dup} data-err={JSON.stringify(t.err)}>
+      <div class="stamp" aria-hidden="true">{t.stamp}<small data-stamp-sub></small></div>
       <label for="url">{t.url}</label><input id="url" name="url" type="url" required maxlength="300" placeholder="https://www.instagram.com/…" />
       <label for="note">{t.note}</label><textarea id="note" name="note" rows="3" maxlength="500" aria-describedby="fix"></textarea>
       <p class="hint" id="fix">{t.fix}</p>
@@ -83,8 +91,7 @@ const t = {
       <p class="msg" id="msg" role="status"></p>
     </form>
     <div class="done" id="done" hidden tabindex="-1">
-      <p class="big">{t.thanks}</p>
-      <p data-done-text></p>
+      <p><b>{t.thanks}</b> <span data-done-text></span></p>
       <button type="button" class="ghost" data-again="f">{t.anotherPage}</button> <a class="ghost" href={`${base}${lang === 'en' ? '/en/' : '/'}`}>{t.toEvents}</a>
     </div>
   </>) : <p class="msg">{t.soon}</p>}
@@ -94,6 +101,7 @@ const t = {
       <h2 id="evento">{t.evTitle}</h2>
       <p>{t.evLead}</p>
       <form id="fe" aria-labelledby="evento" data-sending={t.sending} data-files-label={JSON.stringify([t.files(1), t.files(2)])} data-uploading={JSON.stringify([t.uploading(1), t.uploading(2)])} data-endpoint={endpoint} data-ok={t.evOk} data-err={JSON.stringify({ ...t.err, ...t.evErr })}>
+        <div class="stamp" aria-hidden="true">{t.stamp}<small data-stamp-sub></small></div>
         <label for="image">{t.image}</label>
         <div class="drop" data-drop data-remove={t.removeFile}>
           <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" multiple required aria-describedby="image-hint" />
@@ -110,9 +118,8 @@ const t = {
         <p class="msg" id="msge" role="status"></p>
       </form>
       <div class="done" id="done-e" hidden tabindex="-1">
-        <p class="big">{t.thanks}</p>
-        <p><b>{t.received}</b> <span data-files-n></span>.</p>
-        <div class="steps"><p class="step-head">{t.nextHead}</p><p>{t.next1}</p><p>{t.next2}</p></div>
+        <p><b>{t.thanks}</b> {t.received} <span data-files-n></span>. {t.next1}</p>
+        <p>{t.next2}</p>
         <button type="button" class="ghost" data-again="fe">{t.another}</button> <a class="ghost" href={`${base}${lang === 'en' ? '/en/' : '/'}`}>{t.toEvents}</a>
       </div>
     </>
@@ -143,12 +150,15 @@ const t = {
     else b.textContent = b.dataset.label;
   }
   // After a successful send the form gives way to the thank-you panel.
-  function done(form: HTMLFormElement, panel: HTMLElement) {
-    form.hidden = true; panel.hidden = false; panel.focus(); panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  function done(form: HTMLFormElement, panel: HTMLElement, sub: string) {
+    form.querySelector('[data-stamp-sub]')!.textContent = sub;
+    form.classList.add('sent'); form.inert = true; panel.hidden = false;
+    form.scrollIntoView({ block: 'start', behavior: 'smooth' }); panel.focus({ preventScroll: true });
   }
+  const today = () => new Date().toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'long' });
   document.querySelectorAll<HTMLButtonElement>('[data-again]').forEach((b) => b.addEventListener('click', () => {
     const form = document.getElementById(b.dataset.again!) as HTMLFormElement;
-    b.closest<HTMLElement>('.done')!.hidden = true; form.hidden = false; form.reset();
+    b.closest<HTMLElement>('.done')!.hidden = true; form.classList.remove('sent'); form.inert = false; form.reset();
     const m = form.querySelector<HTMLElement>('.msg'); if (m) { m.textContent = ''; m.className = 'msg'; }
     (window as any).turnstile?.reset(form.querySelector('.cf-turnstile'));
     form.querySelector<HTMLElement>('input, textarea')?.focus();
@@ -163,7 +173,7 @@ const t = {
       const r = await fetch(`${f.dataset.endpoint}/submit`, { method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ url: d.get('url'), note: d.get('note'), email: d.get('email'), token: d.get('cf-turnstile-response') }) });
       const j = await r.json();
-      if (j.ok) { msg.textContent = ''; document.querySelector('#done [data-done-text]')!.textContent = (j.duplicate ? f.dataset.dup! : f.dataset.ok!).replace(/^(Grazie|Thank you)! */, ''); busy(f, false); done(f, document.getElementById('done')!); return; }
+      if (j.ok) { msg.textContent = ''; document.querySelector('#done [data-done-text]')!.textContent = (j.duplicate ? f.dataset.dup! : f.dataset.ok!).replace(/^(Grazie|Thank you)! */, ''); busy(f, false); done(f, document.getElementById('done')!, today()); return; }
       else fail(f, msg, err[j.error] ?? err.generic, ['captcha', 'too_many', 'origin', 'bad_request'].includes(j.error) ? undefined : 'url');
     } catch { fail(f, msg, err.network); }
     busy(f, false);
@@ -240,8 +250,9 @@ const t = {
       const j = await post(`${fe.dataset.endpoint}/submit-event`, out, (p) => { fill.style.width = `${Math.max(4, Math.round(p * 100))}%`; });
       if (j.ok) {
         const [f1, fn] = JSON.parse(fe.dataset.filesLabel!) as string[];
-        document.querySelector('#done-e [data-files-n]')!.textContent = files.length === 1 ? f1 : fn.replace(/\d+/, String(files.length));
-        msg.textContent = ''; bar.hidden = true; busy(fe, false); done(fe, document.getElementById('done-e')!); return;
+        const n = files.length === 1 ? f1 : fn.replace(/\d+/, String(files.length));
+        document.querySelector('#done-e [data-files-n]')!.textContent = n;
+        msg.textContent = ''; bar.hidden = true; busy(fe, false); done(fe, document.getElementById('done-e')!, `${today()} · ${n.replace(/[()]/g, '')}`); return;
       }
       fail(fe, msg, err[j.error] ?? err.generic, ['captcha', 'too_many', 'origin', 'bad_request'].includes(j.error) ? undefined : ['too_big', 'not_image', 'no_image', 'too_many_files'].includes(j.error) ? 'image' : j.error === 'contact' ? 'contact' : 'page');
     } catch { fail(fe, msg, err.network); }
