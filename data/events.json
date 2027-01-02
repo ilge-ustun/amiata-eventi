@@ -2506,11 +2506,21 @@
         "source_id": "fb-group-bello-casteldelpiano",
         "url": "https://www.facebook.com/groups/1617807745125110/posts/4543442129228309/",
         "seen_at": "2026-12-31"
+      },
+      {
+        "source_id": "ig-comune-casteldelpiano",
+        "url": "https://www.instagram.com/comunedicasteldelpiano/p/DhpRkuHARHg/",
+        "seen_at": "2027-01-02"
+      },
+      {
+        "source_id": "fb-group-bello-casteldelpiano",
+        "url": "https://www.facebook.com/groups/1617807745125110/posts/4546217775617411/",
+        "seen_at": "2027-01-02"
       }
     ],
     "status": "confirmed",
-    "confidence": 0.92,
-    "updated_at": "2026-12-31"
+    "confidence": 0.97,
+    "updated_at": "2027-01-02"
   },
   {
     "id": "2027-01-04-castel-del-piano-cinema-bentornati-al-sud",
@@ -2563,6 +2573,37 @@
     "updated_at": "2026-12-31",
     "part_of": "Al Cinema Teatro Amiatino",
     "parent": "2027-01-01-castel-del-piano-al-cinema-teatro-amiatino"
+  },
+  {
+    "id": "2027-01-05-castel-del-piano-accensione-della-fiaccola-di-castel-del-piano",
+    "title": {
+      "it": "Accensione della Fiaccola di Castel del Piano",
+      "en": "Lighting of the Castel del Piano Fiaccola (bonfire)"
+    },
+    "summary": {
+      "it": "La Fiaccola di Castel del Piano, rinviata per il maltempo, sarà accesa il 5 gennaio.",
+      "en": "The Castel del Piano bonfire, postponed because of bad weather, will now be lit on 5 January."
+    },
+    "start": "2027-01-05",
+    "village": "Castel del Piano",
+    "categories": [
+      "altro"
+    ],
+    "sources": [
+      {
+        "source_id": "ig-comune-casteldelpiano",
+        "url": "https://www.instagram.com/comunedicasteldelpiano/p/DhnisEVjv1h/",
+        "seen_at": "2027-01-02"
+      },
+      {
+        "source_id": "fb-comune-casteldelpiano",
+        "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid02eXh1B7RQYf3uygPg8SWmHhyUcS3Lxe9yML7HNucyJHNXbQW9JZqqt5YtDqB7QJvRl",
+        "seen_at": "2027-01-02"
+      }
+    ],
+    "status": "confirmed",
+    "confidence": 0.97,
+    "updated_at": "2027-01-02"
   },
   {
     "id": "2027-01-05-castel-del-piano-cinema-salute",
@@ -2661,7 +2702,8 @@
     "village": "Castel del Piano",
     "venue": "Piazza Madonna",
     "categories": [
-      "famiglia"
+      "famiglia",
+      "sagra"
     ],
     "part_of": "Meraviglia!",
     "parent": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
@@ -2670,11 +2712,46 @@
         "source_id": "fb-comune-casteldelpiano",
         "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid0ebczggw43J5RXkgY7BvgFeGBqF32mbee9q3rhTbbcUbNdNUUdTxg3apkFw6ZSyacl",
         "seen_at": "2026-12-30"
+      },
+      {
+        "source_id": "fb-group-bello-casteldelpiano",
+        "url": "https://www.facebook.com/groups/1617807745125110/posts/4546217775617411/",
+        "seen_at": "2027-01-02"
+      },
+      {
+        "source_id": "fb-group-bello-casteldelpiano",
+        "url": "https://www.facebook.com/groups/1617807745125110/posts/4545643439008178/",
+        "seen_at": "2027-01-02"
       }
     ],
-    "status": "unverified",
-    "confidence": 0.97,
-    "updated_at": "2026-12-30"
+    "status": "confirmed",
+    "confidence": 0.98,
+    "updated_at": "2027-01-02",
+    "programme": [
+      {
+        "start": "2027-01-05T18:00",
+        "title": {
+          "it": "La Befana scende dall'orologio",
+          "en": "The Befana descends from the clock"
+        },
+        "venue": "Piazza Madonna"
+      },
+      {
+        "start": "2027-01-05T19:00",
+        "title": {
+          "it": "La Befana incontra i bambini",
+          "en": "The Befana meets the children"
+        },
+        "venue": "Piazza Colonna"
+      },
+      {
+        "start": "2027-01-05T20:00",
+        "title": {
+          "it": "Cena della Befana",
+          "en": "Befana dinner"
+        }
+      }
+    ]
   },
   {
     "id": "2027-01-05-castel-del-piano-la-befana-incontra-i-bambini",
@@ -2719,7 +2796,9 @@
     "village": "Castel del Piano",
     "venue": "Contrada Poggio e Contrada Monumento",
     "categories": [
-      "sagra"
+      "sagra",
+      "musica",
+      "serate"
     ],
     "part_of": "Meraviglia!",
     "parent": "2026-12-05-castel-del-piano-meraviglia-castel-del-piano-2026-2027",
@@ -2728,11 +2807,16 @@
         "source_id": "fb-comune-casteldelpiano",
         "url": "https://www.facebook.com/comunecasteldelpiano/posts/pfbid0ebczggw43J5RXkgY7BvgFeGBqF32mbee9q3rhTbbcUbNdNUUdTxg3apkFw6ZSyacl",
         "seen_at": "2026-12-30"
+      },
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30413505911588709/",
+        "seen_at": "2027-01-02"
       }
     ],
-    "status": "unverified",
+    "status": "confirmed",
     "confidence": 0.97,
-    "updated_at": "2026-12-30"
+    "updated_at": "2027-01-02"
   },
   {
     "id": "2027-01-06-castel-del-piano-cinema-bentornati-al-sud",
@@ -2874,5 +2958,63 @@
     "status": "unverified",
     "confidence": 0.97,
     "updated_at": "2026-12-31"
+  },
+  {
+    "id": "2027-03-26-amiata-che-pasticcio-amore-mio",
+    "title": {
+      "it": "Che pasticcio amore mio",
+      "en": "What a Mess, My Love"
+    },
+    "summary": {
+      "it": "Spettacolo teatrale della compagnia Il Teatro Viaggiante a Grosseto.",
+      "en": "A stage show by the Il Teatro Viaggiante company in Grosseto."
+    },
+    "start": "2027-03-26",
+    "village": "Amiata",
+    "place": "Grosseto",
+    "venue": "Teatro Moderno",
+    "categories": [
+      "cultura"
+    ],
+    "price": "€21 (ore 16), €25 (ore 21)",
+    "sources": [
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30404689805803653/",
+        "seen_at": "2027-01-02"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.95,
+    "updated_at": "2027-01-02"
+  },
+  {
+    "id": "2027-04-15-amiata-che-pasticcio-amore-mio",
+    "title": {
+      "it": "Che pasticcio amore mio",
+      "en": "What a Mess, My Love"
+    },
+    "summary": {
+      "it": "Spettacolo teatrale della compagnia Il Teatro Viaggiante a Livorno.",
+      "en": "A stage show by the Il Teatro Viaggiante company in Livorno."
+    },
+    "start": "2027-04-15",
+    "village": "Amiata",
+    "place": "Livorno",
+    "venue": "Teatro 4 Mori",
+    "categories": [
+      "cultura"
+    ],
+    "price": "€21 (ore 16), €25 (ore 21)",
+    "sources": [
+      {
+        "source_id": "fb-group-chesifa",
+        "url": "https://www.facebook.com/groups/877544668944891/posts/30404689805803653/",
+        "seen_at": "2027-01-02"
+      }
+    ],
+    "status": "unverified",
+    "confidence": 0.95,
+    "updated_at": "2027-01-02"
   }
 ]
