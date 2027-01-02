@@ -13,17 +13,17 @@ const t = {
     fix: 'Vuoi correggere o togliere un evento? Scrivilo nelle note, con il nome dell’evento.', ok: 'Grazie! La controlleremo nei prossimi giorni.', dup: 'Questa pagina ci è già stata segnalata. Grazie!',
     sending: 'Invio in corso…', err: { network: 'Invio non riuscito. Controlla la connessione e riprova.', captcha: 'Verifica non riuscita, riprova.', too_many: 'Troppe segnalazioni oggi, riprova domani.', generic: 'Il link deve essere una pagina Facebook o un profilo Instagram (https://…).' }, back: '← Torna agli eventi', soon: 'Il modulo sarà attivo a breve.',
     evTitle: 'Segnala un evento', evLead: 'Hai una locandina? Caricala qui, con due righe di descrizione se vuoi. La leggiamo, controlliamo data e luogo e la pubblichiamo con la dicitura «Segnalato dall’organizzatore».',
-    image: 'Locandina (foto o immagine, JPG o PNG)', desc: 'Descrizione (facoltativa): cosa, quando, dove, prezzo', contact: 'La tua e-mail (obbligatoria, solo per chiarimenti)', page: 'Pagina Facebook o Instagram dell’evento (facoltativa)',
+    image: 'Locandina: fino a 10 file, foto, immagini (JPG, PNG) o PDF', desc: 'Descrizione (facoltativa): cosa, quando, dove, prezzo', contact: 'La tua e-mail (obbligatoria, solo per chiarimenti)', page: 'Pagina Facebook o Instagram dell’evento (facoltativa)',
     privacy: 'Usiamo l’e-mail solo per contattarti se qualcosa non è chiaro: non viene pubblicata e viene cancellata entro 30 giorni. La locandina viene cancellata dopo l’analisi; sul sito pubblichiamo solo data, luogo, titolo e un breve riassunto.',
-    evOk: 'Grazie! Controlleremo l’evento e lo pubblicheremo se è tutto chiaro.', evErr: { too_big: 'Immagine troppo grande.', not_image: 'Il file deve essere un’immagine JPG, PNG o WebP.', contact: 'Serve un’e-mail valida.', no_image: 'Manca la locandina.' } },
+    evOk: 'Grazie! Controlleremo l’evento e lo pubblicheremo se è tutto chiaro.', evErr: { too_big: 'File troppo grandi: massimo 5 MB per PDF, 20 MB in tutto.', not_image: 'I file devono essere immagini JPG, PNG, WebP o PDF.', too_many_files: 'Al massimo 10 file.', contact: 'Serve un’e-mail valida.', no_image: 'Manca la locandina.' } },
   en: { title: 'Are you an organizer?', lead: 'Send us the Facebook page or Instagram profile where you post your events. We check it and, if it organizes events around Amiata, add it to our sources: your events then show up here on their own.',
     url: 'Link to the Facebook page or Instagram profile', note: 'Notes (optional): who you are, which village', email: 'E-mail (optional, only to reply to you)', send: 'Send',
     fix: 'Want to fix or remove an event? Say so in the notes, with the event name.', ok: 'Thank you! We will check it in the next few days.', dup: 'This page was already sent to us. Thank you!',
     sending: 'Sending…', err: { network: 'Could not send. Check your connection and try again.', captcha: 'Check failed, please try again.', too_many: 'Too many submissions today, try tomorrow.', generic: 'The link must be a Facebook page or an Instagram profile (https://…).' }, back: '← Back to events', soon: 'The form will be available soon.',
     evTitle: 'Send us an event', evLead: 'Got a poster? Upload it here, with a couple of lines if you like. We read it, check date and place, and publish it marked “Sent by the organizer”.',
-    image: 'Poster (photo or image, JPG or PNG)', desc: 'Description (optional): what, when, where, price', contact: 'Your e-mail (required, only for questions)', page: 'Facebook or Instagram page of the event (optional)',
+    image: 'Poster: up to 10 files, photos, images (JPG, PNG) or PDF', desc: 'Description (optional): what, when, where, price', contact: 'Your e-mail (required, only for questions)', page: 'Facebook or Instagram page of the event (optional)',
     privacy: 'We use your e-mail only to contact you if something is unclear: it is never published and is deleted within 30 days. The poster is deleted after it is read; the site shows only date, place, title and a short summary.',
-    evOk: 'Thank you! We will check the event and publish it if everything is clear.', evErr: { too_big: 'Image too large.', not_image: 'The file must be a JPG, PNG or WebP image.', contact: 'A valid e-mail is needed.', no_image: 'The poster is missing.' } },
+    evOk: 'Thank you! We will check the event and publish it if everything is clear.', evErr: { too_big: 'Files too large: at most 5 MB per PDF, 20 MB in all.', not_image: 'Files must be JPG, PNG or WebP images, or PDF.', too_many_files: 'At most 10 files.', contact: 'A valid e-mail is needed.', no_image: 'The poster is missing.' } },
 }[lang];
 ---
 <html lang={lang}>
@@ -72,7 +72,7 @@ const t = {
       <h2 id="evento">{t.evTitle}</h2>
       <p>{t.evLead}</p>
       <form id="fe" aria-labelledby="evento" data-sending={t.sending} data-endpoint={endpoint} data-ok={t.evOk} data-err={JSON.stringify({ ...t.err, ...t.evErr })}>
-        <label for="image">{t.image}</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required />
+        <label for="image">{t.image}</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" multiple required />
         <label for="desc">{t.desc}</label><textarea id="desc" name="description" rows="4" maxlength="1500"></textarea>
         <label for="page">{t.page}</label><input id="page" name="page" type="url" maxlength="300" placeholder="https://www.facebook.com/…" />
         <label for="contact">{t.contact}</label><input id="contact" name="contact" type="email" autocomplete="email" aria-describedby="privacy" required maxlength="120" />
@@ -130,16 +130,22 @@ const t = {
     const msg = document.getElementById('msge')!; const err = JSON.parse(fe.dataset.err!);
     const d = new FormData(fe); clear(fe, msg);
     try {
-      const file = d.get('image') as File;
+      const files = (d.getAll('image') as File[]).filter((x) => x.size);
+      if (!files.length) { fail(fe, msg, err.no_image, 'image'); return; }
+      if (files.length > 10) { fail(fe, msg, err.too_many_files, 'image'); return; }
       const out = new FormData();
-      let img: Blob;
-      try { img = await shrink(file); } catch { fail(fe, msg, err.not_image, 'image'); return; }
-      out.append('image', img, 'poster.jpg');
+      for (const [i, file] of files.entries()) {
+        // A PDF goes as it is; a picture is shrunk.
+        if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) { out.append('image', file, `poster-${i + 1}.pdf`); continue; }
+        let img: Blob;
+        try { img = await shrink(file); } catch { fail(fe, msg, err.not_image, 'image'); return; }
+        out.append('image', img, `poster-${i + 1}.jpg`);
+      }
       for (const k of ['description', 'page', 'contact']) out.append(k, String(d.get(k) ?? ''));
       out.append('token', String(d.get('cf-turnstile-response') ?? ''));
       const r = await fetch(`${fe.dataset.endpoint}/submit-event`, { method: 'POST', body: out });
       const j = await r.json();
-      if (j.ok) { msg.textContent = fe.dataset.ok!; fe.reset(); } else fail(fe, msg, err[j.error] ?? err.generic, ['captcha', 'too_many', 'origin', 'bad_request'].includes(j.error) ? undefined : ['too_big', 'not_image', 'no_image'].includes(j.error) ? 'image' : j.error === 'contact' ? 'contact' : 'page');
+      if (j.ok) { msg.textContent = fe.dataset.ok!; fe.reset(); } else fail(fe, msg, err[j.error] ?? err.generic, ['captcha', 'too_many', 'origin', 'bad_request'].includes(j.error) ? undefined : ['too_big', 'not_image', 'no_image', 'too_many_files'].includes(j.error) ? 'image' : j.error === 'contact' ? 'contact' : 'page');
     } catch { fail(fe, msg, err.network); }
     (window as any).turnstile?.reset(fe.querySelector('.cf-turnstile'));
   });

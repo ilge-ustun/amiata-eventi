@@ -3,20 +3,23 @@
 //   POST /submit           public: { url, note?, email?, token } — Turnstile-checked, validated, rate-limited
 //   GET  /pending          collector: Bearer ADMIN_TOKEN, returns pending submissions
 //   POST /review           collector: Bearer ADMIN_TOKEN, { url, status: accepted|rejected|unsure, reason? }
-//   POST /submit-event     public multipart: image (JPEG/PNG/WebP ≤ 2 MB), description?, contact, page?, token
+//   POST /submit-event     public multipart: image × 1–10 (JPEG/PNG/WebP/PDF, ≤ 5 MB each, ≤ 20 MB in all), description?, contact, page?, token
 //   GET  /events-pending   collector: list of submitted events (metadata only)
-//   GET  /event-image/:id  collector: the poster image
+//   GET  /event-image/:id?n=0  collector: file n of the poster (meta.files lists them)
 //   POST /event-review     collector: { id, status: approved|published|rejected|held, reason? } — the image is deleted
 //                          on any final status; the contact is kept 30 days for questions, then expires.
 // Secrets: TURNSTILE_SECRET, ADMIN_TOKEN. Vars: ALLOWED_ORIGIN. KV binding: SUBMISSIONS.
 import { validatePageUrl } from './validate.js';
 
 const MAX_PER_IP_PER_DAY = 5;
-const MAX_IMAGE = 2 * 1024 * 1024;
+const MAX_FILE = 5 * 1024 * 1024;
+const MAX_TOTAL = 20 * 1024 * 1024;
+const MAX_FILES = 10;
 // Magic bytes: only real JPEG, PNG or WebP files are stored, whatever the browser claims.
 function imageType(b) {
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
   if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png';
+  if (b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46) return 'application/pdf';
   if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return 'image/webp';
   return null;
 }
@@ -66,26 +69,32 @@ export default {
 
     if (url.pathname === '/submit-event' && req.method === 'POST') {
       if (!okOrigin) return json({ ok: false, error: 'origin' }, 403, cors);
-      if (Number(req.headers.get('content-length') ?? 0) > MAX_IMAGE + 64 * 1024) return json({ ok: false, error: 'too_big' }, 413, cors);
+      if (Number(req.headers.get('content-length') ?? 0) > MAX_TOTAL + 256 * 1024) return json({ ok: false, error: 'too_big' }, 413, cors);
       let form; try { form = await req.formData(); } catch { return json({ ok: false, error: 'bad_request' }, 400, cors); }
       const ip = req.headers.get('cf-connecting-ip') ?? '';
       if (!(await turnstileOk(env, form.get('token'), ip))) return json({ ok: false, error: 'captcha' }, 400, cors);
-      const file = form.get('image');
-      if (!file || typeof file === 'string') return json({ ok: false, error: 'no_image' }, 400, cors);
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      if (bytes.length > MAX_IMAGE) return json({ ok: false, error: 'too_big' }, 413, cors);
-      const type = imageType(bytes);
-      if (!type) return json({ ok: false, error: 'not_image' }, 400, cors);
+      const uploads = form.getAll('image').filter((f) => f && typeof f !== 'string');
+      if (!uploads.length) return json({ ok: false, error: 'no_image' }, 400, cors);
+      if (uploads.length > MAX_FILES) return json({ ok: false, error: 'too_many_files' }, 400, cors);
+      const files = [];
+      for (const f of uploads) {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        if (bytes.length > MAX_FILE) return json({ ok: false, error: 'too_big' }, 413, cors);
+        const type = imageType(bytes);
+        if (!type) return json({ ok: false, error: 'not_image' }, 400, cors);
+        files.push({ bytes, type });
+      }
+      if (files.reduce((n, f) => n + f.bytes.length, 0) > MAX_TOTAL) return json({ ok: false, error: 'too_big' }, 413, cors);
       const contact = String(form.get('contact') ?? '').trim();
       if (!emailOk(contact)) return json({ ok: false, error: 'contact' }, 400, cors);
       const page = form.get('page') ? validatePageUrl(form.get('page')) : null;
       if (page && !page.ok) return json({ ok: false, error: page.reason }, 400, cors);
       if (!(await underIpLimit(env, ip))) return json({ ok: false, error: 'too_many' }, 429, cors);
       const id = crypto.randomUUID();
-      const meta = { id, type, size: bytes.length, description: String(form.get('description') ?? '').slice(0, 1500), contact,
+      const meta = { id, type: files[0].type, size: files[0].bytes.length, files: files.map((f) => ({ type: f.type, size: f.bytes.length })), description: String(form.get('description') ?? '').slice(0, 1500), contact,
         page: page?.url ?? '', at: new Date().toISOString(), status: 'pending' };
       // Unreviewed submissions expire after 30 days anyway.
-      await env.SUBMISSIONS.put(`img:${id}`, bytes, { expirationTtl: 30 * 86400 });
+      for (const [n, f] of files.entries()) await env.SUBMISSIONS.put(n ? `img:${id}:${n}` : `img:${id}`, f.bytes, { expirationTtl: 30 * 86400 });
       await env.SUBMISSIONS.put(`evt:${id}`, JSON.stringify(meta), { expirationTtl: 30 * 86400 });
       return json({ ok: true }, 200, cors);
     }
@@ -104,16 +113,17 @@ export default {
       if (url.pathname.startsWith('/event-image/')) {
         const id = url.pathname.split('/').pop();
         const meta = JSON.parse(await env.SUBMISSIONS.get(`evt:${id}`) ?? 'null');
-        const img = await env.SUBMISSIONS.get(`img:${id}`, 'arrayBuffer');
+        const n = Math.max(0, Number(url.searchParams.get('n') ?? 0) | 0);
+        const img = await env.SUBMISSIONS.get(n ? `img:${id}:${n}` : `img:${id}`, 'arrayBuffer');
         if (!meta || !img) return json({ ok: false, error: 'not_found' }, 404);
-        return new Response(img, { headers: { 'content-type': meta.type } });
+        return new Response(img, { headers: { 'content-type': meta.files?.[n]?.type ?? meta.type } });
       }
       if (req.method === 'POST') {
         const { id, status, reason } = await req.json();
         if (!['approved', 'published', 'rejected', 'held'].includes(status)) return json({ ok: false, error: 'status' }, 400);
         const meta = JSON.parse(await env.SUBMISSIONS.get(`evt:${id}`) ?? 'null');
         if (!meta) return json({ ok: false, error: 'not_found' }, 404);
-        if (status !== 'held') await env.SUBMISSIONS.delete(`img:${id}`);
+        if (status !== 'held') for (let n = 0; n < (meta.files?.length ?? 1); n++) await env.SUBMISSIONS.delete(n ? `img:${id}:${n}` : `img:${id}`);
         await env.SUBMISSIONS.put(`evt:${id}`, JSON.stringify({ ...meta, status, reason: String(reason ?? '').slice(0, 300), reviewed_at: new Date().toISOString() }), { expiration: Math.max(Math.floor(Date.now() / 1000) + 120, Math.floor(Date.parse(meta.at) / 1000) + 30 * 86400) });
         return json({ ok: true });
       }

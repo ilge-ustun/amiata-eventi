@@ -57,6 +57,7 @@ Return every announcement of an event that takes place today or later. Rules:
 - Several dates with gaps (film screenings 28/12, 1/1 and 2/1; a programme with separate days) are separate events, one per date: never one event with a start-end range that covers days with nothing on. Use start-end only for something that runs every day.
 - The village/venue comes from the flyer or text, not from who posted it (promoters post events held elsewhere).
 - place: the town or hamlet where it happens (e.g. "Montelaterone", not "Arcidosso", if the flyer says Montelaterone).
+- Only events that take place in the Amiata area (the comuni of Arcidosso, Castel del Piano, Seggiano, Santa Fiora, Piancastagnaio, Abbadia San Salvatore, Castell'Azzara, Roccalbegna, Cinigiano, Castiglione d'Orcia, Radicofani, Semproniano and their hamlets). A tour date in Grosseto, Livorno, Siena or anywhere else is not included, even when the post comes from an Amiata group.
 - categories: 1 to 3 that really apply, most important first. sagra = food is a main reason to go; musica = live concert; serate = DJ set, disco, party night; cultura = exhibitions, theatre, books, talks; mercato = markets and fairs; religione = religious feasts, processions, blessings; sport = walks, races, outdoor activities; famiglia = made for children and families. Use altro only if none fits.
 - Titles: keep the organizer's Italian title; give a natural English translation.
 - Summaries: one short sentence in your own words, never copied text.
