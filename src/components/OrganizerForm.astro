@@ -13,7 +13,7 @@ const t = {
     fix: 'Vuoi correggere o togliere un evento? Scrivilo nelle note, con il nome dell’evento.', ok: 'Grazie! La controlleremo nei prossimi giorni.', dup: 'Questa pagina ci è già stata segnalata. Grazie!',
     sending: 'Invio in corso…', err: { network: 'Invio non riuscito. Controlla la connessione e riprova.', captcha: 'Verifica non riuscita, riprova.', too_many: 'Troppe segnalazioni oggi, riprova domani.', generic: 'Il link deve essere una pagina Facebook o un profilo Instagram (https://…).' }, back: '← Torna agli eventi', soon: 'Il modulo sarà attivo a breve.',
     evTitle: 'Segnala un evento', evLead: 'Hai una locandina? Caricala qui, con due righe di descrizione se vuoi. La leggiamo, controlliamo data e luogo e la pubblichiamo con la dicitura «Segnalato dall’organizzatore».',
-    image: 'Locandina: fino a 10 file, foto, immagini (JPG, PNG) o PDF', desc: 'Descrizione (facoltativa): cosa, quando, dove, prezzo', contact: 'La tua e-mail (obbligatoria, solo per chiarimenti)', page: 'Pagina Facebook o Instagram dell’evento (facoltativa)',
+    image: 'Locandina: fino a 10 file, foto, immagini (JPG, PNG) o PDF', drop: 'Trascina qui i file o sceglili dal dispositivo. PDF fino a 5 MB, 20 MB in tutto.', chosen: 'File scelti', removeFile: 'Togli', desc: 'Descrizione (facoltativa): cosa, quando, dove, prezzo', contact: 'La tua e-mail (obbligatoria, solo per chiarimenti)', page: 'Pagina Facebook o Instagram dell’evento (facoltativa)',
     privacy: 'Usiamo l’e-mail solo per contattarti se qualcosa non è chiaro: non viene pubblicata e viene cancellata entro 30 giorni. La locandina viene cancellata dopo l’analisi; sul sito pubblichiamo solo data, luogo, titolo e un breve riassunto.',
     evOk: 'Grazie! Controlleremo l’evento e lo pubblicheremo se è tutto chiaro.', evErr: { too_big: 'File troppo grandi: massimo 5 MB per PDF, 20 MB in tutto.', not_image: 'I file devono essere immagini JPG, PNG, WebP o PDF.', too_many_files: 'Al massimo 10 file.', contact: 'Serve un’e-mail valida.', no_image: 'Manca la locandina.' } },
   en: { title: 'Are you an organizer?', lead: 'Send us the Facebook page or Instagram profile where you post your events. We check it and, if it organizes events around Amiata, add it to our sources: your events then show up here on their own.',
@@ -21,7 +21,7 @@ const t = {
     fix: 'Want to fix or remove an event? Say so in the notes, with the event name.', ok: 'Thank you! We will check it in the next few days.', dup: 'This page was already sent to us. Thank you!',
     sending: 'Sending…', err: { network: 'Could not send. Check your connection and try again.', captcha: 'Check failed, please try again.', too_many: 'Too many submissions today, try tomorrow.', generic: 'The link must be a Facebook page or an Instagram profile (https://…).' }, back: '← Back to events', soon: 'The form will be available soon.',
     evTitle: 'Send us an event', evLead: 'Got a poster? Upload it here, with a couple of lines if you like. We read it, check date and place, and publish it marked “Sent by the organizer”.',
-    image: 'Poster: up to 10 files, photos, images (JPG, PNG) or PDF', desc: 'Description (optional): what, when, where, price', contact: 'Your e-mail (required, only for questions)', page: 'Facebook or Instagram page of the event (optional)',
+    image: 'Poster: up to 10 files, photos, images (JPG, PNG) or PDF', drop: 'Drag the files here or choose them from your device. PDF up to 5 MB, 20 MB in all.', chosen: 'Chosen files', removeFile: 'Remove', desc: 'Description (optional): what, when, where, price', contact: 'Your e-mail (required, only for questions)', page: 'Facebook or Instagram page of the event (optional)',
     privacy: 'We use your e-mail only to contact you if something is unclear: it is never published and is deleted within 30 days. The poster is deleted after it is read; the site shows only date, place, title and a short summary.',
     evOk: 'Thank you! We will check the event and publish it if everything is clear.', evErr: { too_big: 'Files too large: at most 5 MB per PDF, 20 MB in all.', not_image: 'Files must be JPG, PNG or WebP images, or PDF.', too_many_files: 'At most 10 files.', contact: 'A valid e-mail is needed.', no_image: 'The poster is missing.' } },
 }[lang];
@@ -48,6 +48,13 @@ const t = {
     button { margin-top:20px; padding:14px 26px; background:#111; color:#fff; border:0; font-family:Anton, Impact, sans-serif; font-size:20px; text-transform:uppercase; cursor:pointer; }
     .msg { margin-top:16px; font-weight:700; } .msg.err { color:#B01E17; } a { color:#111; } :focus-visible { outline:3px solid #111; outline-offset:2px; box-shadow:0 0 0 2px #fff; } [aria-invalid="true"] { border-color:#B01E17; }
     .hint { font-size:14px; color:#444; }
+    .drop { border:2px dashed #111; background:#fff; padding:14px; }
+    .drop input { border:0; padding:0; background:none; }
+    .drop .hint { margin:10px 0 0; }
+    .drop.over { border-color:#D7261E; background:#F6D9D6; }
+    .files { list-style:none; margin:8px 0 0; padding:0; font-size:14px; }
+    .files :global(li) { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-top:1px solid #ddd; }
+    .files :global(button) { margin:0; padding:0 4px; border:0; background:none; cursor:pointer; color:#111; font:inherit; font-size:14px; text-transform:none; text-decoration:underline; }
   </style>
   <script data-goatcounter="https://ammodo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -72,7 +79,12 @@ const t = {
       <h2 id="evento">{t.evTitle}</h2>
       <p>{t.evLead}</p>
       <form id="fe" aria-labelledby="evento" data-sending={t.sending} data-endpoint={endpoint} data-ok={t.evOk} data-err={JSON.stringify({ ...t.err, ...t.evErr })}>
-        <label for="image">{t.image}</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" multiple required />
+        <label for="image">{t.image}</label>
+        <div class="drop" data-drop data-remove={t.removeFile}>
+          <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" multiple required aria-describedby="image-hint" />
+          <p class="hint" id="image-hint">{t.drop}</p>
+          <ul class="files" aria-label={t.chosen} aria-live="polite" data-files></ul>
+        </div>
         <label for="desc">{t.desc}</label><textarea id="desc" name="description" rows="4" maxlength="1500"></textarea>
         <label for="page">{t.page}</label><input id="page" name="page" type="url" maxlength="300" placeholder="https://www.facebook.com/…" />
         <label for="contact">{t.contact}</label><input id="contact" name="contact" type="email" autocomplete="email" aria-describedby="privacy" required maxlength="120" />
@@ -125,6 +137,32 @@ const t = {
     return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', 0.85));
   }
   const fe = document.getElementById('fe') as HTMLFormElement | null;
+  // Poster files: drag and drop onto the box, or the usual file picker; at most 10, listed with a way to remove one.
+  const drop = fe?.querySelector<HTMLElement>('[data-drop]');
+  const input = fe?.querySelector<HTMLInputElement>('#image');
+  const list = fe?.querySelector<HTMLElement>('[data-files]');
+  if (drop && input && list) {
+    const setFiles = (files: File[]) => { const dt = new DataTransfer(); files.slice(0, 10).forEach((f) => dt.items.add(f)); input.files = dt.files; show(); };
+    const show = () => {
+      list.replaceChildren(...[...(input.files ?? [])].map((f, i) => {
+        const li = document.createElement('li'); const name = document.createElement('span'); name.textContent = `${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)`;
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = drop.dataset.remove!; b.setAttribute('aria-label', `${drop.dataset.remove} ${f.name}`);
+        b.addEventListener('click', () => { setFiles([...input.files!].filter((_, j) => j !== i)); input.focus(); });
+        li.append(name, b); return li;
+      }));
+    };
+    const ok = (f: File) => /^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type) || /\.(jpe?g|png|webp|pdf)$/i.test(f.name);
+    input.addEventListener('change', show);
+    fe!.addEventListener('reset', () => setTimeout(show));
+    for (const t of ['dragenter', 'dragover']) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
+    for (const t of ['dragleave', 'drop']) drop.addEventListener(t, () => drop.classList.remove('over'));
+    drop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      setFiles([...(input.files ?? []), ...[...(e.dataTransfer?.files ?? [])].filter(ok)]);
+    });
+    // A file dropped next to the box must not open in the browser and leave the form.
+    for (const t of ['dragover', 'drop']) window.addEventListener(t, (e) => e.preventDefault());
+  }
   fe?.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const msg = document.getElementById('msge')!; const err = JSON.parse(fe.dataset.err!);
