@@ -65,8 +65,6 @@ const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(`${iso.slic
 const byId = new Map([...events, ...past].map((e) => [e.id, e]));
 const where = (e: (typeof events)[number]) => [e.venue, e.place && e.place !== e.village ? `${e.place} (${e.village})` : e.village].filter(Boolean).join(', ');
 // webcal:// makes calendar apps subscribe instead of importing the file once. Google Calendar takes the same address as a parameter.
-const feed = new URL(`${base}/${lang === 'en' ? 'en/' : ''}calendar.ics`, Astro.site).href.replace(/^https?:/, 'webcal:');
-const googleFeed = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(feed)}`;
 const config = { ui, today: today(), base, lang };
 const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // titles come from posts and must not close the script tag
 ---
@@ -483,11 +481,6 @@ const jsonLd = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c'); // tit
           {import.meta.env.PUBLIC_FORM_ENDPOINT && <p><a href={ui.organizerHref}>{ui.organizer}</a></p>}
           {CONTACT_EMAIL && <p>{ui.contact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
         </section>}
-        <section>
-          <h2>{ui.subHead}</h2>
-          <p>{ui.subText}</p>
-          <p class="links"><a href={feed} data-sub="app"><span class="sr">{ui.subVerb}: </span>iPhone, Mac, Outlook</a><a href={googleFeed} data-sub="google" target="_blank" rel="noopener"><span class="sr">{ui.subVerb}: </span>Google Calendar<span class="sr"> ({ui.newTab})</span></a></p>
-        </section>
         <section>
           <h2>{s.auto.split(':')[0]}</h2>
           <p>{s.auto.split(':').slice(1).join(':').trim().replace(/^./, (c) => c.toUpperCase())}</p>
