@@ -17,6 +17,8 @@ last_run=$(ls -d "${AMIATA_HOME:-$HOME/.amiata}"/raw/*/ 2>/dev/null | tail -1)
 node collector/review-submissions.mjs || notify "submission review failed"
 [ -s "${AMIATA_HOME:-$HOME/.amiata}/review-unsure.txt" ] && notify "Organizer pages need your decision: see review-unsure.txt"
 ls "${AMIATA_HOME:-$HOME/.amiata}"/submitted-held/*.json >/dev/null 2>&1 && notify "Events sent by organizers wait for your approval (submitted-held/)"
+node collector/discover.mjs || notify "search for new pages failed"
+[ -s "${AMIATA_HOME:-$HOME/.amiata}/discover-new.txt" ] && notify "New pages found, waiting for your decision: see discover-new.txt"
 if ! git diff --quiet data/events.json data/sources.json; then
   git add data/events.json data/sources.json && git commit -qm "events: update $(date +%F)" && git push -q || notify "git push failed"
 fi
