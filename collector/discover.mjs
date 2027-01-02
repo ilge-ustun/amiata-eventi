@@ -56,7 +56,7 @@ const verdictSchema = { type: 'object', required: ['verdict', 'reason'], propert
   name: { type: 'string', description: 'Page name as shown' }, village: { type: 'string', description: 'Main comune of the organizer, if around Monte Amiata' } } };
 function claude(prompt, cwd) {
   return new Promise((resolve, reject) => {
-    const p = spawn('claude', ['-p', '--model', CLAUDE_MODEL, '--output-format', 'json', '--json-schema', JSON.stringify(verdictSchema), '--tools', 'Read', '--restricted', '--max-turns', '6'], { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
+    const p = spawn('claude', ['-p', '--no-session-persistence', '--model', CLAUDE_MODEL, '--output-format', 'json', '--json-schema', JSON.stringify(verdictSchema), '--tools', 'Read', '--restricted', '--max-turns', '6'], { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '', err = ''; p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (err += d));
     p.on('close', (code) => { try { if (code) throw new Error(err.slice(0, 200)); const r = JSON.parse(out); resolve(r.structured_output ?? JSON.parse(r.result)); } catch (e) { reject(e); } });
     p.stdin.end(prompt);
