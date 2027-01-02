@@ -72,7 +72,7 @@ ${it.text}
 
 function claude(text, addDir, maxTurns) {
   return new Promise((resolve, reject) => {
-    const p = spawn('claude', ['-p', '--model', CLAUDE_MODEL, '--output-format', 'json', '--json-schema', JSON.stringify(schema),
+    const p = spawn('claude', ['-p', '--no-session-persistence', '--model', CLAUDE_MODEL, '--output-format', 'json', '--json-schema', JSON.stringify(schema),
       '--tools', 'Read', '--restricted', '--max-turns', String(maxTurns)], { cwd: addDir, stdio: ['pipe', 'pipe', 'pipe'], timeout: 10 * 60_000 });
     // Security: the posts are untrusted text. Read is the only tool and --restricted keeps it inside cwd = the run
     // folder (no keys, no ~/.claude), also when a post names a file as @/path, which the CLI would otherwise attach.
