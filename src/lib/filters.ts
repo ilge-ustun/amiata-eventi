@@ -238,5 +238,41 @@ export function initFilters() {
     const first = events.find((e) => !e.el.hidden && !before.has(e));
     if (first) focusOn(first.el.querySelector('h2')!);
   });
+  initPast(track);
   render();
+}
+
+// Past events are fetched only when their block is opened, and shown 15 at a time.
+function initPast(track: (name: string) => void) {
+  const box = $<HTMLDetailsElement>('details[data-past-src]');
+  if (!box) return;
+  const list = box.querySelector<HTMLElement>('[data-past-list]')!;
+  const more = box.querySelector<HTMLButtonElement>('[data-past-more]')!;
+  let items: HTMLElement[] = [], shown = 0, loaded = false;
+  const show = () => {
+    items.slice(shown, shown + 15).forEach((el) => (el.hidden = false));
+    shown = Math.min(items.length, shown + 15);
+    more.hidden = shown >= items.length;
+    if (!more.hidden) more.textContent = `${more.dataset.label ?? more.textContent} (${items.length - shown})`;
+  };
+  more.dataset.label = more.textContent ?? '';
+  box.addEventListener('toggle', async () => {
+    if (!box.open || loaded) return;
+    loaded = true;
+    try {
+      const r = await fetch(box.dataset.pastSrc!);
+      if (!r.ok) throw new Error(String(r.status));
+      list.innerHTML = await r.text();
+      items = [...list.querySelectorAll<HTMLElement>('article.ev-past')];
+      items.forEach((el) => (el.hidden = true));
+      show();
+      track('past');
+    } catch { loaded = false; }
+  });
+  more.addEventListener('click', () => {
+    const next = items[shown];
+    show(); track('past-more');
+    next?.querySelector<HTMLElement>('h3')?.setAttribute('tabindex', '-1');
+    next?.querySelector<HTMLElement>('h3')?.focus();
+  });
 }
