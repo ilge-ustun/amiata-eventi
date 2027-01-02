@@ -10,6 +10,8 @@ import { HOME, RAW_DIR } from './config.mjs';
 
 const TOKEN = process.env.AMIATA_TELEGRAM_TOKEN;
 const CHAT_FILE = path.join(HOME, 'telegram-chat');
+const hide = (m) => [TOKEN, process.env.AMIATA_TELEGRAM].filter(Boolean).reduce((t, v) => t.split(v).join('***'), String(m)).replace(/bot\d+:[\w-]+/g, 'bot***');
+const when = (d) => { if (!d) return '?'; const t = new Date(d.length > 10 ? d : `${d}T12:00`); if (isNaN(t)) return d; const o = { day: 'numeric', month: 'long', timeZone: 'Europe/Rome' }; return t.toLocaleDateString('ru-RU', o) + (d.length > 10 ? `, ${d.slice(11, 16)}` : ''); };
 const readJson = async (f, d) => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return d; } };
 
 async function chatId() {
@@ -23,7 +25,7 @@ async function chatId() {
 }
 export async function send(text) {
   const body = { text: text.slice(0, 4000), disable_web_page_preview: true };
-  let url = process.env.AMIATA_TELEGRAM;
+  let url = /^https:\/\//.test(process.env.AMIATA_TELEGRAM ?? '') ? process.env.AMIATA_TELEGRAM : null;
   if (TOKEN) { url = `https://api.telegram.org/bot${TOKEN}/sendMessage`; body.chat_id = await chatId(); }
   if (!url) return false;
   const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -40,14 +42,19 @@ async function digest() {
   for (const f of await fs.readdir(held).catch(() => [])) {
     if (!f.endsWith('.json')) continue;
     const h = await readJson(path.join(held, f), {});
-    const ev = (h.candidates ?? []).map((c) => `${c.start} · ${c.place ?? ''} · ${c.title_it}`).join('; ') || '—';
+    const ev = (h.candidates ?? []).map((c) => `${when(c.start)} · ${c.place ?? ''} · ${c.title_it}`).join('; ') || '—';
     posters.push(`• ${ev}\n  ${h.reason ?? ''} [${f.slice(0, 8)}]`);
   }
   if (posters.length) out.push(`📮 Афиши из формы ждут решения (${posters.length}):\n${posters.join('\n')}`);
   const runs = (await fs.readdir(RAW_DIR).catch(() => [])).sort();
   const last = runs.at(-1);
-  const skipped = last ? await readJson(path.join(RAW_DIR, last, 'held-dates.json'), []) : [];
-  if (skipped.length) out.push(`⏸ Не опубликованы в сборе ${last} (${skipped.length}):\n${skipped.map((h) => `• ${h.start} · ${h.place ?? h.village} · ${h.title}\n  ${problem(h.problem)}${h.source ? ` — ${h.source}` : ''}`).join('\n')}`);
+  const all = last ? await readJson(path.join(RAW_DIR, last, 'held-dates.json'), []) : [];
+  const skipped = all.filter((h) => h.problem !== 'place outside Amiata or unknown');
+  const away = all.length - skipped.length;
+  const seen = new Set();
+  const lines = skipped.filter((h) => { const k = `${h.title}|${h.start}`; return !seen.has(k) && seen.add(k); })
+    .map((h) => `• ${when(h.start)} · ${h.place ?? h.village} · ${h.title}\n  ${problem(h.problem)}${h.source ? ` — ${h.source}` : ''}`);
+  if (lines.length) out.push(`⏸ Не опубликованы в утреннем сборе (${lines.length}):\n${lines.join('\n')}${away ? `\n(ещё ${away} вне Амиаты пропущены без вопросов)` : ''}`);
   const disc = (await readJson(path.join(HOME, 'discover.json'), { waiting: [] })).waiting;
   if (disc.length) out.push(`🔎 Новые страницы ждут решения (${disc.length}):\n${disc.map((w) => `• ${w.name ?? ''} — ${w.url}\n  ${w.verdict}: ${w.reason}`).join('\n')}`);
   const unsure = (await fs.readFile(path.join(HOME, 'review-unsure.txt'), 'utf8').catch(() => '')).trim();
@@ -63,5 +70,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (arg === '--digest') await digest();
     else if (arg === '--test') console.log((await send('Amiata eventi: Telegram collegato ✔')) ? 'telegram: ok' : 'telegram: not configured');
     else if (arg) await send(arg);
-  } catch (e) { console.log(`telegram: ${e.message}`); process.exitCode = 1; }
+  } catch (e) { console.log(`telegram: ${hide(e.message)}`); process.exitCode = 1; }
 }
